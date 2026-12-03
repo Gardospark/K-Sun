@@ -1,0 +1,334 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1216"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Luce Sole">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<style>html{background:#0d1216}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;-webkit-text-size-adjust:100%}[hidden]{display:none!important}</style></head><body><title>Luce del Sole</title>
+<style>
+/* Layout: bussola celeste con pannello letture; sotto: tempo, grafico, tabella oraria, anno. Tema unico scuro, da app di ripresa */
+:root{color-scheme:dark;--bg:#0d1216;--panel:#161d23;--line:#2a353e;--fg:#e8eef2;--mut:#8c9ba7;--sun:#ffc531;--set:#ff6b3d;--sky:#62b4ff;--mono:"JetBrains Mono",ui-monospace,monospace}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 "Barlow",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+h1,h2{font-family:"Barlow Condensed","Barlow",sans-serif;margin:0;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:24px}h2{font-size:16px;color:var(--mut);margin-bottom:8px}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+#where{color:var(--mut);font-family:var(--mono);font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.col{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;min-width:0}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}
+svg text{fill:var(--mut);font:11px var(--mono)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.read{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.sw{height:44px;background:#222}
+.read div.b{padding:8px}
+.read .n{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.read .k{font:600 clamp(17px,4.6vw,27px)/1.2 var(--mono)}
+.read small{display:block;color:var(--mut);font:11px/1.5 var(--mono)}
+.eph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-family:var(--mono)}
+.eph span{display:block;color:var(--mut);font:11px "Barlow",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.sl{display:grid;gap:4px}
+.sl label{display:flex;justify-content:space-between;gap:8px;color:var(--mut)}
+.sl output{color:var(--fg);font-family:var(--mono)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--track,var(--line))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6px;border-radius:50%;background:var(--sun);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--sun)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--track,var(--line))}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--sun);border:3px solid var(--bg)}
+a{color:var(--sky)}textarea{width:100%;box-sizing:border-box;resize:vertical}
+input:disabled{opacity:.45}
+button,select,textarea,input[type=text],input[type=date]{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 10px;min-width:0;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{border-color:var(--sun);color:var(--sun)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.grow{flex:1 1 160px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:12px var(--mono);font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:400}th:first-child,td:first-child{text-align:left}
+tbody tr{cursor:pointer}tr.night{color:var(--mut)}tr.sel{background:#26323c}
+i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+canvas{display:block;width:100%;height:260px;cursor:crosshair;image-rendering:pixelated}
+.note{color:var(--mut);font-size:12px;max-width:75ch;margin:8px 0 0}
+.leg{display:flex;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:12px;margin-top:6px}
+@media(pointer:coarse){input[type=range]{height:38px}input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:-10px}input[type=range]::-moz-range-thumb{width:22px;height:22px}button,select,input[type=date]{min-height:44px}button{touch-action:manipulation}}
+@media(max-width:760px){input[type=text],input[type=date],select,textarea{font-size:16px}}
+@media(max-width:600px){th,td{padding:7px 4px}th:nth-child(2),td:nth-child(2),th:nth-child(4),td:nth-child(4),th:nth-child(8),td:nth-child(8),th:nth-child(9),td:nth-child(9){display:none}}
+#chart,#year{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
+<div class="wrap">
+<header><h1>Luce del Sole</h1><div id="where"></div></header>
+<div class="leg" id="scale" aria-label="Scala colori" style="margin:0"></div>
+<div class="top">
+ <div class="col">
+  <section class="panel"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg>
+   <div class="leg"><span style="color:var(--sun)">— alba</span><span style="color:var(--set)">— tramonto</span><span>- - solstizi</span><span>centro = zenit, bordo = orizzonte</span></div></section>
+ </div>
+ <div class="col">
+  <section class="panel col" style="gap:10px"><h2 style="margin:0">Che cielo c'è</h2>
+  <div class="row" role="group" aria-label="Condizione del cielo"><button data-s="limpido">Limpido</button><button data-s="velato">Velato</button><button data-s="nuvoloso">Nuvoloso</button><button data-s="molto">Molto nuvoloso</button><button data-s="live">Meteo reale</button></div>
+  <div id="wxbox" class="col" style="gap:8px" hidden>
+   <div id="wxmsg" role="status"></div>
+   <div id="wxpaste" class="col" style="gap:8px" hidden>
+    <div class="note" style="margin:0">Qui la pagina non può collegarsi da sola ai servizi meteo. 1) Apri il link. 2) Seleziona tutto il testo e copialo. 3) Incollalo qui e premi Carica.</div>
+    <div class="row"><a id="wxl1" target="_blank" rel="noopener">Apri dati meteo</a><a id="wxl2" target="_blank" rel="noopener">Apri dati foschia (facoltativo)</a></div>
+    <textarea id="wxtxt" rows="3" aria-label="Dati meteo copiati" placeholder="Incolla qui il testo"></textarea>
+    <div class="row"><button id="wxload">Carica</button></div>
+   </div>
+   <div class="row"><button id="wxref" hidden>Aggiorna ora</button></div>
+  </div>
+  </section>
+  <div class="reads" id="reads"></div>
+  <section class="panel eph" id="eph"></section>
+  <section class="panel col">
+   <div class="sl"><label for="time">Ora locale <output id="timeO"></output></label><input type="range" id="time" min="0" max="1439" step="5"></div>
+   <div class="sl"><label for="day">Giorno dell'anno <output id="dayO"></output></label><input type="range" id="day" min="1" max="365"></div>
+   <div class="row"><input type="date" id="date" aria-label="Data"><button data-d="today">Oggi</button><button data-d="3-20">Equin. mar</button><button data-d="6-21">Solst. giu</button><button data-d="9-23">Equin. set</button><button data-d="12-21">Solst. dic</button></div>
+   <div class="row"><button id="play">▶ Anima la giornata</button><button id="now">Adesso</button></div>
+  </section>
+ </div>
+</div>
+<section class="panel"><h2>Altezza del sole e temperatura colore nella giornata</h2><svg id="chart"></svg>
+ <div class="leg"><span style="color:var(--fg)">━ combinata</span><span style="color:var(--sun)">━ sole diretto</span><span style="color:var(--sky)">━ cielo</span><span>area = altezza del sole</span></div></section>
+<div class="top">
+ <section class="panel col"><h2 style="margin:0">Posizione</h2>
+  <select id="city" aria-label="Località"></select>
+  <div class="row"><input type="text" id="coord" class="grow" placeholder="Incolla coordinate: 45.4642, 9.1900" aria-label="Coordinate"><button id="go">Usa coordinate</button><button id="gps" hidden>Usa la mia posizione</button></div>
+  <div class="note" id="msg" style="margin:0">Per la tua posizione esatta: in Google Maps tieni premuto sul punto, copia le coordinate e incollale qui.</div>
+  <div class="sl"><label for="lat">Latitudine <output id="latO"></output></label><input type="range" id="lat" min="-89" max="89" step="0.1"></div>
+  <div class="sl"><label for="lon">Longitudine <output id="lonO"></output></label><input type="range" id="lon" min="-180" max="180" step="0.1"></div>
+  <div class="row"><label for="tz">Fuso orario</label><select id="tz" class="grow"></select></div>
+ </section>
+ <section class="panel col"><h2 style="margin:0">Cielo e soggetto</h2>
+  <div class="sl"><label for="haze">Foschia (aerosol) <output id="hazeO"></output></label><input type="range" id="haze" min="0.01" max="0.4" step="0.01"></div>
+  <div class="sl"><label for="veil">Velature (nubi alte) <output id="veilO"></output></label><input type="range" id="veil" min="0" max="100" step="5"></div>
+  <div class="sl"><label for="cloud">Copertura nuvolosa <output id="cloudO"></output></label><input type="range" id="cloud" min="0" max="100" step="5"></div>
+  <div class="row"><span>Combinata su:</span><button id="sh">Piano orizzontale</button><button id="sf">Volto rivolto al sole</button></div>
+  <p class="note">“Orizzontale” è la luce che cade a terra o su un piano. “Rivolto al sole” è una superficie verticale girata verso il sole, come un volto illuminato di fronte.</p>
+ </section>
+</div>
+<section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section class="panel"><h2>Tutto l'anno</h2>
+ <div class="row" style="margin-bottom:8px"><button data-m="comb">Combinata</button><button data-m="sun">Sole</button><button data-m="sky">Cielo</button></div>
+ <canvas id="year" aria-label="Mappa annuale: mesi in orizzontale, ore in verticale"></canvas>
+ <div class="row" style="justify-content:space-between;color:var(--mut);font:11px var(--mono)" id="months"></div>
+ <p class="note" id="yinfo">Mesi in orizzontale, ore da 00 (in alto) a 24. Tocca un punto per scegliere giorno e ora.</p></section>
+<p class="note">I riquadri grandi mostrano il colore reale della luce. Bussola, cursore, tabella e mappa annuale usano la scala colori in alto, più marcata. I salti nella mappa annuale sono i cambi di ora legale.</p>
+<p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto). La mappa annuale usa sempre il cielo scelto a mano.</p>
+<p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
+</div>
+<script>
+const D2R=Math.PI/180;
+// Spettro extra-atmosferico (W/m2/nm) 380-780 nm, passo 10
+const E0=[1.12,1.15,1.55,1.72,1.70,1.58,1.85,2.04,2.05,2.00,2.03,1.93,1.92,1.90,1.83,1.89,1.88,1.87,1.82,1.83,1.84,1.76,1.77,1.72,1.69,1.65,1.62,1.55,1.56,1.53,1.49,1.45,1.42,1.40,1.36,1.33,1.29,1.27,1.24,1.21,1.19];
+const OZ=[0,0,0,0,0,.001,.002,.003,.006,.009,.014,.021,.030,.040,.048,.063,.075,.085,.103,.120,.112,.115,.125,.115,.105,.090,.079,.067,.057,.048,.036,.028,.023,.018,.014,.011,.010,.009,.007,.004,0];
+const WL=E0.map((_,i)=>380+10*i);
+function g(x,m,a,b){const t=(x-m)/(x<m?a:b);return Math.exp(-.5*t*t)}
+const CMF=WL.map(l=>[1.056*g(l,599.8,37.9,31)+.362*g(l,442,16,26.7)-.065*g(l,501.1,20.4,26.2),.821*g(l,568.8,46.9,40.5)+.286*g(l,530.9,16.3,31.1),1.217*g(l,437,11.8,36)+.681*g(l,459,26,13.8)]);
+function XYZ(s){let X=0,Y=0,Z=0;for(let i=0;i<s.length;i++){X+=s[i]*CMF[i][0];Y+=s[i]*CMF[i][1];Z+=s[i]*CMF[i][2]}return[X*10*683,Y*10*683,Z*10*683]}
+const uv=([X,Y,Z])=>{const d=X+15*Y+3*Z;return[4*X/d,6*Y/d]};
+const LOCUS=[];for(let m=10;m<=1000;m+=1){const T=1e6/m;const s=WL.map(l=>{const x=l*1e-9;return 1/(Math.pow(x,5)*(Math.exp(.014388/(x*T))-1))*1e-30});LOCUS.push([m,...uv(XYZ(s))])}
+function cctOf(c){const[u,v]=uv(c);let bi=0,bd=1e9;for(let i=0;i<LOCUS.length;i++){const d=(LOCUS[i][1]-u)**2+(LOCUS[i][2]-v)**2;if(d<bd){bd=d;bi=i}}
+ let m=LOCUS[bi][0];if(bi>0&&bi<LOCUS.length-1){const f=i=>Math.hypot(LOCUS[i][1]-u,LOCUS[i][2]-v);const a=f(bi-1),b=f(bi),cc=f(bi+1),den=a-2*b+cc;if(den>0)m+=.5*(a-cc)/den}
+ const duv=Math.sqrt(bd)*(v>=LOCUS[bi][2]?1:-1);return{K:1e6/m,duv,limit:bi===0}}
+function solar(ms,lat,lon){const jd=ms/864e5+2440587.5,T=(jd-2451545)/36525;
+ const L0=(280.46646+T*(36000.76983+T*.0003032))%360,M=357.52911+T*(35999.05029-.0001537*T),e=.016708634-T*(.000042037+.0000001267*T);
+ const C=Math.sin(M*D2R)*(1.914602-T*(.004817+.000014*T))+Math.sin(2*M*D2R)*(.019993-.000101*T)+Math.sin(3*M*D2R)*.000289;
+ const om=125.04-1934.136*T,lam=L0+C-.00569-.00478*Math.sin(om*D2R);
+ const ep=23+(26+(21.448-T*(46.815+T*(.00059-T*.001813)))/60)/60+.00256*Math.cos(om*D2R);
+ const dec=Math.asin(Math.sin(ep*D2R)*Math.sin(lam*D2R));const y=Math.tan(ep*D2R/2)**2;
+ const eq=4/D2R*(y*Math.sin(2*L0*D2R)-2*e*Math.sin(M*D2R)+4*e*y*Math.sin(M*D2R)*Math.cos(2*L0*D2R)-.5*y*y*Math.sin(4*L0*D2R)-1.25*e*e*Math.sin(2*M*D2R));
+ const min=((ms/60000)%1440+1440)%1440;let H=((min+eq+4*lon)/4-180);H=((H+180)%360+360)%360-180;
+ const p=lat*D2R,h=H*D2R;
+ const alt=Math.asin(Math.sin(p)*Math.sin(dec)+Math.cos(p)*Math.cos(dec)*Math.cos(h))/D2R;
+ const az=(Math.atan2(Math.sin(h),Math.cos(h)*Math.sin(p)-Math.tan(dec)*Math.cos(p))/D2R+180+360)%360;
+ return{alt,az,dec:dec/D2R,eq}}
+const refr=a=>a<-1?a:a+1.02/Math.tan((a+10.3/(a+5.11))*D2R)/60;
+// direct: spettro normale al sole; diffuse: spettro orizzontale del cielo sereno
+function clearSky(alt,beta){const a=Math.max(alt,0),cz=Math.max(Math.sin(a*D2R),.0001);
+ let m=1/(cz+.50572*Math.pow(a+6.07995,-1.6364));if(m>10)m=10+(m-10)*.5;const k=22/6371,mo=(1+k)/Math.sqrt(cz*cz+2*k);
+ const dir=[],dif=[];for(let i=0;i<WL.length;i++){const u=WL[i]/1000,tr=.008735*Math.pow(u,-4.08),ta=beta*Math.pow(u,-1.3),w=.92;
+  const To=Math.exp(-OZ[i]*.3*mo),Tr=Math.exp(-tr*m),Taa=Math.exp(-(1-w)*ta*m),Tas=Math.exp(-w*ta*m);
+  dir.push(E0[i]*To*Tr*Taa*Tas);
+  const h=E0[i]*cz*To*Taa;dif.push(h*((1-Math.pow(Tr,.95))*.5+Math.pow(Tr,1.5)*(1-Tas)*.8))}
+ return{dir,dif}}
+// Crepuscolo (valori tipici misurati): altezza, mired, lux, duv
+const TW=[[-12,80,.008,0],[-9,72,.25,-.001],[-6,82,3.4,-.002],[-4,95,25,-.002],[-2,108,115,-.001],[0,118,400,0]];
+function lerpTab(a){for(let i=1;i<TW.length;i++)if(a<=TW[i][0]){const p=TW[i-1],q=TW[i],f=Math.max(0,(a-p[0])/(q[0]-p[0]));return[p[1]+(q[1]-p[1])*f,Math.exp(Math.log(p[2])+(Math.log(q[2])-Math.log(p[2]))*f),p[3]+(q[3]-p[3])*f]}return TW[TW.length-1].slice(1)}
+function fromMired(m,lux,duv){const i=Math.max(0,Math.min(LOCUS.length-1,Math.round(m)-10));let[,u,v]=LOCUS[i];v+=duv;const d=2*u-8*v+4,x=3*u/d,y=2*v/d;return[x/y*lux,lux,(1-x-y)/y*lux]}
+const add=(a,b,k=1,j=1)=>a.map((v,i)=>v*k+b[i]*j);
+function info(c){if(!c||c[1]<.004)return null;return{...cctOf(c),lux:c[1],xyz:c}}
+// surf: 'h' orizzontale, 'f' verticale rivolta al sole
+function light(alt,beta,cloud,surf,veil=0){const app=refr(alt),BL=5;
+ const cs=clearSky(app,beta);const sunUp=alt>-.833;
+ const vis=sunUp?Math.min(1,(alt+.833)/1.1):0;
+ const dirN=XYZ(cs.dir).map(v=>v*vis);
+ let sky;
+ if(app>=BL)sky=XYZ(cs.dif);
+ else if(app>0){const hi=XYZ(clearSky(BL,beta).dif),hc=cctOf(hi),f=app/BL,t=TW[TW.length-1];
+  sky=fromMired(t[1]+(1e6/hc.K-t[1])*f,Math.exp(Math.log(t[2])+(Math.log(hi[1])-Math.log(t[2]))*f),t[3]+(hc.duv-t[3])*f)}
+ else if(alt>-12){const[m,l,d]=lerpTab(app);sky=fromMired(m,l,d)}
+ else sky=[0,0,0];
+ // nuvole: luce globale diffusa, attenuata e leggermente piu fredda
+ const globH=add(sky,dirN,1,Math.max(0,Math.sin(Math.max(app,0)*D2R)));
+ let ov=[0,0,0];if(globH[1]>0){const gc=cctOf(globH),m=1e6/gc.K;const om=app>8?Math.max(100,Math.min(m-14,158)):m;const f=Math.max(0,Math.min(1,(app)/8));ov=fromMired(m+(om-m)*f,globH[1]*(.32-.18*cloud*cloud),.003*f)}
+ // velature (nubi alte sottili): attenuano il sole e sbiancano il cielo
+ let white=[0,0,0];if(globH[1]>0){const gm=1e6/cctOf(globH).K,f=Math.max(0,Math.min(1,app/8));white=fromMired(gm+(Math.min(gm,160)-gm)*f*.7,sky[1]+dirN[1]*Math.max(0,Math.sin(Math.max(app,0)*D2R))*.25,.001*f)}
+ const clear=add(sky,white,1-veil,veil),sunT=1-.4*veil;
+ const c=cloud, skyT=add(clear,ov,1-c,c), dirT=dirN.map(v=>v*sunT*Math.pow(1-c,1.5));
+ const kd=surf==='f'?Math.cos(Math.max(app,0)*D2R):Math.max(0,Math.sin(Math.max(app,0)*D2R));
+ const ks=surf==='f'?.5:1;
+ const comb=add(skyT,dirT,ks,kd);
+ return{sun:sunUp&&c<.9?info(dirT):null,sky:info(skyT),comb:info(comb),app}}
+
+const $=id=>document.getElementById(id);
+const CITIES=[["Roma",41.90,12.50,"Europe/Rome"],["Milano",45.46,9.19,"Europe/Rome"],["Torino",45.07,7.69,"Europe/Rome"],["Venezia",45.44,12.32,"Europe/Rome"],["Bologna",44.49,11.34,"Europe/Rome"],["Firenze",43.77,11.26,"Europe/Rome"],["Napoli",40.85,14.27,"Europe/Rome"],["Bari",41.12,16.87,"Europe/Rome"],["Palermo",38.12,13.36,"Europe/Rome"],["Cagliari",39.22,9.12,"Europe/Rome"],["Londra",51.51,-.13,"Europe/London"],["Parigi",48.86,2.35,"Europe/Paris"],["Berlino",52.52,13.40,"Europe/Berlin"],["Madrid",40.42,-3.70,"Europe/Madrid"],["Reykjavík",64.15,-21.94,"Atlantic/Reykjavik"],["Tromsø",69.65,18.96,"Europe/Oslo"],["New York",40.71,-74.01,"America/New_York"],["Los Angeles",34.05,-118.24,"America/Los_Angeles"],["Dubai",25.20,55.27,"Asia/Dubai"],["Colombo",6.93,79.85,"Asia/Colombo"],["Tokyo",35.68,139.69,"Asia/Tokyo"],["Sydney",-33.87,151.21,"Australia/Sydney"],["Città del Capo",-33.92,18.42,"Africa/Johannesburg"],["Buenos Aires",-34.60,-58.38,"America/Argentina/Buenos_Aires"]];
+const today=new Date(),Y0=today.getFullYear();
+const S={name:"Roma",lat:41.9,lon:12.5,tz:"Europe/Rome",y:Y0,m:today.getMonth()+1,d:today.getDate(),min:today.getHours()*60+today.getMinutes()-today.getMinutes()%5,haze:.07,cloud:0,veil:0,live:false,surf:'h',mode:'comb'};
+const KEEP=['name','lat','lon','tz','haze','cloud','veil','live','surf','mode'];
+try{const o=JSON.parse(localStorage.getItem('luce'));if(o)KEEP.forEach(k=>{if(o[k]!==undefined)S[k]=o[k]})}catch(e){}
+const save=()=>{try{localStorage.setItem('luce',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}};
+const FMT={};
+function tzOff(ms){if(S.tz==='solar')return Math.round(S.lon/15)*60;
+ const f=FMT[S.tz]||(FMT[S.tz]=new Intl.DateTimeFormat('en-US',{timeZone:S.tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}));
+ const p={};f.formatToParts(ms).forEach(x=>p[x.type]=+x.value);return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-ms)/6e4)}
+let OC={};
+function utc(y,m,d,min){const key=S.tz+S.lon+y+'-'+m+'-'+d;let o=OC[key];if(o===undefined)o=OC[key]=tzOff(Date.UTC(y,m-1,d,12));return Date.UTC(y,m-1,d,0,min)-o*6e4}
+const PRE={limpido:[0,0],velato:[0,80],nuvoloso:[60,20],molto:[95,0]};
+const NOMI={limpido:'Limpido',velato:'Velato',nuvoloso:'Nuvoloso',molto:'Molto nuvoloso'};
+const kind=(c,v)=>c>=.8?'molto':c>=.3?'nuvoloso':(v>=.3||c>=.1)?'velato':'limpido';
+// meteo reale: {key, got, w:[[ms,low,mid,high,total]], a:[[ms,aod]]}
+let WX=null;try{WX=JSON.parse(localStorage.getItem('luce-wx'))}catch(e){}
+const wxKey=()=>S.lat.toFixed(2)+','+S.lon.toFixed(2);
+function interp(arr,ms){if(!arr||!arr.length||ms<arr[0][0]||ms>arr[arr.length-1][0])return null;let a=0,b=arr.length-1;while(b-a>1){const k=(a+b)>>1;if(arr[k][0]<=ms)a=k;else b=k}const p=arr[a],q=arr[b];if(q[0]-p[0]>5*36e5)return null;const f=q[0]===p[0]?0:(ms-p[0])/(q[0]-p[0]);return p.map((v,i)=>v+(q[i]-v)*f)}
+function skyAt(ms,manual){if(S.live&&!manual&&WX&&WX.key===wxKey()){const r=interp(WX.w,ms);if(r){const low=r[1]/100,mid=r[2]/100,high=r[3]/100,c=1-(1-low)*(1-.75*mid),aq=interp(WX.a,ms);return{c:Math.min(.97,c),v:high,haze:aq?Math.max(.01,Math.min(.4,aq[1]*.46)):S.haze,real:true,tot:r[4]}}}return{c:S.cloud/100,v:S.veil/100,haze:S.haze,real:false}}
+const at=(min,m=S.m,d=S.d,manual=false)=>{const ms=utc(S.y,m,d,min),s=solar(ms,S.lat,S.lon),w=skyAt(ms,manual);return{...s,...light(s.alt,w.haze,w.c,S.surf,w.v),alt:s.alt,az:s.az,w}};
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
+const kt=o=>!o?'—':o.limit?'>100000':String(Math.round(o.K/10)*10);
+function rgb(o){if(!o)return'#232c34';const[X,Y,Z]=o.xyz.map(v=>v/o.xyz[1]);let c=[3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.204*Y+1.057*Z];const mx=Math.max(...c);c=c.map(v=>Math.max(0,v/mx));return'rgb('+c.map(v=>Math.round(255*(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055))).join(',')+')'}
+const SC=[[1800,255,80,30],[2700,255,135,40],[3500,255,180,70],[4500,255,218,130],[5600,244,241,230],[7000,180,214,255],[10000,100,166,255],[15000,72,102,215]];
+function scala(o){if(!o)return'#232c34';const k=Math.max(1800,Math.min(15000,o.K));let i=1;while(k>SC[i][0])i++;const a=SC[i-1],b=SC[i],f=(k-a[0])/(b[0]-a[0]);return`rgb(${[1,2,3].map(j=>Math.round(a[j]+(b[j]-a[j])*f))})`}
+const lux=v=>v>=100?Math.round(v).toLocaleString('it-IT'):v>=1?v.toFixed(1):v.toFixed(2);
+const doy=()=>Math.round((Date.UTC(S.y,S.m-1,S.d)-Date.UTC(S.y,0,0))/864e5);
+function phase(a){return a>50?'Sole alto':a>6?'Giorno':a>-.833?'Golden hour':a>-4?'Crepuscolo dorato':a>-6?'Ora blu':a>-12?'Crepuscolo nautico':'Notte'}
+// eventi del giorno (passo 2 min con interpolazione)
+function events(m=S.m,d=S.d){const alt=t=>solar(utc(S.y,m,d,t),S.lat,S.lon).alt;let r={},p=alt(0),mx=-99;for(let t=2;t<=1440;t+=2){const a=alt(t);if(a>mx){mx=a;r.noon=t}if(p<-.833&&a>=-.833&&r.rise===undefined)r.rise=t-2+2*(-.833-p)/(a-p);if(p>=-.833&&a<-.833)r.set=t-2+2*(p+.833)/(p-a);p=a}r.max=mx;return r}
+const P=(alt,az,R=170)=>{const r=R*(90-alt)/90,t=az*D2R;return[200+r*Math.sin(t),200-r*Math.cos(t)]};
+const L=(a,b,st)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${st}/>`;
+const T=(x,y,s,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${extra}>${s}</text>`;
+function pathOf(m,d,step=10){const pts=[];for(let t=0;t<=1440;t+=step){const s=solar(utc(S.y,m,d,t),S.lat,S.lon);pts.push({t,...s})}return pts}
+function dome(cur,ev){let h='<circle cx="200" cy="200" r="170" fill="#111a21" stroke="#3a4852"/>';
+ [30,60].forEach(a=>h+=`<circle cx="200" cy="200" r="${170*(90-a)/90}" fill="none" stroke="#26323b"/>`+T(200,200-170*(90-a)/90-3,a+'°'));
+ for(let a=0;a<360;a+=30)h+=L([200,200],P(0,a),'stroke="#222d35"');
+ [["N",0],["E",90],["S",180],["O",270]].forEach(([n,a])=>{const p=P(0,a,186);h+=T(p[0],p[1]+4,n,'style="fill:#e8eef2;font-weight:600;font-size:14px"')});
+ const line=(pts,st)=>{let d='',on=false;pts.forEach(s=>{if(s.alt<0){on=false;return}const p=P(s.alt,s.az);d+=(on?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);on=true});return`<path d="${d}" fill="none" ${st}/>`};
+ h+=line(pathOf(6,21),'stroke="#8c9ba7" stroke-dasharray="4 4"')+line(pathOf(12,21),'stroke="#8c9ba7" stroke-dasharray="4 4"');
+ [['rise','#ffc531'],['set','#ff6b3d']].forEach(([k,c])=>{if(ev[k]!==undefined){const s=at(ev[k]),p=P(0,s.az);h+=L([200,200],p,`stroke="${c}" stroke-width="3"`)}});
+ const day=pathOf(S.m,S.d,5);
+ for(let i=1;i<day.length;i++){const a=day[i-1],b=day[i];if(a.alt<0||b.alt<0)continue;h+=L(P(a.alt,a.az),P(b.alt,b.az),`stroke="${scala(at(b.t).comb)}" stroke-width="7" stroke-linecap="round"`)}
+ day.forEach(s=>{if(s.t%60||s.t>=1440||s.alt<0)return;const p=P(s.alt,s.az);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#0d1216"/>`+T(p[0],p[1]-9,s.t/60,'style="fill:#e8eef2"')});
+ if(cur.alt>-.833){const p=P(Math.max(cur.alt,0),cur.az),sh=P(0,(cur.az+180)%360,Math.min(160,40/Math.tan(Math.max(cur.alt,1)*D2R)));
+  h+=L([200,200],sh,'stroke="#000" stroke-width="6" opacity=".65"')+L([200,200],p,'stroke="#ffc531" stroke-width="2"')+`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="#ffc531" opacity=".25"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${rgb(cur.sun||cur.comb)}" stroke="#ffc531" stroke-width="2"/>`}
+ else h+=L([200,200],P(0,cur.az),'stroke="#62b4ff" stroke-dasharray="3 5"')+T(200,330,'sole sotto l\'orizzonte');
+ h+='<circle cx="200" cy="200" r="5" fill="#e8eef2"/>';$('dome').innerHTML=h}
+let DAY=[],CW=900;
+function chart(){const W=CW=Math.max(300,$('chart').clientWidth||900),H=300,l=44,r=36,x=t=>l+(W-l-r)*t/1440;
+ const KMIN=1500,KMAX=20000,yk=k=>20+250*(1-Math.log(Math.min(KMAX,Math.max(KMIN,k))/KMIN)/Math.log(KMAX/KMIN)),ya=a=>270-250*(a+20)/110;
+ let h='';for(let i=0;i<DAY.length-1;i++){const s=DAY[i];h+=`<rect x="${x(s.t)}" y="274" width="${x(DAY[i+1].t)-x(s.t)+.6}" height="10" fill="${scala(s.comb)}"/>`}
+ let a=`M${x(0)} ${ya(0)}`;DAY.forEach(s=>a+=`L${x(s.t)} ${ya(Math.max(s.alt,0))}`);h+=`<path d="${a}L${x(1440)} ${ya(0)}Z" fill="#ffc531" opacity=".13"/>`;
+ h+=`<path d="${DAY.map((s,i)=>(i?'L':'M')+x(s.t)+' '+ya(Math.max(s.alt,-20))).join('')}" fill="none" stroke="#ffc531" stroke-dasharray="2 3" opacity=".7"/>`;
+ [2000,3200,4300,5600,10000,20000].forEach(k=>h+=L([l,yk(k)],[W-r,yk(k)],'stroke="#2a353e"')+`<text x="${l-6}" y="${yk(k)+4}" text-anchor="end">${k>=10000?k/1000+'k':k}</text>`);
+ [0,30,60,90].forEach(v=>h+=`<text x="${W-r+5}" y="${ya(v)+4}">${v}°</text>`);h+=L([l,ya(0)],[W-r,ya(0)],'stroke="#ff6b3d" opacity=".6"');
+ for(let t=0;t<=24;t+=W<600?4:2)h+=T(x(t*60),298,t);
+ [['sky','#62b4ff'],['sun','#ffc531'],['comb','#e8eef2']].forEach(([k,c])=>{let d='',on=false;DAY.forEach(s=>{const o=s[k];if(!o){on=false;return}d+=(on?'L':'M')+x(s.t).toFixed(1)+' '+yk(o.K).toFixed(1);on=true});h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${k==='comb'?3:2}"/>`});
+ h+=`<g id="cursor">${L([x(S.min),16],[x(S.min),284],'stroke="#e8eef2"')}</g>`;
+ const s=$('chart');s.setAttribute('viewBox',`0 0 ${W} 302`);s.innerHTML=h}
+function table(){let h='';for(let i=0;i<24;i++){const s=at(i*60);h+=`<tr tabindex="0" data-t="${i*60}" class="${s.alt<-.833?'night':''}"><td><i class="d" style="background:${scala(s.comb)}"></i>${hm(i*60)}</td><td style="text-align:left">${NOMI[kind(s.w.c,s.w.v)]}${s.w.real?' '+Math.round(s.w.tot)+'%':S.live?' (manuale)':''}</td><td>${s.alt.toFixed(1)}°</td><td>${s.az.toFixed(0)}°</td><td>${kt(s.sun)}</td><td>${kt(s.sky)}</td><td><b>${kt(s.comb)}</b></td><td>${s.comb?(s.comb.duv>=0?'+':'')+s.comb.duv.toFixed(4):'—'}</td><td>${s.comb?lux(s.comb.lux):'—'}</td></tr>`}
+ $('tb').innerHTML=h;$('th').textContent=`Ora per ora, ${S.d}/${S.m}/${S.y}`}
+function year(){const c=$('year'),W=122,H=96;c.width=W;c.height=H;const g2=c.getContext('2d');
+ for(let i=0;i<W;i++){const dt=new Date(Date.UTC(S.y,0,1+i*3));for(let j=0;j<H;j++){g2.fillStyle=scala(at(j*15,dt.getUTCMonth()+1,dt.getUTCDate(),true)[S.mode]);g2.fillRect(i,j,1,1)}}
+ // curve di alba e tramonto
+ g2.fillStyle='#0d1216';for(let i=0;i<W;i++){const dt=new Date(Date.UTC(S.y,0,1+i*3)),e=events(dt.getUTCMonth()+1,dt.getUTCDate());[e.rise,e.set].forEach(t=>{if(t!==undefined)g2.fillRect(i,Math.floor(t/15),1,1)})}}
+const track=(el,fn,n=48)=>{const st=[];for(let i=0;i<=n;i++)st.push(fn(i/n)+' '+(i/n*100).toFixed(1)+'%');el.style.setProperty('--track',`linear-gradient(90deg,${st.join(',')})`)};
+let EV;
+function now(){const c=at(S.min);dome(c,EV);
+ $('reads').innerHTML=[['Sole diretto','sun'],['Cielo','sky'],['Combinata','comb']].map(([n,k])=>{const o=c[k];return`<div class="read"><div class="sw" style="background:${rgb(o)}"></div><div class="b"><div class="n">${n}</div><div class="k">${o?kt(o)+'K':'—'}</div><small>${o?lux(o.lux)+' lx':k==='sun'?(c.alt>-.833?'coperto dalle nubi':'tramontato'):'buio'}</small><small>${o?Math.round(1e6/o.K)+' mired · Δuv '+(o.duv>=0?'+':'')+o.duv.toFixed(3):'&nbsp;'}</small></div></div>`}).join('');
+ const e=(l,v)=>`<div><span>${l}</span>${v}</div>`,t=v=>v===undefined?'—':hm(Math.floor(v));
+ $('eph').innerHTML=e('Altezza sole',c.alt.toFixed(1)+'°')+e('Azimut',c.az.toFixed(1)+'°')+e('Fase',phase(c.alt))+e('Alba',t(EV.rise))+e('Culmine',t(EV.noon)+' · '+EV.max.toFixed(1)+'°')+e('Tramonto',t(EV.set))+e('Ombra (h = 1 m)',c.alt>1?(1/Math.tan(c.alt*D2R)).toFixed(2)+' m':'—')+e('Combinata − 5600 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/5600)):'—')+e('Combinata − 3200 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/3200)):'—');
+ $('timeO').textContent=hm(S.min);$('time').value=S.min;
+ const x=44+(CW-80)*S.min/1440,l=document.querySelector('#cursor line');if(l){l.setAttribute('x1',x);l.setAttribute('x2',x)}
+ document.querySelectorAll('#tb tr').forEach(r=>r.classList.toggle('sel',+r.dataset.t===Math.floor(S.min/60)*60))}
+function labels(){const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
+ $('where').textContent=`${S.name} · ${S.lat.toFixed(3)}, ${S.lon.toFixed(3)} · UTC${off<0?'−':'+'}${Math.floor(o/60)}${o%60?':'+String(o%60).padStart(2,'0'):''}`;
+ $('dayO').textContent=new Date(Date.UTC(S.y,S.m-1,S.d)).toLocaleDateString('it-IT',{day:'numeric',month:'long',timeZone:'UTC'});$('day').value=doy();$('day').max=new Date(Date.UTC(S.y,1,29)).getUTCMonth()===1?366:365;
+ $('date').value=`${S.y}-${String(S.m).padStart(2,'0')}-${String(S.d).padStart(2,'0')}`;
+ $('lat').value=S.lat;$('lon').value=S.lon;$('latO').textContent=S.lat.toFixed(2)+'°';$('lonO').textContent=S.lon.toFixed(2)+'°';
+ $('haze').value=S.haze;$('hazeO').textContent=S.haze<.05?'aria tersa':S.haze<.12?'normale':S.haze<.22?'foschia':'molta foschia / smog';
+ $('cloud').value=S.cloud;$('cloudO').textContent=S.cloud+'%';$('veil').value=S.veil;$('veilO').textContent=S.veil+'%';
+ $('cloud').disabled=$('veil').disabled=S.live;
+ document.querySelectorAll('[data-s]').forEach(b=>{const k=b.dataset.s;b.setAttribute('aria-pressed',k==='live'?S.live:!S.live&&PRE[k][0]===S.cloud&&PRE[k][1]===S.veil)});wxUI();$('tz').value=S.tz;
+ const ci=CITIES.findIndex(c=>c[0]===S.name);$('city').value=ci<0?'':ci;
+ $('sh').setAttribute('aria-pressed',S.surf==='h');$('sf').setAttribute('aria-pressed',S.surf==='f');
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode))}
+function refreshDay(){if(S.live&&!window.claude&&(!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch();EV=events();DAY=[];for(let t=0;t<=1440;t+=10)DAY.push({t,...at(t)});labels();chart();table();
+ track($('time'),f=>scala(at(f*1439).comb),96);now()}
+let yt,pend;
+function refresh(all=true){if(!pend){pend=requestAnimationFrame(()=>{pend=0;refreshDay()})}if(all){clearTimeout(yt);yt=setTimeout(year,200);save()}}
+$('city').innerHTML='<option value="">Posizione personalizzata</option>'+CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+let zones=[];try{zones=Intl.supportedValuesOf('timeZone')}catch(e){}
+zones=[...new Set([...zones,...CITIES.map(c=>c[3]),S.tz])].filter(z=>z!=='solar').sort();
+$('tz').innerHTML='<option value="solar">Automatico dalla longitudine (senza ora legale)</option>'+zones.map(z=>`<option>${z}</option>`).join('');
+$('city').onchange=e=>{const c=CITIES[e.target.value];if(!c)return;[S.name,S.lat,S.lon,S.tz]=c;refresh()};
+$('tz').onchange=e=>{S.tz=e.target.value;refresh()};
+['lat','lon'].forEach(k=>$(k).oninput=e=>{S[k]=+e.target.value;S.name='Posizione personalizzata';S.tz='solar';refresh()});
+function setPos(la,lo,name){S.lat=la;S.lon=lo;S.name=name;let z='solar';try{const b=Intl.DateTimeFormat().resolvedOptions().timeZone;const prev=S.tz;S.tz=b;if(Math.abs(tzOff(Date.UTC(S.y,0,15))-lo*4)<=150&&zones.includes(b))z=b;S.tz=prev}catch(e){}S.tz=z;refresh()}
+$('go').onclick=()=>{const m=$('coord').value.trim().match(/^\(?\s*(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)\s*\)?$/);if(!m||Math.abs(m[1])>90||Math.abs(m[2])>180){$('msg').textContent='Coordinate non riconosciute. Scrivi latitudine e longitudine in gradi decimali, ad esempio 45.4642, 9.1900';return}setPos(+m[1],+m[2],'La mia posizione');$('msg').textContent='Posizione impostata. Controlla che il fuso orario sia corretto.'};
+$('coord').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+// il GPS funziona solo aprendo il file HTML fuori da claude.ai
+if(!window.claude&&navigator.geolocation){$('gps').hidden=false;$('gps').onclick=()=>{$('msg').textContent='Cerco la posizione…';navigator.geolocation.getCurrentPosition(p=>{setPos(p.coords.latitude,p.coords.longitude,'La mia posizione');$('msg').textContent='Posizione rilevata.'},()=>{$('msg').textContent='Posizione non disponibile. Su iPhone attiva Localizzazione in Impostazioni > Privacy e sicurezza e consentila al browser. Oppure scegli una città.'},{timeout:15000,maximumAge:3e5})}}
+const setDate=(y,m,d)=>{S.y=y;S.m=m;S.d=d};
+$('day').oninput=e=>{const y=S.y,d=new Date(Date.UTC(y,0,+e.target.value));setDate(y,d.getUTCMonth()+1,d.getUTCDate());refresh(false)};
+$('date').onchange=e=>{const p=e.target.value.split('-').map(Number);if(p[0]<1901||p[0]>2099||!p[2])return;setDate(...p);refresh()};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(b.dataset.d==='today'){const n=new Date();setDate(n.getFullYear(),n.getMonth()+1,n.getDate())}else{const[m,d]=b.dataset.d.split('-').map(Number);setDate(S.y,m,d)}refresh()});
+$('now').onclick=()=>{const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes();refresh()};
+$('time').oninput=e=>{S.min=+e.target.value;now()};
+let timer;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('play').textContent='▶ Anima la giornata'}else{$('play').textContent='❚❚ Ferma';timer=setInterval(()=>{S.min=(S.min+10)%1440;now()},80)}};
+const BASE=()=>`latitude=${S.lat.toFixed(4)}&longitude=${S.lon.toFixed(4)}&timeformat=unixtime`;
+const URL1=()=>`https://api.open-meteo.com/v1/forecast?${BASE()}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high&past_days=7&forecast_days=16`;
+const URL2=()=>`https://air-quality-api.open-meteo.com/v1/air-quality?${BASE()}&hourly=aerosol_optical_depth&past_days=7&forecast_days=5`;
+function parse(j){const h=j&&j.hourly;if(!h||!Array.isArray(h.time))throw 0;const t=h.time.map(v=>v*1000);
+ if(h.cloud_cover_low){const w=t.map((x,i)=>[x,h.cloud_cover_low[i],h.cloud_cover_mid[i],h.cloud_cover_high[i],h.cloud_cover[i]]).filter(r=>r.every(v=>typeof v==='number'&&isFinite(v)));if(!w.length)throw 0;return{w,lat:+j.latitude,lon:+j.longitude}}
+ if(h.aerosol_optical_depth){const a=t.map((x,i)=>[x,h.aerosol_optical_depth[i]]).filter(r=>r.every(v=>typeof v==='number'&&isFinite(v)));if(!a.length)throw 0;return{a,lat:+j.latitude,lon:+j.longitude}}throw 0}
+function store(p){if(!WX||WX.key!==wxKey())WX={key:wxKey()};Object.assign(WX,p.w?{w:p.w,got:Date.now()}:{a:p.a});try{localStorage.setItem('luce-wx',JSON.stringify(WX))}catch(e){}}
+let busy=false,wxErr='',tried=0;
+async function wxFetch(force){const key=wxKey();if(busy||(!force&&tried&&Date.now()-tried<6e4&&wxFetch.k===key))return;busy=true;tried=Date.now();wxFetch.k=key;wxErr='';wxUI();
+ try{const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return parse(await r.json())};const[w,a]=await Promise.allSettled([get(URL1()),get(URL2())]);if(w.status!=='fulfilled')throw 0;if(key===wxKey()){store(w.value);if(a.status==='fulfilled')store(a.value);else delete WX.a}}
+ catch(e){wxErr='Meteo non raggiungibile: controlla la connessione. Riprovo da solo tra un minuto.'}
+ busy=false;if(key!==wxKey())tried=0;refresh()}
+function wxUI(){$('wxbox').hidden=!S.live;if(!S.live)return;const inside=!!window.claude,ok=WX&&WX.key===wxKey()&&WX.w;
+ $('wxref').hidden=inside;$('wxpaste').hidden=!inside;$('wxl1').href=URL1();$('wxl2').href=URL2();
+ let m;if(busy)m='Scarico il meteo…';else if(wxErr)m=wxErr;else if(ok){const n=skyAt(utc(S.y,S.m,S.d,720));m=`Dati caricati il ${new Date(WX.got).toLocaleString('it-IT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${WX.a?', con foschia':', foschia dallo slider'}. `+(n.real?'Il giorno scelto usa il meteo reale.':'Il giorno scelto è fuori dal periodo disponibile (7 giorni indietro, 15 avanti): uso il cielo manuale.')}else m='Nessun dato meteo per questa posizione: per ora uso il cielo manuale.';$('wxmsg').textContent=m}
+$('wxref').onclick=()=>wxFetch(true);
+$('wxload').onclick=()=>{try{const p=parse(JSON.parse($('wxtxt').value.trim()));if(Math.abs(p.lat-S.lat)>.6||Math.abs(p.lon-S.lon)>.8){$('wxmsg').textContent='Questi dati sono di un\'altra posizione. Riapri il link per quella attuale.';return}if(p.a&&!(WX&&WX.key===wxKey()&&WX.w)){$('wxmsg').textContent='Carica prima i dati meteo, poi quelli della foschia.';return}store(p);wxErr='';$('wxtxt').value='';refresh()}catch(e){$('wxmsg').textContent='Testo non riconosciuto. Copia tutto il contenuto della pagina aperta dal link, dalla prima { all\'ultima }.'}};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(k==='live'){S.live=true;wxErr='';tried=0;const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes()}else{S.live=false;[S.cloud,S.veil]=PRE[k]}refresh()});
+setInterval(()=>{if(S.live&&!window.claude&&!document.hidden&&(wxErr||!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch(true)},6e4);
+$('veil').oninput=e=>{S.veil=+e.target.value;refresh()};
+$('haze').oninput=e=>{S.haze=+e.target.value;refresh()};$('cloud').oninput=e=>{S.cloud=+e.target.value;refresh()};
+$('sh').onclick=()=>{S.surf='h';refresh()};$('sf').onclick=()=>{S.surf='f';refresh()};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;refresh()});
+const pick=e=>{const r=$('chart').getBoundingClientRect(),x=(e.clientX-r.left)*CW/r.width;S.min=Math.max(0,Math.min(1435,Math.round((x-44)/(CW-80)*288)*5));now()};
+$('chart').onpointerdown=pick;$('chart').onpointermove=e=>{if(e.buttons)pick(e)};
+const row=e=>{const r=e.target.closest('tr');if(r){S.min=+r.dataset.t;now()}};$('tb').onclick=row;$('tb').onkeydown=e=>{if(e.key==='Enter')row(e)};
+$('year').onclick=e=>{const r=e.target.getBoundingClientRect(),i=Math.floor((e.clientX-r.left)/r.width*122),d=new Date(Date.UTC(S.y,0,1+i*3));setDate(d.getUTCFullYear()===S.y?S.y:S.y,d.getUTCMonth()+1,d.getUTCDate());S.min=Math.max(0,Math.min(1425,Math.floor((e.clientY-r.top)/r.height*96)*15));refresh(false);
+ setTimeout(()=>{const s=at(S.min);$('yinfo').textContent=`${S.d}/${S.m} alle ${hm(S.min)}: combinata ${kt(s.comb)} K, sole ${kt(s.sun)} K, cielo ${kt(s.sky)} K, altezza ${s.alt.toFixed(1)}°`},0)};
+$('months').innerHTML='gen feb mar apr mag giu lug ago set ott nov dic'.split(' ').map(m=>`<span>${m}</span>`).join('');$('months').style.flexWrap='nowrap';$('months').style.gap='0';
+// aperta nel browser: parte su adesso con meteo reale; al primo avvio chiede la posizione
+if(!window.claude){let first=true;try{first=!localStorage.getItem('luce')}catch(e){}
+ S.live=true;const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes()-d.getUTCMinutes()%5;
+ if(first&&navigator.geolocation)$('gps').click()}
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;refresh(false)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.claude&&S.live&&(!WX||Date.now()-WX.got>18e5))wxFetch(true)});
+refreshDay();year();
+
+$('scale').innerHTML=SC.map(c=>`<span><i class="d" style="background:rgb(${c.slice(1)})"></i>${c[0]} K</span>`).join('');
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
