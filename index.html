@@ -1,7 +1,7 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d1216"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Luce Sole">
+<meta name="theme-color" content="#0d1216"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="K-Sun">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
-<style>html{background:#0d1216}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;-webkit-text-size-adjust:100%}[hidden]{display:none!important}</style></head><body><title>Luce del Sole</title>
+<style>html{background:#0d1216}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;-webkit-text-size-adjust:100%}[hidden]{display:none!important}</style></head><body><title>K-Sun</title>
 <style>
 /* Layout: bussola celeste con pannello letture; sotto: tempo, grafico, tabella oraria, anno. Tema unico scuro, da app di ripresa */
 :root{color-scheme:dark;--bg:#0d1216;--panel:#161d23;--line:#2a353e;--fg:#e8eef2;--mut:#8c9ba7;--sun:#ffc531;--set:#ff6b3d;--sky:#62b4ff;--mono:"JetBrains Mono",ui-monospace,monospace}
@@ -46,7 +46,6 @@ th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);white
 th{color:var(--mut);font-weight:400}th:first-child,td:first-child{text-align:left}
 tbody tr{cursor:pointer}tr.night{color:var(--mut)}tr.sel{background:#26323c}
 i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-canvas{display:block;width:100%;height:260px;cursor:crosshair;image-rendering:pixelated}
 .note{color:var(--mut);font-size:12px;max-width:75ch;margin:8px 0 0}
 .leg{display:flex;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:12px;margin-top:6px}
 @media(pointer:coarse){input[type=range]{height:38px}input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:-10px}input[type=range]::-moz-range-thumb{width:22px;height:22px}button,select,input[type=date]{min-height:44px}button{touch-action:manipulation}}
@@ -56,27 +55,13 @@ canvas{display:block;width:100%;height:260px;cursor:crosshair;image-rendering:pi
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <div class="wrap">
-<header><h1>Luce del Sole</h1><div id="where"></div></header>
-<div class="leg" id="scale" aria-label="Scala colori" style="margin:0"></div>
+<header><h1 style="text-transform:none">K-Sun</h1><div id="where"></div></header>
 <div class="top">
  <div class="col">
   <section class="panel"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg>
    <div class="leg"><span style="color:var(--sun)">— alba</span><span style="color:var(--set)">— tramonto</span><span>- - solstizi</span><span>centro = zenit, bordo = orizzonte</span></div></section>
  </div>
  <div class="col">
-  <section class="panel col" style="gap:10px"><h2 style="margin:0">Che cielo c'è</h2>
-  <div class="row" role="group" aria-label="Condizione del cielo"><button data-s="limpido">Limpido</button><button data-s="velato">Velato</button><button data-s="nuvoloso">Nuvoloso</button><button data-s="molto">Molto nuvoloso</button><button data-s="live">Meteo reale</button></div>
-  <div id="wxbox" class="col" style="gap:8px" hidden>
-   <div id="wxmsg" role="status"></div>
-   <div id="wxpaste" class="col" style="gap:8px" hidden>
-    <div class="note" style="margin:0">Qui la pagina non può collegarsi da sola ai servizi meteo. 1) Apri il link. 2) Seleziona tutto il testo e copialo. 3) Incollalo qui e premi Carica.</div>
-    <div class="row"><a id="wxl1" target="_blank" rel="noopener">Apri dati meteo</a><a id="wxl2" target="_blank" rel="noopener">Apri dati foschia (facoltativo)</a></div>
-    <textarea id="wxtxt" rows="3" aria-label="Dati meteo copiati" placeholder="Incolla qui il testo"></textarea>
-    <div class="row"><button id="wxload">Carica</button></div>
-   </div>
-   <div class="row"><button id="wxref" hidden>Aggiorna ora</button></div>
-  </div>
-  </section>
   <div class="reads" id="reads"></div>
   <section class="panel eph" id="eph"></section>
   <section class="panel col">
@@ -84,6 +69,18 @@ canvas{display:block;width:100%;height:260px;cursor:crosshair;image-rendering:pi
    <div class="sl"><label for="day">Giorno dell'anno <output id="dayO"></output></label><input type="range" id="day" min="1" max="365"></div>
    <div class="row"><input type="date" id="date" aria-label="Data"><button data-d="today">Oggi</button><button data-d="3-20">Equin. mar</button><button data-d="6-21">Solst. giu</button><button data-d="9-23">Equin. set</button><button data-d="12-21">Solst. dic</button></div>
    <div class="row"><button id="play">▶ Anima la giornata</button><button id="now">Adesso</button></div>
+  </section>
+  <section class="panel col" style="gap:10px"><h2 style="margin:0">Che cielo c'è</h2>
+  <div class="row"><select id="sky" class="grow" aria-label="Condizione del cielo"><option value="live">Meteo reale</option><option value="limpido">Limpido</option><option value="velato">Velato</option><option value="nuvoloso">Nuvoloso</option><option value="molto">Molto nuvoloso</option><option value="custom" hidden>Personalizzato</option></select><button id="wxref">Aggiorna</button></div>
+  <div id="wxbox" class="col" style="gap:8px" hidden>
+   <div id="wxmsg" role="status" class="note" style="margin:0"></div>
+   <div id="wxpaste" class="col" style="gap:8px" hidden>
+    <div class="note" style="margin:0">Qui la pagina non può collegarsi da sola ai servizi meteo. 1) Apri il link. 2) Seleziona tutto il testo e copialo. 3) Incollalo qui e premi Carica.</div>
+    <div class="row"><a id="wxl1" target="_blank" rel="noopener">Apri dati meteo</a><a id="wxl2" target="_blank" rel="noopener">Apri dati foschia (facoltativo)</a></div>
+    <textarea id="wxtxt" rows="3" aria-label="Dati meteo copiati" placeholder="Incolla qui il testo"></textarea>
+    <div class="row"><button id="wxload">Carica</button></div>
+   </div>
+  </div>
   </section>
  </div>
 </div>
@@ -107,13 +104,7 @@ canvas{display:block;width:100%;height:260px;cursor:crosshair;image-rendering:pi
  </section>
 </div>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th></tr></thead><tbody id="tb"></tbody></table></div></section>
-<section class="panel"><h2>Tutto l'anno</h2>
- <div class="row" style="margin-bottom:8px"><button data-m="comb">Combinata</button><button data-m="sun">Sole</button><button data-m="sky">Cielo</button></div>
- <canvas id="year" aria-label="Mappa annuale: mesi in orizzontale, ore in verticale"></canvas>
- <div class="row" style="justify-content:space-between;color:var(--mut);font:11px var(--mono)" id="months"></div>
- <p class="note" id="yinfo">Mesi in orizzontale, ore da 00 (in alto) a 24. Tocca un punto per scegliere giorno e ora.</p></section>
-<p class="note">I riquadri grandi mostrano il colore reale della luce. Bussola, cursore, tabella e mappa annuale usano la scala colori in alto, più marcata. I salti nella mappa annuale sono i cambi di ora legale.</p>
-<p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto). La mappa annuale usa sempre il cielo scelto a mano.</p>
+<p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <script>
@@ -183,8 +174,8 @@ function light(alt,beta,cloud,surf,veil=0){const app=refr(alt),BL=5;
 const $=id=>document.getElementById(id);
 const CITIES=[["Roma",41.90,12.50,"Europe/Rome"],["Milano",45.46,9.19,"Europe/Rome"],["Torino",45.07,7.69,"Europe/Rome"],["Venezia",45.44,12.32,"Europe/Rome"],["Bologna",44.49,11.34,"Europe/Rome"],["Firenze",43.77,11.26,"Europe/Rome"],["Napoli",40.85,14.27,"Europe/Rome"],["Bari",41.12,16.87,"Europe/Rome"],["Palermo",38.12,13.36,"Europe/Rome"],["Cagliari",39.22,9.12,"Europe/Rome"],["Londra",51.51,-.13,"Europe/London"],["Parigi",48.86,2.35,"Europe/Paris"],["Berlino",52.52,13.40,"Europe/Berlin"],["Madrid",40.42,-3.70,"Europe/Madrid"],["Reykjavík",64.15,-21.94,"Atlantic/Reykjavik"],["Tromsø",69.65,18.96,"Europe/Oslo"],["New York",40.71,-74.01,"America/New_York"],["Los Angeles",34.05,-118.24,"America/Los_Angeles"],["Dubai",25.20,55.27,"Asia/Dubai"],["Colombo",6.93,79.85,"Asia/Colombo"],["Tokyo",35.68,139.69,"Asia/Tokyo"],["Sydney",-33.87,151.21,"Australia/Sydney"],["Città del Capo",-33.92,18.42,"Africa/Johannesburg"],["Buenos Aires",-34.60,-58.38,"America/Argentina/Buenos_Aires"]];
 const today=new Date(),Y0=today.getFullYear();
-const S={name:"Roma",lat:41.9,lon:12.5,tz:"Europe/Rome",y:Y0,m:today.getMonth()+1,d:today.getDate(),min:today.getHours()*60+today.getMinutes()-today.getMinutes()%5,haze:.07,cloud:0,veil:0,live:false,surf:'h',mode:'comb'};
-const KEEP=['name','lat','lon','tz','haze','cloud','veil','live','surf','mode'];
+const S={name:"Roma",lat:41.9,lon:12.5,tz:"Europe/Rome",y:Y0,m:today.getMonth()+1,d:today.getDate(),min:today.getHours()*60+today.getMinutes()-today.getMinutes()%5,haze:.07,cloud:0,veil:0,live:true,surf:'h',mode:'comb'};
+const KEEP=['name','lat','lon','tz','haze','cloud','veil','surf','mode'];
 try{const o=JSON.parse(localStorage.getItem('luce'));if(o)KEEP.forEach(k=>{if(o[k]!==undefined)S[k]=o[k]})}catch(e){}
 const save=()=>{try{localStorage.setItem('luce',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}};
 const FMT={};
@@ -244,10 +235,6 @@ function chart(){const W=CW=Math.max(300,$('chart').clientWidth||900),H=300,l=44
  const s=$('chart');s.setAttribute('viewBox',`0 0 ${W} 302`);s.innerHTML=h}
 function table(){let h='';for(let i=0;i<24;i++){const s=at(i*60);h+=`<tr tabindex="0" data-t="${i*60}" class="${s.alt<-.833?'night':''}"><td><i class="d" style="background:${scala(s.comb)}"></i>${hm(i*60)}</td><td style="text-align:left">${NOMI[kind(s.w.c,s.w.v)]}${s.w.real?' '+Math.round(s.w.tot)+'%':S.live?' (manuale)':''}</td><td>${s.alt.toFixed(1)}°</td><td>${s.az.toFixed(0)}°</td><td>${kt(s.sun)}</td><td>${kt(s.sky)}</td><td><b>${kt(s.comb)}</b></td><td>${s.comb?(s.comb.duv>=0?'+':'')+s.comb.duv.toFixed(4):'—'}</td><td>${s.comb?lux(s.comb.lux):'—'}</td></tr>`}
  $('tb').innerHTML=h;$('th').textContent=`Ora per ora, ${S.d}/${S.m}/${S.y}`}
-function year(){const c=$('year'),W=122,H=96;c.width=W;c.height=H;const g2=c.getContext('2d');
- for(let i=0;i<W;i++){const dt=new Date(Date.UTC(S.y,0,1+i*3));for(let j=0;j<H;j++){g2.fillStyle=scala(at(j*15,dt.getUTCMonth()+1,dt.getUTCDate(),true)[S.mode]);g2.fillRect(i,j,1,1)}}
- // curve di alba e tramonto
- g2.fillStyle='#0d1216';for(let i=0;i<W;i++){const dt=new Date(Date.UTC(S.y,0,1+i*3)),e=events(dt.getUTCMonth()+1,dt.getUTCDate());[e.rise,e.set].forEach(t=>{if(t!==undefined)g2.fillRect(i,Math.floor(t/15),1,1)})}}
 const track=(el,fn,n=48)=>{const st=[];for(let i=0;i<=n;i++)st.push(fn(i/n)+' '+(i/n*100).toFixed(1)+'%');el.style.setProperty('--track',`linear-gradient(90deg,${st.join(',')})`)};
 let EV;
 function now(){const c=at(S.min);dome(c,EV);
@@ -265,14 +252,14 @@ function labels(){const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
  $('haze').value=S.haze;$('hazeO').textContent=S.haze<.05?'aria tersa':S.haze<.12?'normale':S.haze<.22?'foschia':'molta foschia / smog';
  $('cloud').value=S.cloud;$('cloudO').textContent=S.cloud+'%';$('veil').value=S.veil;$('veilO').textContent=S.veil+'%';
  $('cloud').disabled=$('veil').disabled=S.live;
- document.querySelectorAll('[data-s]').forEach(b=>{const k=b.dataset.s;b.setAttribute('aria-pressed',k==='live'?S.live:!S.live&&PRE[k][0]===S.cloud&&PRE[k][1]===S.veil)});wxUI();$('tz').value=S.tz;
+ $('sky').value=S.live?'live':Object.keys(PRE).find(k=>PRE[k][0]===S.cloud&&PRE[k][1]===S.veil)||'custom';
+ wxUI();$('tz').value=S.tz;
  const ci=CITIES.findIndex(c=>c[0]===S.name);$('city').value=ci<0?'':ci;
- $('sh').setAttribute('aria-pressed',S.surf==='h');$('sf').setAttribute('aria-pressed',S.surf==='f');
- document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode))}
+ $('sh').setAttribute('aria-pressed',S.surf==='h');$('sf').setAttribute('aria-pressed',S.surf==='f');}
 function refreshDay(){if(S.live&&!window.claude&&(!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch();EV=events();DAY=[];for(let t=0;t<=1440;t+=10)DAY.push({t,...at(t)});labels();chart();table();
  track($('time'),f=>scala(at(f*1439).comb),96);now()}
-let yt,pend;
-function refresh(all=true){if(!pend){pend=requestAnimationFrame(()=>{pend=0;refreshDay()})}if(all){clearTimeout(yt);yt=setTimeout(year,200);save()}}
+let pend;
+function refresh(all=true){if(!pend){pend=requestAnimationFrame(()=>{pend=0;refreshDay()})}if(all)save()}
 $('city').innerHTML='<option value="">Posizione personalizzata</option>'+CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
 let zones=[];try{zones=Intl.supportedValuesOf('timeZone')}catch(e){}
 zones=[...new Set([...zones,...CITIES.map(c=>c[3]),S.tz])].filter(z=>z!=='solar').sort();
@@ -304,31 +291,27 @@ async function wxFetch(force){const key=wxKey();if(busy||(!force&&tried&&Date.no
  try{const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return parse(await r.json())};const[w,a]=await Promise.allSettled([get(URL1()),get(URL2())]);if(w.status!=='fulfilled')throw 0;if(key===wxKey()){store(w.value);if(a.status==='fulfilled')store(a.value);else delete WX.a}}
  catch(e){wxErr='Meteo non raggiungibile: controlla la connessione. Riprovo da solo tra un minuto.'}
  busy=false;if(key!==wxKey())tried=0;refresh()}
-function wxUI(){$('wxbox').hidden=!S.live;if(!S.live)return;const inside=!!window.claude,ok=WX&&WX.key===wxKey()&&WX.w;
- $('wxref').hidden=inside;$('wxpaste').hidden=!inside;$('wxl1').href=URL1();$('wxl2').href=URL2();
+function wxUI(){$('wxref').hidden=!!window.claude;$('wxbox').hidden=!S.live;if(!S.live)return;const inside=!!window.claude,ok=WX&&WX.key===wxKey()&&WX.w;
+ $('wxpaste').hidden=!inside;$('wxl1').href=URL1();$('wxl2').href=URL2();
  let m;if(busy)m='Scarico il meteo…';else if(wxErr)m=wxErr;else if(ok){const n=skyAt(utc(S.y,S.m,S.d,720));m=`Dati caricati il ${new Date(WX.got).toLocaleString('it-IT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${WX.a?', con foschia':', foschia dallo slider'}. `+(n.real?'Il giorno scelto usa il meteo reale.':'Il giorno scelto è fuori dal periodo disponibile (7 giorni indietro, 15 avanti): uso il cielo manuale.')}else m='Nessun dato meteo per questa posizione: per ora uso il cielo manuale.';$('wxmsg').textContent=m}
-$('wxref').onclick=()=>wxFetch(true);
+$('wxref').onclick=()=>{goLive();refresh();wxFetch(true)};
 $('wxload').onclick=()=>{try{const p=parse(JSON.parse($('wxtxt').value.trim()));if(Math.abs(p.lat-S.lat)>.6||Math.abs(p.lon-S.lon)>.8){$('wxmsg').textContent='Questi dati sono di un\'altra posizione. Riapri il link per quella attuale.';return}if(p.a&&!(WX&&WX.key===wxKey()&&WX.w)){$('wxmsg').textContent='Carica prima i dati meteo, poi quelli della foschia.';return}store(p);wxErr='';$('wxtxt').value='';refresh()}catch(e){$('wxmsg').textContent='Testo non riconosciuto. Copia tutto il contenuto della pagina aperta dal link, dalla prima { all\'ultima }.'}};
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(k==='live'){S.live=true;wxErr='';tried=0;const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes()}else{S.live=false;[S.cloud,S.veil]=PRE[k]}refresh()});
+function goLive(){S.live=true;wxErr='';tried=0;const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes()}
+$('sky').onchange=e=>{const k=e.target.value;if(k==='live')goLive();else{S.live=false;if(PRE[k])[S.cloud,S.veil]=PRE[k]}refresh()};
 setInterval(()=>{if(S.live&&!window.claude&&!document.hidden&&(wxErr||!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch(true)},6e4);
 $('veil').oninput=e=>{S.veil=+e.target.value;refresh()};
 $('haze').oninput=e=>{S.haze=+e.target.value;refresh()};$('cloud').oninput=e=>{S.cloud=+e.target.value;refresh()};
 $('sh').onclick=()=>{S.surf='h';refresh()};$('sf').onclick=()=>{S.surf='f';refresh()};
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;refresh()});
 const pick=e=>{const r=$('chart').getBoundingClientRect(),x=(e.clientX-r.left)*CW/r.width;S.min=Math.max(0,Math.min(1435,Math.round((x-44)/(CW-80)*288)*5));now()};
 $('chart').onpointerdown=pick;$('chart').onpointermove=e=>{if(e.buttons)pick(e)};
 const row=e=>{const r=e.target.closest('tr');if(r){S.min=+r.dataset.t;now()}};$('tb').onclick=row;$('tb').onkeydown=e=>{if(e.key==='Enter')row(e)};
-$('year').onclick=e=>{const r=e.target.getBoundingClientRect(),i=Math.floor((e.clientX-r.left)/r.width*122),d=new Date(Date.UTC(S.y,0,1+i*3));setDate(d.getUTCFullYear()===S.y?S.y:S.y,d.getUTCMonth()+1,d.getUTCDate());S.min=Math.max(0,Math.min(1425,Math.floor((e.clientY-r.top)/r.height*96)*15));refresh(false);
- setTimeout(()=>{const s=at(S.min);$('yinfo').textContent=`${S.d}/${S.m} alle ${hm(S.min)}: combinata ${kt(s.comb)} K, sole ${kt(s.sun)} K, cielo ${kt(s.sky)} K, altezza ${s.alt.toFixed(1)}°`},0)};
-$('months').innerHTML='gen feb mar apr mag giu lug ago set ott nov dic'.split(' ').map(m=>`<span>${m}</span>`).join('');$('months').style.flexWrap='nowrap';$('months').style.gap='0';
+goLive();S.min-=S.min%5;
 // aperta nel browser: parte su adesso con meteo reale; al primo avvio chiede la posizione
 if(!window.claude){let first=true;try{first=!localStorage.getItem('luce')}catch(e){}
- S.live=true;const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes()-d.getUTCMinutes()%5;
- if(first&&navigator.geolocation)$('gps').click()}
+  if(first&&navigator.geolocation)$('gps').click()}
 let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;refresh(false)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.claude&&S.live&&(!WX||Date.now()-WX.got>18e5))wxFetch(true)});
-refreshDay();year();
+refreshDay();
 
-$('scale').innerHTML=SC.map(c=>`<span><i class="d" style="background:rgb(${c.slice(1)})"></i>${c[0]} K</span>`).join('');
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
