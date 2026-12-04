@@ -52,24 +52,49 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
 @media(max-width:760px){input[type=text],input[type=date],select,textarea{font-size:16px}}
 @media(max-width:600px){th,td{padding:7px 4px}th:nth-child(2),td:nth-child(2),th:nth-child(4),td:nth-child(4),th:nth-child(8),td:nth-child(8),th:nth-child(9),td:nth-child(9){display:none}}
 #chart,#year{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px}
+.hero .sun{padding:6px;display:grid;align-content:center}
+.hero .reads{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;min-width:0}
+.hero .read{display:flex;min-width:0}.hero .sw{flex:0 0 clamp(14px,5vw,72px);height:auto}
+.hero .read div.b{padding:3px 8px;align-self:center;min-width:0}
+.hero .read .k{font-size:clamp(20px,5.6vw,30px)}
+.hero .eph{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+#dome text{font-size:22px!important}
+@media(max-width:600px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .read small+small{display:none}.hero .read .n{font-size:10px}.hero .read small{font-size:10px}}
+.find{display:flex;gap:8px;align-items:center}
+.bar{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 14px;margin:0}
+.bar:focus-within{border-color:var(--sky)}
+.find svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.find svg .f{fill:currentColor}
+.bar input{flex:1;width:100%;min-width:0;min-height:44px;font:16px "Barlow",system-ui,sans-serif;color:var(--fg);background:transparent;border:0;outline:0;-webkit-appearance:none;appearance:none}
+#gps{width:46px;height:46px;flex:none;border-radius:50%;padding:0;display:grid;place-items:center;color:var(--sky)}
+#res{list-style:none;margin:0;padding:0;display:grid;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 12px}
+#res small{display:block;color:var(--mut)}#res li.src{color:var(--mut);font-size:11px;padding:4px 12px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <div class="wrap">
 <header><h1 style="text-transform:none">K-Sun</h1><div id="where"></div></header>
-<div class="top">
- <div class="col">
-  <section class="panel"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg>
-   <div class="leg"><span style="color:var(--sun)">— alba</span><span style="color:var(--set)">— tramonto</span><span>- - solstizi</span><span>centro = zenit, bordo = orizzonte</span></div></section>
- </div>
- <div class="col">
-  <div class="reads" id="reads"></div>
-  <section class="panel eph" id="eph"></section>
-  <section class="panel col">
-   <div class="sl"><label for="time">Ora locale <output id="timeO"></output></label><input type="range" id="time" min="0" max="1439" step="5"></div>
+<div class="hero">
+ <section class="panel sun"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg></section>
+ <div class="reads" id="reads"></div>
+ <section class="panel eph" id="eph"></section>
+</div>
+  <section class="panel col" style="gap:10px"><h2 style="margin:0">Ora locale</h2>
+   <div class="sl"><label for="time">Ora <output id="timeO"></output></label><input type="range" id="time" min="0" max="1439" step="5"></div>
    <div class="sl"><label for="day">Giorno dell'anno <output id="dayO"></output></label><input type="range" id="day" min="1" max="365"></div>
-   <div class="row"><input type="date" id="date" aria-label="Data"><button data-d="today">Oggi</button><button data-d="3-20">Equin. mar</button><button data-d="6-21">Solst. giu</button><button data-d="9-23">Equin. set</button><button data-d="12-21">Solst. dic</button></div>
-   <div class="row"><button id="play">▶ Anima la giornata</button><button id="now">Adesso</button></div>
+   <div class="row"><input type="date" id="date" class="grow" aria-label="Data"><button id="now">Adesso</button></div>
   </section>
+<section class="panel col" style="gap:8px" aria-label="Posizione">
+ <div class="find">
+  <form id="sform" class="bar" role="search">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>
+   <input id="q" type="search" placeholder="Cerca luogo o indirizzo" aria-label="Cerca un luogo o un indirizzo" autocomplete="off" enterkeyhint="search">
+  </form>
+  <button id="gps" type="button" aria-label="Usa la posizione attuale" title="Posizione attuale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" class="f"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+ </div>
+ <ul id="res" hidden></ul>
+ <div class="note" id="msg" role="status" style="margin:0" hidden></div>
+</section>
   <section class="panel col" style="gap:10px"><h2 style="margin:0">Che cielo c'è</h2>
   <div class="row"><select id="sky" class="grow" aria-label="Condizione del cielo"><option value="live">Meteo reale</option><option value="limpido">Limpido</option><option value="velato">Velato</option><option value="nuvoloso">Nuvoloso</option><option value="molto">Molto nuvoloso</option><option value="custom" hidden>Personalizzato</option></select><button id="wxref">Aggiorna</button></div>
   <div id="wxbox" class="col" style="gap:8px" hidden>
@@ -82,27 +107,8 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
    </div>
   </div>
   </section>
- </div>
-</div>
 <section class="panel"><h2>Altezza del sole e temperatura colore nella giornata</h2><svg id="chart"></svg>
  <div class="leg"><span style="color:var(--fg)">━ combinata</span><span style="color:var(--sun)">━ sole diretto</span><span style="color:var(--sky)">━ cielo</span><span>area = altezza del sole</span></div></section>
-<div class="top">
- <section class="panel col"><h2 style="margin:0">Posizione</h2>
-  <select id="city" aria-label="Località"></select>
-  <div class="row"><input type="text" id="coord" class="grow" placeholder="Incolla coordinate: 45.4642, 9.1900" aria-label="Coordinate"><button id="go">Usa coordinate</button><button id="gps" hidden>Usa la mia posizione</button></div>
-  <div class="note" id="msg" style="margin:0">Per la tua posizione esatta: in Google Maps tieni premuto sul punto, copia le coordinate e incollale qui.</div>
-  <div class="sl"><label for="lat">Latitudine <output id="latO"></output></label><input type="range" id="lat" min="-89" max="89" step="0.1"></div>
-  <div class="sl"><label for="lon">Longitudine <output id="lonO"></output></label><input type="range" id="lon" min="-180" max="180" step="0.1"></div>
-  <div class="row"><label for="tz">Fuso orario</label><select id="tz" class="grow"></select></div>
- </section>
- <section class="panel col"><h2 style="margin:0">Cielo e soggetto</h2>
-  <div class="sl"><label for="haze">Foschia (aerosol) <output id="hazeO"></output></label><input type="range" id="haze" min="0.01" max="0.4" step="0.01"></div>
-  <div class="sl"><label for="veil">Velature (nubi alte) <output id="veilO"></output></label><input type="range" id="veil" min="0" max="100" step="5"></div>
-  <div class="sl"><label for="cloud">Copertura nuvolosa <output id="cloudO"></output></label><input type="range" id="cloud" min="0" max="100" step="5"></div>
-  <div class="row"><span>Combinata su:</span><button id="sh">Piano orizzontale</button><button id="sf">Volto rivolto al sole</button></div>
-  <p class="note">“Orizzontale” è la luce che cade a terra o su un piano. “Rivolto al sole” è una superficie verticale girata verso il sole, come un volto illuminato di fronte.</p>
- </section>
-</div>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
@@ -175,7 +181,7 @@ const $=id=>document.getElementById(id);
 const CITIES=[["Roma",41.90,12.50,"Europe/Rome"],["Milano",45.46,9.19,"Europe/Rome"],["Torino",45.07,7.69,"Europe/Rome"],["Venezia",45.44,12.32,"Europe/Rome"],["Bologna",44.49,11.34,"Europe/Rome"],["Firenze",43.77,11.26,"Europe/Rome"],["Napoli",40.85,14.27,"Europe/Rome"],["Bari",41.12,16.87,"Europe/Rome"],["Palermo",38.12,13.36,"Europe/Rome"],["Cagliari",39.22,9.12,"Europe/Rome"],["Londra",51.51,-.13,"Europe/London"],["Parigi",48.86,2.35,"Europe/Paris"],["Berlino",52.52,13.40,"Europe/Berlin"],["Madrid",40.42,-3.70,"Europe/Madrid"],["Reykjavík",64.15,-21.94,"Atlantic/Reykjavik"],["Tromsø",69.65,18.96,"Europe/Oslo"],["New York",40.71,-74.01,"America/New_York"],["Los Angeles",34.05,-118.24,"America/Los_Angeles"],["Dubai",25.20,55.27,"Asia/Dubai"],["Colombo",6.93,79.85,"Asia/Colombo"],["Tokyo",35.68,139.69,"Asia/Tokyo"],["Sydney",-33.87,151.21,"Australia/Sydney"],["Città del Capo",-33.92,18.42,"Africa/Johannesburg"],["Buenos Aires",-34.60,-58.38,"America/Argentina/Buenos_Aires"]];
 const today=new Date(),Y0=today.getFullYear();
 const S={name:"Roma",lat:41.9,lon:12.5,tz:"Europe/Rome",y:Y0,m:today.getMonth()+1,d:today.getDate(),min:today.getHours()*60+today.getMinutes()-today.getMinutes()%5,haze:.07,cloud:0,veil:0,live:true,surf:'h',mode:'comb'};
-const KEEP=['name','lat','lon','tz','haze','cloud','veil','surf','mode'];
+const KEEP=['name','lat','lon','tz'];
 try{const o=JSON.parse(localStorage.getItem('luce'));if(o)KEEP.forEach(k=>{if(o[k]!==undefined)S[k]=o[k]})}catch(e){}
 const save=()=>{try{localStorage.setItem('luce',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}};
 const FMT={};
@@ -199,7 +205,6 @@ function rgb(o){if(!o)return'#232c34';const[X,Y,Z]=o.xyz.map(v=>v/o.xyz[1]);let 
 const SC=[[1800,255,80,30],[2700,255,135,40],[3500,255,180,70],[4500,255,218,130],[5600,244,241,230],[7000,180,214,255],[10000,100,166,255],[15000,72,102,215]];
 function scala(o){if(!o)return'#232c34';const k=Math.max(1800,Math.min(15000,o.K));let i=1;while(k>SC[i][0])i++;const a=SC[i-1],b=SC[i],f=(k-a[0])/(b[0]-a[0]);return`rgb(${[1,2,3].map(j=>Math.round(a[j]+(b[j]-a[j])*f))})`}
 const lux=v=>v>=100?Math.round(v).toLocaleString('it-IT'):v>=1?v.toFixed(1):v.toFixed(2);
-const doy=()=>Math.round((Date.UTC(S.y,S.m-1,S.d)-Date.UTC(S.y,0,0))/864e5);
 function phase(a){return a>50?'Sole alto':a>6?'Giorno':a>-.833?'Golden hour':a>-4?'Crepuscolo dorato':a>-6?'Ora blu':a>-12?'Crepuscolo nautico':'Notte'}
 // eventi del giorno (passo 2 min con interpolazione)
 function events(m=S.m,d=S.d){const alt=t=>solar(utc(S.y,m,d,t),S.lat,S.lon).alt;let r={},p=alt(0),mx=-99;for(let t=2;t<=1440;t+=2){const a=alt(t);if(a>mx){mx=a;r.noon=t}if(p<-.833&&a>=-.833&&r.rise===undefined)r.rise=t-2+2*(-.833-p)/(a-p);if(p>=-.833&&a<-.833)r.set=t-2+2*(p+.833)/(p-a);p=a}r.max=mx;return r}
@@ -208,7 +213,7 @@ const L=(a,b,st)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${s
 const T=(x,y,s,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${extra}>${s}</text>`;
 function pathOf(m,d,step=10){const pts=[];for(let t=0;t<=1440;t+=step){const s=solar(utc(S.y,m,d,t),S.lat,S.lon);pts.push({t,...s})}return pts}
 function dome(cur,ev){let h='<circle cx="200" cy="200" r="170" fill="#111a21" stroke="#3a4852"/>';
- [30,60].forEach(a=>h+=`<circle cx="200" cy="200" r="${170*(90-a)/90}" fill="none" stroke="#26323b"/>`+T(200,200-170*(90-a)/90-3,a+'°'));
+ [30,60].forEach(a=>h+=`<circle cx="200" cy="200" r="${170*(90-a)/90}" fill="none" stroke="#26323b"/>`+'');
  for(let a=0;a<360;a+=30)h+=L([200,200],P(0,a),'stroke="#222d35"');
  [["N",0],["E",90],["S",180],["O",270]].forEach(([n,a])=>{const p=P(0,a,186);h+=T(p[0],p[1]+4,n,'style="fill:#e8eef2;font-weight:600;font-size:14px"')});
  const line=(pts,st)=>{let d='',on=false;pts.forEach(s=>{if(s.alt<0){on=false;return}const p=P(s.alt,s.az);d+=(on?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);on=true});return`<path d="${d}" fill="none" ${st}/>`};
@@ -216,10 +221,10 @@ function dome(cur,ev){let h='<circle cx="200" cy="200" r="170" fill="#111a21" st
  [['rise','#ffc531'],['set','#ff6b3d']].forEach(([k,c])=>{if(ev[k]!==undefined){const s=at(ev[k]),p=P(0,s.az);h+=L([200,200],p,`stroke="${c}" stroke-width="3"`)}});
  const day=pathOf(S.m,S.d,5);
  for(let i=1;i<day.length;i++){const a=day[i-1],b=day[i];if(a.alt<0||b.alt<0)continue;h+=L(P(a.alt,a.az),P(b.alt,b.az),`stroke="${scala(at(b.t).comb)}" stroke-width="7" stroke-linecap="round"`)}
- day.forEach(s=>{if(s.t%60||s.t>=1440||s.alt<0)return;const p=P(s.alt,s.az);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#0d1216"/>`+T(p[0],p[1]-9,s.t/60,'style="fill:#e8eef2"')});
+ day.forEach(s=>{if(s.t%180||s.t>=1440||s.alt<0)return;const p=P(s.alt,s.az);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#0d1216"/>`+T(p[0],p[1]-12,s.t/60,'style="fill:#e8eef2"')});
  if(cur.alt>-.833){const p=P(Math.max(cur.alt,0),cur.az),sh=P(0,(cur.az+180)%360,Math.min(160,40/Math.tan(Math.max(cur.alt,1)*D2R)));
   h+=L([200,200],sh,'stroke="#000" stroke-width="6" opacity=".65"')+L([200,200],p,'stroke="#ffc531" stroke-width="2"')+`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="#ffc531" opacity=".25"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${rgb(cur.sun||cur.comb)}" stroke="#ffc531" stroke-width="2"/>`}
- else h+=L([200,200],P(0,cur.az),'stroke="#62b4ff" stroke-dasharray="3 5"')+T(200,330,'sole sotto l\'orizzonte');
+ else h+=L([200,200],P(0,cur.az),'stroke="#62b4ff" stroke-dasharray="3 5"')+T(200,330,'sotto orizzonte');
  h+='<circle cx="200" cy="200" r="5" fill="#e8eef2"/>';$('dome').innerHTML=h}
 let DAY=[],CW=900;
 function chart(){const W=CW=Math.max(300,$('chart').clientWidth||900),H=300,l=44,r=36,x=t=>l+(W-l-r)*t/1440;
@@ -235,7 +240,6 @@ function chart(){const W=CW=Math.max(300,$('chart').clientWidth||900),H=300,l=44
  const s=$('chart');s.setAttribute('viewBox',`0 0 ${W} 302`);s.innerHTML=h}
 function table(){let h='';for(let i=0;i<24;i++){const s=at(i*60);h+=`<tr tabindex="0" data-t="${i*60}" class="${s.alt<-.833?'night':''}"><td><i class="d" style="background:${scala(s.comb)}"></i>${hm(i*60)}</td><td style="text-align:left">${NOMI[kind(s.w.c,s.w.v)]}${s.w.real?' '+Math.round(s.w.tot)+'%':S.live?' (manuale)':''}</td><td>${s.alt.toFixed(1)}°</td><td>${s.az.toFixed(0)}°</td><td>${kt(s.sun)}</td><td>${kt(s.sky)}</td><td><b>${kt(s.comb)}</b></td><td>${s.comb?(s.comb.duv>=0?'+':'')+s.comb.duv.toFixed(4):'—'}</td><td>${s.comb?lux(s.comb.lux):'—'}</td></tr>`}
  $('tb').innerHTML=h;$('th').textContent=`Ora per ora, ${S.d}/${S.m}/${S.y}`}
-const track=(el,fn,n=48)=>{const st=[];for(let i=0;i<=n;i++)st.push(fn(i/n)+' '+(i/n*100).toFixed(1)+'%');el.style.setProperty('--track',`linear-gradient(90deg,${st.join(',')})`)};
 let EV;
 function now(){const c=at(S.min);dome(c,EV);
  $('reads').innerHTML=[['Sole diretto','sun'],['Cielo','sky'],['Combinata','comb']].map(([n,k])=>{const o=c[k];return`<div class="read"><div class="sw" style="background:${rgb(o)}"></div><div class="b"><div class="n">${n}</div><div class="k">${o?kt(o)+'K':'—'}</div><small>${o?lux(o.lux)+' lx':k==='sun'?(c.alt>-.833?'coperto dalle nubi':'tramontato'):'buio'}</small><small>${o?Math.round(1e6/o.K)+' mired · Δuv '+(o.duv>=0?'+':'')+o.duv.toFixed(3):'&nbsp;'}</small></div></div>`}).join('');
@@ -244,41 +248,53 @@ function now(){const c=at(S.min);dome(c,EV);
  $('timeO').textContent=hm(S.min);$('time').value=S.min;
  const x=44+(CW-80)*S.min/1440,l=document.querySelector('#cursor line');if(l){l.setAttribute('x1',x);l.setAttribute('x2',x)}
  document.querySelectorAll('#tb tr').forEach(r=>r.classList.toggle('sel',+r.dataset.t===Math.floor(S.min/60)*60))}
-function labels(){const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
+const doy=()=>Math.round((Date.UTC(S.y,S.m-1,S.d)-Date.UTC(S.y,0,0))/864e5);
+function sliders(){$('day').max=new Date(Date.UTC(S.y,1,29)).getUTCMonth()===1?366:365;$('day').value=doy();$('dayO').textContent=new Date(Date.UTC(S.y,S.m-1,S.d)).toLocaleDateString('it-IT',{day:'numeric',month:'long',timeZone:'UTC'});
+ const st=[];for(let i=0;i<=96;i++)st.push(scala(at(i/96*1439).comb)+' '+(i/96*100).toFixed(1)+'%');$('time').style.setProperty('--track',`linear-gradient(90deg,${st.join(',')})`)}
+function labels(){sliders();const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
  $('where').textContent=`${S.name} · ${S.lat.toFixed(3)}, ${S.lon.toFixed(3)} · UTC${off<0?'−':'+'}${Math.floor(o/60)}${o%60?':'+String(o%60).padStart(2,'0'):''}`;
- $('dayO').textContent=new Date(Date.UTC(S.y,S.m-1,S.d)).toLocaleDateString('it-IT',{day:'numeric',month:'long',timeZone:'UTC'});$('day').value=doy();$('day').max=new Date(Date.UTC(S.y,1,29)).getUTCMonth()===1?366:365;
  $('date').value=`${S.y}-${String(S.m).padStart(2,'0')}-${String(S.d).padStart(2,'0')}`;
- $('lat').value=S.lat;$('lon').value=S.lon;$('latO').textContent=S.lat.toFixed(2)+'°';$('lonO').textContent=S.lon.toFixed(2)+'°';
- $('haze').value=S.haze;$('hazeO').textContent=S.haze<.05?'aria tersa':S.haze<.12?'normale':S.haze<.22?'foschia':'molta foschia / smog';
- $('cloud').value=S.cloud;$('cloudO').textContent=S.cloud+'%';$('veil').value=S.veil;$('veilO').textContent=S.veil+'%';
- $('cloud').disabled=$('veil').disabled=S.live;
  $('sky').value=S.live?'live':Object.keys(PRE).find(k=>PRE[k][0]===S.cloud&&PRE[k][1]===S.veil)||'custom';
- wxUI();$('tz').value=S.tz;
- const ci=CITIES.findIndex(c=>c[0]===S.name);$('city').value=ci<0?'':ci;
- $('sh').setAttribute('aria-pressed',S.surf==='h');$('sf').setAttribute('aria-pressed',S.surf==='f');}
+ wxUI();
+}
 function refreshDay(){if(S.live&&!window.claude&&(!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch();EV=events();DAY=[];for(let t=0;t<=1440;t+=10)DAY.push({t,...at(t)});labels();chart();table();
- track($('time'),f=>scala(at(f*1439).comb),96);now()}
+ now()}
 let pend;
 function refresh(all=true){if(!pend){pend=requestAnimationFrame(()=>{pend=0;refreshDay()})}if(all)save()}
-$('city').innerHTML='<option value="">Posizione personalizzata</option>'+CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
 let zones=[];try{zones=Intl.supportedValuesOf('timeZone')}catch(e){}
-zones=[...new Set([...zones,...CITIES.map(c=>c[3]),S.tz])].filter(z=>z!=='solar').sort();
-$('tz').innerHTML='<option value="solar">Automatico dalla longitudine (senza ora legale)</option>'+zones.map(z=>`<option>${z}</option>`).join('');
-$('city').onchange=e=>{const c=CITIES[e.target.value];if(!c)return;[S.name,S.lat,S.lon,S.tz]=c;refresh()};
-$('tz').onchange=e=>{S.tz=e.target.value;refresh()};
-['lat','lon'].forEach(k=>$(k).oninput=e=>{S[k]=+e.target.value;S.name='Posizione personalizzata';S.tz='solar';refresh()});
-function setPos(la,lo,name){S.lat=la;S.lon=lo;S.name=name;let z='solar';try{const b=Intl.DateTimeFormat().resolvedOptions().timeZone;const prev=S.tz;S.tz=b;if(Math.abs(tzOff(Date.UTC(S.y,0,15))-lo*4)<=150&&zones.includes(b))z=b;S.tz=prev}catch(e){}S.tz=z;refresh()}
-$('go').onclick=()=>{const m=$('coord').value.trim().match(/^\(?\s*(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)\s*\)?$/);if(!m||Math.abs(m[1])>90||Math.abs(m[2])>180){$('msg').textContent='Coordinate non riconosciute. Scrivi latitudine e longitudine in gradi decimali, ad esempio 45.4642, 9.1900';return}setPos(+m[1],+m[2],'La mia posizione');$('msg').textContent='Posizione impostata. Controlla che il fuso orario sia corretto.'};
-$('coord').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
-// il GPS funziona solo aprendo il file HTML fuori da claude.ai
-if(!window.claude&&navigator.geolocation){$('gps').hidden=false;$('gps').onclick=()=>{$('msg').textContent='Cerco la posizione…';navigator.geolocation.getCurrentPosition(p=>{setPos(p.coords.latitude,p.coords.longitude,'La mia posizione');$('msg').textContent='Posizione rilevata.'},()=>{$('msg').textContent='Posizione non disponibile. Su iPhone attiva Localizzazione in Impostazioni > Privacy e sicurezza e consentila al browser. Oppure scegli una città.'},{timeout:15000,maximumAge:3e5})}}
+const okTz=z=>{try{new Intl.DateTimeFormat('en',{timeZone:z});return true}catch(e){return false}};
+function guessTz(lo){try{const b=Intl.DateTimeFormat().resolvedOptions().timeZone,prev=S.tz;S.tz=b;const ok=Math.abs(tzOff(Date.UTC(S.y,0,15))-lo*4)<=150;S.tz=prev;if(ok)return b}catch(e){}return'solar'}
+function say(t){$('msg').textContent=t;$('msg').hidden=!t}
+const getJ=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+function setPos(la,lo,name,tz){S.lat=la;S.lon=lo;S.name=name;S.tz=tz&&okTz(tz)?tz:guessTz(lo);refresh();
+ // fuso esatto del punto scelto
+ if(!tz&&!window.claude)getJ(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&timezone=auto&forecast_days=1`).then(j=>{if(S.lat===la&&S.lon===lo&&j.timezone&&okTz(j.timezone)){S.tz=j.timezone;refresh()}}).catch(()=>{})}
+let seq=0,deb,found=[];
+function clearRes(){found=[];$('res').hidden=true;$('res').textContent=''}
+function choose(r){seq++;clearTimeout(deb);$('q').value=r.name;$('q').blur();clearRes();say('');setPos(r.lat,r.lon,r.name,r.tz)}
+function show(list,src){found=list;const u=$('res');u.textContent='';list.forEach(r=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');b.type='button';b.textContent=r.name;s.textContent=r.sub;b.appendChild(s);b.onclick=()=>choose(r);li.appendChild(b);u.appendChild(li)});
+ if(src){const li=document.createElement('li');li.className='src';li.textContent=src;u.appendChild(li)}u.hidden=!list.length}
+const coords=q=>{const m=q.match(/^\(?\s*(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)\s*\)?$/);return m&&Math.abs(m[1])<=90&&Math.abs(m[2])<=180?{lat:+m[1],lon:+m[2],name:'Punto scelto',sub:m[1]+', '+m[2]}:null};
+const local=q=>CITIES.filter(c=>c[0].toLowerCase().startsWith(q.toLowerCase())).map(c=>({name:c[0],sub:'',lat:c[1],lon:c[2],tz:c[3]}));
+async function places(q){const j=await getJ(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=it&format=json`);return(j.results||[]).map(r=>({name:String(r.name),sub:[r.admin1,r.country].filter(Boolean).join(', '),lat:+r.latitude,lon:+r.longitude,tz:r.timezone}))}
+// indirizzi: OpenStreetMap, interrogato solo premendo Invio
+async function addresses(q){const j=await getJ(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=it&q=${encodeURIComponent(q)}`);return j.map(r=>{const p=String(r.display_name).split(', ');return{name:p.slice(0,2).join(', '),sub:p.slice(2).join(', '),lat:+r.lat,lon:+r.lon}})}
+async function search(q,enter){const n=++seq,c=coords(q);if(c){if(enter)choose(c);else show([c]);return}
+ if(window.claude){const l=local(q);show(l);say(l.length?'':'Qui la ricerca online non è disponibile: scrivi una città principale o le coordinate (es. 45.4642, 9.1900).');return}
+ try{let l=[],src='';if(!enter)l=await places(q);
+  else{try{l=await addresses(q);src='Indirizzi © OpenStreetMap'}catch(e){}if(!l.length){l=await places(q);src=''}}
+  if(n!==seq)return;show(l,src);say(l.length?'':enter?'Nessun risultato. Prova a scrivere anche la città.':'Premi Invio per cercare un indirizzo.')}
+ catch(e){if(n!==seq)return;show(local(q));say('Ricerca non raggiungibile: controlla la connessione.')}}
+$('q').oninput=()=>{clearTimeout(deb);seq++;const q=$('q').value.trim();if(q.length<3){clearRes();say('');return}deb=setTimeout(()=>search(q,false),350)};
+$('sform').onsubmit=e=>{e.preventDefault();clearTimeout(deb);const q=$('q').value.trim();if(q)search(q,true)};
+$('q').onkeydown=e=>{if(e.key==='Escape'){clearRes();say('')}};
+// il GPS funziona solo aprendo la pagina fuori da claude.ai
+$('gps').onclick=()=>{if(window.claude||!navigator.geolocation){say(window.claude?'In questa pagina di claude.ai la posizione non si può rilevare: apri K-Sun dal tuo sito GitHub.':'Questo browser non permette di rilevare la posizione.');return}{say('Cerco la posizione…');clearRes();$('q').value='';navigator.geolocation.getCurrentPosition(p=>{say('');setPos(p.coords.latitude,p.coords.longitude,'La mia posizione')},()=>say('Posizione non disponibile. Su iPhone attiva Localizzazione in Impostazioni > Privacy e sicurezza e consentila al browser. Oppure cerca il luogo.'),{timeout:15000,maximumAge:3e5})}}
 const setDate=(y,m,d)=>{S.y=y;S.m=m;S.d=d};
-$('day').oninput=e=>{const y=S.y,d=new Date(Date.UTC(y,0,+e.target.value));setDate(y,d.getUTCMonth()+1,d.getUTCDate());refresh(false)};
-$('date').onchange=e=>{const p=e.target.value.split('-').map(Number);if(p[0]<1901||p[0]>2099||!p[2])return;setDate(...p);refresh()};
-document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(b.dataset.d==='today'){const n=new Date();setDate(n.getFullYear(),n.getMonth()+1,n.getDate())}else{const[m,d]=b.dataset.d.split('-').map(Number);setDate(S.y,m,d)}refresh()});
-$('now').onclick=()=>{const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes();refresh()};
 $('time').oninput=e=>{S.min=+e.target.value;now()};
-let timer;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('play').textContent='▶ Anima la giornata'}else{$('play').textContent='❚❚ Ferma';timer=setInterval(()=>{S.min=(S.min+10)%1440;now()},80)}};
+$('day').oninput=e=>{const d=new Date(Date.UTC(S.y,0,+e.target.value));setDate(S.y,d.getUTCMonth()+1,d.getUTCDate());refresh(false)};
+$('date').onchange=e=>{const p=e.target.value.split('-').map(Number);if(p[0]<1901||p[0]>2099||!p[2])return;setDate(...p);refresh()};
+$('now').onclick=()=>{const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes();refresh()};
 const BASE=()=>`latitude=${S.lat.toFixed(4)}&longitude=${S.lon.toFixed(4)}&timeformat=unixtime`;
 const URL1=()=>`https://api.open-meteo.com/v1/forecast?${BASE()}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high&past_days=7&forecast_days=16`;
 const URL2=()=>`https://air-quality-api.open-meteo.com/v1/air-quality?${BASE()}&hourly=aerosol_optical_depth&past_days=7&forecast_days=5`;
@@ -293,15 +309,12 @@ async function wxFetch(force){const key=wxKey();if(busy||(!force&&tried&&Date.no
  busy=false;if(key!==wxKey())tried=0;refresh()}
 function wxUI(){$('wxref').hidden=!!window.claude;$('wxbox').hidden=!S.live;if(!S.live)return;const inside=!!window.claude,ok=WX&&WX.key===wxKey()&&WX.w;
  $('wxpaste').hidden=!inside;$('wxl1').href=URL1();$('wxl2').href=URL2();
- let m;if(busy)m='Scarico il meteo…';else if(wxErr)m=wxErr;else if(ok){const n=skyAt(utc(S.y,S.m,S.d,720));m=`Dati caricati il ${new Date(WX.got).toLocaleString('it-IT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${WX.a?', con foschia':', foschia dallo slider'}. `+(n.real?'Il giorno scelto usa il meteo reale.':'Il giorno scelto è fuori dal periodo disponibile (7 giorni indietro, 15 avanti): uso il cielo manuale.')}else m='Nessun dato meteo per questa posizione: per ora uso il cielo manuale.';$('wxmsg').textContent=m}
+ let m;if(busy)m='Scarico il meteo…';else if(wxErr)m=wxErr;else if(ok){const n=skyAt(utc(S.y,S.m,S.d,720));m=`Dati caricati il ${new Date(WX.got).toLocaleString('it-IT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${WX.a?', con foschia':', foschia standard'}. `+(n.real?'Il giorno scelto usa il meteo reale.':'Il giorno scelto è fuori dal periodo disponibile (7 giorni indietro, 15 avanti): uso il cielo manuale.')}else m='Nessun dato meteo per questa posizione: per ora uso il cielo manuale.';$('wxmsg').textContent=m}
 $('wxref').onclick=()=>{goLive();refresh();wxFetch(true)};
 $('wxload').onclick=()=>{try{const p=parse(JSON.parse($('wxtxt').value.trim()));if(Math.abs(p.lat-S.lat)>.6||Math.abs(p.lon-S.lon)>.8){$('wxmsg').textContent='Questi dati sono di un\'altra posizione. Riapri il link per quella attuale.';return}if(p.a&&!(WX&&WX.key===wxKey()&&WX.w)){$('wxmsg').textContent='Carica prima i dati meteo, poi quelli della foschia.';return}store(p);wxErr='';$('wxtxt').value='';refresh()}catch(e){$('wxmsg').textContent='Testo non riconosciuto. Copia tutto il contenuto della pagina aperta dal link, dalla prima { all\'ultima }.'}};
 function goLive(){S.live=true;wxErr='';tried=0;const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes()}
 $('sky').onchange=e=>{const k=e.target.value;if(k==='live')goLive();else{S.live=false;if(PRE[k])[S.cloud,S.veil]=PRE[k]}refresh()};
 setInterval(()=>{if(S.live&&!window.claude&&!document.hidden&&(wxErr||!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch(true)},6e4);
-$('veil').oninput=e=>{S.veil=+e.target.value;refresh()};
-$('haze').oninput=e=>{S.haze=+e.target.value;refresh()};$('cloud').oninput=e=>{S.cloud=+e.target.value;refresh()};
-$('sh').onclick=()=>{S.surf='h';refresh()};$('sf').onclick=()=>{S.surf='f';refresh()};
 const pick=e=>{const r=$('chart').getBoundingClientRect(),x=(e.clientX-r.left)*CW/r.width;S.min=Math.max(0,Math.min(1435,Math.round((x-44)/(CW-80)*288)*5));now()};
 $('chart').onpointerdown=pick;$('chart').onpointermove=e=>{if(e.buttons)pick(e)};
 const row=e=>{const r=e.target.closest('tr');if(r){S.min=+r.dataset.t;now()}};$('tb').onclick=row;$('tb').onkeydown=e=>{if(e.key==='Enter')row(e)};
