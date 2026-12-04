@@ -74,16 +74,6 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <div class="wrap">
 <header><h1 style="text-transform:none">K-Sun</h1><div id="where"></div></header>
-<div class="hero">
- <section class="panel sun"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg></section>
- <div class="reads" id="reads"></div>
- <section class="panel eph" id="eph"></section>
-</div>
-  <section class="panel col" style="gap:10px"><h2 style="margin:0">Ora locale</h2>
-   <div class="sl"><label for="time">Ora <output id="timeO"></output></label><input type="range" id="time" min="0" max="1439" step="5"></div>
-   <div class="sl"><label for="day">Giorno dell'anno <output id="dayO"></output></label><input type="range" id="day" min="1" max="365"></div>
-   <div class="row"><input type="date" id="date" class="grow" aria-label="Data"><button id="now">Adesso</button></div>
-  </section>
 <section class="panel col" style="gap:8px" aria-label="Posizione">
  <div class="find">
   <form id="sform" class="bar" role="search">
@@ -95,6 +85,16 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
  <ul id="res" hidden></ul>
  <div class="note" id="msg" role="status" style="margin:0" hidden></div>
 </section>
+<div class="hero">
+ <section class="panel sun"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg></section>
+ <div class="reads" id="reads"></div>
+ <section class="panel eph" id="eph"></section>
+</div>
+  <section class="panel col" style="gap:10px"><h2 style="margin:0">Ora locale</h2>
+   <div class="sl"><label for="time">Ora <output id="timeO"></output></label><input type="range" id="time" min="0" max="1439" step="5"></div>
+   <div class="sl"><label for="day">Giorno dell'anno <output id="dayO"></output></label><input type="range" id="day" min="1" max="365"></div>
+   <div class="row"><input type="date" id="date" class="grow" aria-label="Data"><button id="now">Adesso</button></div>
+  </section>
   <section class="panel col" style="gap:10px"><h2 style="margin:0">Che cielo c'è</h2>
   <div class="row"><select id="sky" class="grow" aria-label="Condizione del cielo"><option value="live">Meteo reale</option><option value="limpido">Limpido</option><option value="velato">Velato</option><option value="nuvoloso">Nuvoloso</option><option value="molto">Molto nuvoloso</option><option value="custom" hidden>Personalizzato</option></select><button id="wxref">Aggiorna</button></div>
   <div id="wxbox" class="col" style="gap:8px" hidden>
