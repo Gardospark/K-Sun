@@ -73,6 +73,25 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
 .hero .sun{position:relative}
 .phase{position:absolute;top:5px;right:5px;display:grid;justify-items:center;gap:1px;font:10px var(--mono);color:var(--mut);pointer-events:none}
 #mphase{width:clamp(30px,9vw,52px);height:auto}
+.xout{border:1px solid var(--sun);border-radius:6px;padding:12px;text-align:center}
+#xres{font:600 40px/1.15 var(--mono);color:var(--sun)}#xsub{color:var(--mut);font-size:12px}#xsum{font:12px var(--mono);margin-top:6px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.chips button{padding:6px 4px;font:12px var(--mono)}
+input[type=number]{font:16px var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-width:0}
+.sky{border-top:1px solid var(--line);padding-top:12px}
+#xopen{position:fixed;z-index:20;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:999px;background:var(--sun);border-color:var(--sun);color:var(--bg);font-weight:600;box-shadow:0 4px 18px #0009}
+#xopen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.wrap{padding-bottom:80px}
+dialog#exp{box-sizing:border-box;width:min(460px,calc(100% - 20px));max-height:calc(100% - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;padding:0 14px 14px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px}
+dialog#exp::backdrop{background:#000b}
+.xhead{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);padding:12px 0 6px}
+#xclose{min-width:44px}
+html:has(dialog#exp[open]){overflow:hidden}
+.wxic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wxic button{display:grid;justify-items:center;gap:4px;padding:8px 0 6px;color:var(--mut);font-size:11px}
+.wxic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.wxic svg .f{fill:currentColor}
+.wxic button[aria-pressed=true]{color:var(--sun);border-color:var(--sun);background:#ffc53118}
+.wxline{display:flex;gap:10px;align-items:center;justify-content:space-between}.wxline .note{min-width:0}.wxline button{flex:none}
+#eph{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <div class="wrap">
@@ -91,17 +110,15 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
 <div class="hero">
  <section class="panel sun"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg><div class="phase"><svg id="mphase" viewBox="-52 -52 104 104" role="img" aria-label="Fase lunare"></svg><span id="mpct"></span></div></section>
  <div class="reads" id="reads"></div>
- <section class="panel eph" id="eph"></section>
 </div>
   <section class="panel col" style="gap:10px"><h2 style="margin:0">Ora locale</h2>
    <div class="sl"><label for="time">Ora <output id="timeO"></output></label><input type="range" id="time" min="0" max="1439" step="5"></div>
    <div class="sl"><label for="day">Giorno dell'anno <output id="dayO"></output></label><input type="range" id="day" min="1" max="365"></div>
    <div class="row"><input type="date" id="date" class="grow" aria-label="Data"><button id="now">Adesso</button></div>
-  </section>
-  <section class="panel col" style="gap:10px"><h2 style="margin:0">Che cielo c'è</h2>
-  <div class="row"><select id="sky" class="grow" aria-label="Condizione del cielo"><option value="live">Meteo reale</option><option value="limpido">Limpido</option><option value="velato">Velato</option><option value="nuvoloso">Nuvoloso</option><option value="molto">Molto nuvoloso</option><option value="custom" hidden>Personalizzato</option></select><button id="wxref">Aggiorna</button></div>
+    <div class="col sky" style="gap:10px"><h2 style="margin:0">Che cielo c'è</h2>
+  <div class="wxic" id="sky" role="group" aria-label="Condizione del cielo"><button type="button" data-k="live" aria-label="Meteo reale" title="Meteo reale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" class="f"/><path d="M8 8a5.700 5.700 0 0 0 0 8M16 8a5.700 5.700 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg><span>Reale</span></button><button type="button" data-k="limpido" aria-label="Cielo limpido" title="Cielo limpido"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900L7 7M17 17l2.100 2.100M19.100 4.900L17 7M7 17l-2.100 2.100"/></svg><span>Limpido</span></button><button type="button" data-k="velato" aria-label="Cielo velato" title="Cielo velato"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M12 1.500v1.800M4.500 9h1.800M17.700 9h1.800M6.700 3.700L8 5M17.300 3.700L16 5M3 15h18M6 18.500h12M9 22h6"/></svg><span>Velato</span></button><button type="button" data-k="nuvoloso" aria-label="Cielo nuvoloso" title="Cielo nuvoloso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.500a4 4 0 0 1 7.500-1M15.500 1.800v1.500M20.500 7H19M19.300 3.200l-1.100 1.100"/><path d="M7 19h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 12.5 3.3 3.3 0 0 0 7 19z"/></svg><span>Nuvoloso</span></button><button type="button" data-k="molto" aria-label="Cielo molto nuvoloso" title="Cielo molto nuvoloso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.500A5 5 0 0 1 18 8a3.500 3.500 0 0 1 3.500 5"/><path d="M6 21h9a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 12.5 3.3 3.3 0 0 0 7 19z"/></svg><span>Coperto</span></button></div>
   <div id="wxbox" class="col" style="gap:8px" hidden>
-   <div id="wxmsg" role="status" class="note" style="margin:0"></div>
+   <div class="wxline"><div id="wxmsg" role="status" class="note" style="margin:0"></div><button type="button" id="wxref">Aggiorna</button></div>
    <div id="wxpaste" class="col" style="gap:8px" hidden>
     <div class="note" style="margin:0">Qui la pagina non può collegarsi da sola ai servizi meteo. 1) Apri il link. 2) Seleziona tutto il testo e copialo. 3) Incollalo qui e premi Carica.</div>
     <div class="row"><a id="wxl1" target="_blank" rel="noopener">Apri dati meteo</a><a id="wxl2" target="_blank" rel="noopener">Apri dati foschia (facoltativo)</a></div>
@@ -109,9 +126,13 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
     <div class="row"><button id="wxload">Carica</button></div>
    </div>
   </div>
+  </div>
   </section>
 <section class="panel"><h2>Altezza del sole e temperatura colore nella giornata</h2><svg id="chart"></svg>
  <div class="leg"><span style="color:var(--fg)">━ combinata</span><span style="color:var(--sun)">━ sole diretto</span><span style="color:var(--sky)">━ cielo</span><span>area = altezza del sole</span><span style="color:#b9c6e4">- - altezza della luna</span></div></section>
+<section class="panel" aria-label="Sole"><h2>Sole</h2>
+ <div class="eph" id="eph"></div>
+</section>
 <section class="panel" aria-label="Luna"><h2 id="mtitle">Luna</h2>
  <div class="eph" id="meph"></div>
 </section>
@@ -119,6 +140,24 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
+<button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button>
+<dialog id="exp" aria-labelledby="exph"><div class="col" style="gap:10px"><div class="xhead"><h2 id="exph" style="margin:0">Esposizione</h2><button type="button" id="xclose" aria-label="Chiudi">✕</button></div>
+ <div class="row" role="group" aria-label="Modalità"><button type="button" data-xm="foto">Foto</button><button type="button" data-xm="cine">Video / Cine</button></div>
+ <div class="row"><label for="xsrc">Luce</label><select id="xsrc" class="grow"><option value="h">Scena: piano orizzontale</option><option value="f">Scena: verso il sole</option><option value="s">Scena: ombra (solo cielo)</option><option value="m">Lux inseriti a mano</option><option value="l">Scena: luna</option></select></div>
+ <div class="row" id="xr-lux"><label for="xlux">Lux misurati</label><input type="number" id="xlux" class="grow" min="0" step="any" inputmode="decimal"></div>
+ <div class="note" id="xlight" style="margin:0"></div>
+ <div class="row"><label for="xsolve">Calcola</label><select id="xsolve" class="grow"></select></div>
+ <div class="xout" role="status"><div id="xres"></div><div id="xsub"></div><div id="xsum"></div></div>
+ <div class="row" id="xr-fps"><label for="xfps">Fotogrammi al secondo</label><select id="xfps" class="grow"></select></div>
+ <div class="col" id="xr-ang" style="gap:6px"><div class="sl"><label for="xang"><span>Angolo otturatore</span> <output id="xangO"></output></label><input type="range" id="xang" min="1" max="360" step="0.1"></div><div class="row chips"><button type="button" data-ang="45">45°</button><button type="button" data-ang="90">90°</button><button type="button" data-ang="144">144°</button><button type="button" data-ang="172.8">172.8°</button><button type="button" data-ang="180">180°</button><button type="button" data-ang="270">270°</button><button type="button" data-ang="360">360°</button></div></div>
+ <div class="sl" id="xr-t"><label for="xt"><span>Tempo di posa</span> <output id="xtO"></output></label><input type="range" id="xt" min="0" step="1"></div>
+ <div class="sl" id="xr-n"><label for="xn"><span id="xnl">Diaframma</span> <output id="xnO"></output></label><input type="range" id="xn" min="0" step="1"></div>
+ <div class="sl" id="xr-iso"><label for="xiso"><span>ISO</span> <output id="xisoO"></output></label><input type="range" id="xiso" min="0" step="1"></div>
+ <div class="sl" id="xr-nd"><label for="xnd"><span>Filtro ND</span> <output id="xndO"></output></label><input type="range" id="xnd" min="0" max="10" step="1"></div>
+ <div class="sl" id="xr-ec"><label for="xec"><span>Compensazione</span> <output id="xecO"></output></label><input type="range" id="xec" min="-15" max="15" step="1"></div>
+ <p class="note" id="xwarn" style="margin:0"></p>
+ <p class="note" style="margin:0">Calcolo a luce incidente (C = 250). Le luci di scena sono stime di K-Sun: sul set conferma con esposimetro, false color o waveform.</p>
+</div></dialog>
 <script>
 const D2R=Math.PI/180;
 // Spettro extra-atmosferico (W/m2/nm) 380-780 nm, passo 10
@@ -208,6 +247,70 @@ function moonLight(m,beta,cloud,veil){if(m.alt<=-.3)return null;const app=refr(m
  const dN=dir.map(v=>v*E/ref*vis),glob=dir.map((v,k)=>v*kd+dif[k]),ground=dir.map((v,k)=>(v*kd*thru+dif[k]*(1-cloud)+glob[k]*cloud*(.32-.18*cloud*cloud))*E/ref*vis);
  return{...cctOf(dir),ground:cctOf(ground[1]>0?ground:glob).K,alt:m.alt,luxDirect:dN[1]*thru,lux:ground[1],xyz:dir}}
 
+// Esposimetro: formula della luce incidente N²/t = E·S/C
+const XC=250;
+const X_ISO=[25,32,40,50,64,80,100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000,10000,12800,16000,20000,25600,32000,40000,51200,64000,80000,102400];
+const X_F=[.95,1,1.1,1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22,25,29,32];
+const X_TD=[30,25,20,15,13,10,8,6,5,4,3.2,2.5,2,1.6,1.3,1,.8,.6,.5,.4,.3],X_TF=[4,5,6,8,10,13,15,20,25,30,40,50,60,80,100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000];
+const X_T=X_TD.concat(X_TF.map(v=>1/v));
+const X_FPS=[23.976,24,25,29.97,30,48,50,60,96,100,120,180,240];
+const X={mode:'cine',src:'h',solve:'n',iso:21-6,n:10,t:X_T.indexOf(1/125),ang:180,fps:25,nd:0,ec:0,lux:1000};
+X.iso=X_ISO.indexOf(800);
+try{Object.assign(X,JSON.parse(localStorage.getItem('luce-exp'))||{})}catch(e){}
+const x$=id=>document.getElementById(id);
+const fmtT=t=>t>=.29?(+t.toFixed(t<10?1:0))+' s':'1/'+Math.round(1/t);
+const fmtF=n=>(X.mode==='cine'?'T':'f/')+(n<10?+n.toFixed(n<1?2:1):Math.round(n));
+const near=(list,v)=>list.reduce((a,b)=>Math.abs(Math.log(b/v))<Math.abs(Math.log(a/v))?b:a);
+const num=(v,d=1)=>v.toLocaleString('it-IT',{maximumFractionDigits:d});
+const third=v=>{const k=Math.round(v*3),w=Math.trunc(k/3),r=Math.abs(k%3);return(k>0?'+':k<0?'−':'')+(Math.abs(w)||!r?Math.abs(w):'')+(r?(Math.abs(w)?' ':'')+r+'/3':'')};
+const ndTxt=s=>s?`ND ${(s*.3).toFixed(1)} (${s} stop)`:'senza ND';
+function sceneLux(){if(X.src==='m')return{E:X.lux,what:'valore inserito'};
+ const c=at(S.min);
+ if(X.src==='h')return{E:c.comb?c.comb.lux:0,K:c.comb,what:'combinata su piano orizzontale'};
+ if(X.src==='f'){const o=light(c.alt,c.w.haze,c.w.c,'f',c.w.v).comb;return{E:o?o.lux:0,K:o,what:'soggetto rivolto verso il sole'}}
+ if(X.src==='s')return{E:c.sky?c.sky.lux:0,K:c.sky,what:'ombra aperta, solo luce del cielo'};
+ const q=moonAt(S.min),l=moonLight(q,c.w.haze,c.w.c,c.w.v);return{E:l?l.lux:0,K:l?{K:l.ground}:null,what:'luce lunare al suolo'}}
+function expCalc(){if(!x$('xres'))return;const cine=X.mode==='cine',L=sceneLux(),E=L.E;
+ if(!cine&&X.solve==='a')X.solve='t';if(cine&&X.solve==='t')X.solve='a';
+ const iso=X_ISO[X.iso],N=X_F[X.n],t=cine?X.ang/(360*X.fps):X_T[X.t],f=Math.pow(2,X.nd+X.ec);
+ document.querySelectorAll('[data-xm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.xm===X.mode));
+ x$('xsolve').innerHTML=[['n','Diaframma'],cine?['a','Angolo otturatore']:['t','Tempo di posa'],['i','ISO'],['d','Filtro ND']].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+ x$('xsolve').value=X.solve;x$('xsrc').value=X.src;
+ const show=(id,v)=>x$(id).hidden=!v;
+ show('xr-iso',X.solve!=='i');show('xr-n',X.solve!=='n');show('xr-t',!cine&&X.solve!=='t');show('xr-ang',cine&&X.solve!=='a');show('xr-fps',cine);show('xr-nd',X.solve!=='d');show('xr-lux',X.src==='m');
+ x$('xiso').value=X.iso;x$('xisoO').textContent=iso;x$('xn').value=X.n;x$('xnO').textContent=fmtF(N);x$('xnl').textContent=cine?'Diaframma (T-stop)':'Diaframma';
+ x$('xt').value=X.t;x$('xtO').textContent=fmtT(X_T[X.t]);x$('xang').value=X.ang;x$('xangO').textContent=num(X.ang)+'° = '+fmtT(X.ang/(360*X.fps));x$('xfps').value=X.fps;
+ x$('xnd').value=X.nd;x$('xndO').textContent=ndTxt(X.nd);x$('xec').value=Math.round(X.ec*3);x$('xecO').textContent=(third(X.ec)||'0')+' stop';
+ if(document.activeElement!==x$('xlux'))x$('xlux').value=X.lux;
+ const ev=E>0?Math.log2(E*100/XC):null;
+ x$('xlight').textContent=E>0?`${E>=10?num(E,0):E<.001?'meno di 0,001':num(E,3)} lux · EV₁₀₀ ${num(ev)} · ${L.what}${L.K?' · '+Math.round(L.K.K/10)*10+' K':''}`:`Nessuna luce utile (${L.what}). Cambia ora o sorgente.`;
+ let big='—',sub=E>0?'':'Per calcolare senza luce di scena scegli “Lux inseriti a mano”.',warn=[],r={iso,N,t,nd:X.nd};
+ if(E>0){const K=E*iso/XC/f; // N²/t
+  if(X.solve==='n'){const v=Math.sqrt(K*t);if(v<X_F[0]*.94){big=fmtF(X_F[0]);warn.push(`Manca luce: ${num(2*Math.log2(X_F[0]/v))} stop. Alza gli ISO, togli ND o ${cine?'apri l\'angolo':'allunga il tempo'}.`);r.N=X_F[0]}
+   else if(v>32*1.06){big=fmtF(32);const s=2*Math.log2(v/32);warn.push(`Troppa luce: ${num(s)} stop oltre ${fmtF(32)}. Aggiungi ND o abbassa gli ISO.`);r.N=32}
+   else{r.N=near(X_F,v);big=fmtF(r.N);const d=2*Math.log2(v/r.N);sub=`Valore esatto ${fmtF(v)} · con ${fmtF(r.N)} l'immagine è ${delta(d)}`}}
+  else if(X.solve==='t'){const v=N*N/K;r.t=near(X_T,v);big=fmtT(r.t);if(v>30*1.1){big='oltre 30 s';sub=`Servono circa ${num(v,0)} s (posa B).`;r.t=v}else if(v<1/8000/1.1){warn.push(`Troppa luce: ${num(Math.log2(1/8000/v))} stop oltre 1/8000. Aggiungi ND o chiudi il diaframma.`);r.t=1/8000}else sub=`Valore esatto ${fmtT(v)} · con ${fmtT(r.t)} l'immagine è ${delta(Math.log2(r.t/v))}`}
+  else if(X.solve==='a'){const v=N*N/K*360*X.fps;if(v>360){big='oltre 360°';warn.push(`Manca luce: ${num(Math.log2(v/360))} stop a ${X.fps} fps. Apri il diaframma, alza gli ISO o togli ND.`);r.t=1/X.fps}else if(v<1){big='sotto 1°';warn.push('Troppa luce: aggiungi ND o chiudi il diaframma.');r.t=1/(360*X.fps)}else{big=num(v)+'°';r.t=v/(360*X.fps);sub=`Equivale a ${fmtT(r.t)}`;if(v<90||v>216)warn.push('Angolo lontano da 180°: il movimento apparirà '+(v<90?'a scatti.':'più mosso.')+' Valuta ND o diaframma.')}}
+  else if(X.solve==='i'){const v=N*N*XC*f/(E*t);if(v<25/1.15){big='ISO 25';warn.push(`Troppa luce: ${num(Math.log2(25/v))} stop. Aggiungi ND o chiudi.`);r.iso=25}else if(v>102400*1.15){big='ISO 102400';warn.push(`Manca luce: ${num(Math.log2(v/102400))} stop.`);r.iso=102400}else{r.iso=near(X_ISO,v);big='ISO '+r.iso;sub=`Valore esatto ${num(v,0)} · con ISO ${r.iso} l'immagine è ${delta(Math.log2(r.iso/v))}`}}
+  else{const v=Math.log2(E*t*iso/(XC*N*N*Math.pow(2,X.ec)));if(v<-.2){big='nessun ND';warn.push(`Manca luce: ${num(-v)} stop anche senza filtro.`);r.nd=0}else{r.nd=Math.max(0,Math.round(v));big=r.nd?'ND '+(r.nd*.3).toFixed(1):'nessun ND';sub=`Esatto ${num(Math.max(v,0))} stop · con ${r.nd} stop l'immagine è ${delta(v-r.nd)}`}}
+ }
+ x$('xres').textContent=big;x$('xsub').textContent=sub;
+ x$('xsum').textContent=E>0?[`ISO ${r.iso}`,fmtF(r.N),cine?`${num(Math.min(360,r.t*360*X.fps))}° a ${X.fps} fps`:fmtT(r.t),ndTxt(r.nd)].join(' · '):'';
+ if(cine){const ok=[];for(let k=1;k<=12;k++){const a=360*X.fps*k/100;if(a<=360.01)ok.push(num(a)+'°')}if(ok.length)warn.push(`Con luci artificiali a 50 Hz, angoli senza sfarfallio a ${X.fps} fps: ${ok.slice(-4).join(', ')}.`)}
+ else if(r.t>1/60&&E>0)warn.push('Tempo lento: usa un treppiede o uno stabilizzatore.');
+ x$('xwarn').textContent=warn.join(' ')}
+function delta(d){return Math.abs(d)<.08?'esposta correttamente':`${num(Math.abs(d))} stop più ${d>0?'chiara':'scura'}`}
+function expInit(){const d=x$('exp');x$('xopen').onclick=()=>{expCalc();d.showModal();d.scrollTop=0};x$('xclose').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()};
+ const up=()=>{try{localStorage.setItem('luce-exp',JSON.stringify(X))}catch(e){}expCalc()};
+ x$('xfps').innerHTML=X_FPS.map(v=>`<option value="${v}">${v} fps</option>`).join('');
+ x$('xiso').max=X_ISO.length-1;x$('xn').max=X_F.length-1;x$('xt').max=X_T.length-1;
+ document.querySelectorAll('[data-xm]').forEach(b=>b.onclick=()=>{X.mode=b.dataset.xm;up()});
+ [['xiso','iso'],['xn','n'],['xt','t'],['xang','ang'],['xnd','nd']].forEach(([id,k])=>x$(id).oninput=e=>{X[k]=+e.target.value;up()});
+ x$('xfps').onchange=e=>{X.fps=+e.target.value;up()};x$('xsrc').onchange=e=>{X.src=e.target.value;up()};x$('xsolve').onchange=e=>{X.solve=e.target.value;up()};
+ x$('xec').oninput=e=>{X.ec=e.target.value/3;up()};x$('xlux').oninput=e=>{const v=+e.target.value;if(v>=0){X.lux=v;up()}};
+ document.querySelectorAll('[data-ang]').forEach(b=>b.onclick=()=>{X.ang=+b.dataset.ang;if(X.solve==='a')X.solve='n';up()})}
+
 const $=id=>document.getElementById(id);
 const CITIES=[["Roma",41.90,12.50,"Europe/Rome"],["Milano",45.46,9.19,"Europe/Rome"],["Torino",45.07,7.69,"Europe/Rome"],["Venezia",45.44,12.32,"Europe/Rome"],["Bologna",44.49,11.34,"Europe/Rome"],["Firenze",43.77,11.26,"Europe/Rome"],["Napoli",40.85,14.27,"Europe/Rome"],["Bari",41.12,16.87,"Europe/Rome"],["Palermo",38.12,13.36,"Europe/Rome"],["Cagliari",39.22,9.12,"Europe/Rome"],["Londra",51.51,-.13,"Europe/London"],["Parigi",48.86,2.35,"Europe/Paris"],["Berlino",52.52,13.40,"Europe/Berlin"],["Madrid",40.42,-3.70,"Europe/Madrid"],["Reykjavík",64.15,-21.94,"Atlantic/Reykjavik"],["Tromsø",69.65,18.96,"Europe/Oslo"],["New York",40.71,-74.01,"America/New_York"],["Los Angeles",34.05,-118.24,"America/Los_Angeles"],["Dubai",25.20,55.27,"Asia/Dubai"],["Colombo",6.93,79.85,"Asia/Colombo"],["Tokyo",35.68,139.69,"Asia/Tokyo"],["Sydney",-33.87,151.21,"Australia/Sydney"],["Città del Capo",-33.92,18.42,"Africa/Johannesburg"],["Buenos Aires",-34.60,-58.38,"America/Argentina/Buenos_Aires"]];
 const today=new Date(),Y0=today.getFullYear();
@@ -294,7 +397,7 @@ function chart(){const W=CW=Math.max(300,$('chart').clientWidth||900),H=300,l=44
 function table(){let h='';for(let i=0;i<24;i++){const s=at(i*60);h+=`<tr tabindex="0" data-t="${i*60}" class="${s.alt<-.833?'night':''}"><td><i class="d" style="background:${scala(s.comb)}"></i>${hm(i*60)}</td><td style="text-align:left">${NOMI[kind(s.w.c,s.w.v)]}${s.w.real?' '+Math.round(s.w.tot)+'%':S.live?' (manuale)':''}</td><td>${s.alt.toFixed(1)}°</td><td>${s.az.toFixed(0)}°</td><td>${kt(s.sun)}</td><td>${kt(s.sky)}</td><td><b>${kt(s.comb)}</b></td><td>${s.comb?(s.comb.duv>=0?'+':'')+s.comb.duv.toFixed(4):'—'}</td><td>${s.comb?lux(s.comb.lux):'—'}</td><td>${(l=>l?Math.round(l.K/10)*10:'—')(moonLight(moonAt(i*60),s.w.haze,s.w.c,s.w.v))}</td></tr>`}
  $('tb').innerHTML=h;$('th').textContent=`Ora per ora, ${S.d}/${S.m}/${S.y}`}
 let EV;
-function now(){const c=at(S.min);dome(c,EV);moonNow();
+function now(){const c=at(S.min);dome(c,EV);moonNow();expCalc();
  $('reads').innerHTML=[['Sole diretto','sun'],['Cielo','sky'],['Combinata','comb']].map(([n,k])=>{const o=c[k];return`<div class="read"><div class="sw" style="background:${rgb(o)}"></div><div class="b"><div class="n">${n}</div><div class="k">${o?kt(o)+'K':'—'}</div><small>${o?lux(o.lux)+' lx':k==='sun'?(c.alt>-.833?'coperto dalle nubi':'tramontato'):'buio'}</small><small>${o?Math.round(1e6/o.K)+' mired · Δuv '+(o.duv>=0?'+':'')+o.duv.toFixed(3):'&nbsp;'}</small></div></div>`}).join('')+moonBox();
  const e=(l,v)=>`<div><span>${l}</span>${v}</div>`,t=v=>v===undefined?'—':hm(Math.floor(v));
  $('eph').innerHTML=e('Altezza sole',c.alt.toFixed(1)+'°')+e('Azimut',c.az.toFixed(1)+'°')+e('Fase',phase(c.alt))+e('Alba',t(EV.rise))+e('Culmine',t(EV.noon)+' · '+EV.max.toFixed(1)+'°')+e('Tramonto',t(EV.set))+e('Ombra (h = 1 m)',c.alt>1?(1/Math.tan(c.alt*D2R)).toFixed(2)+' m':'—')+e('Combinata − 5600 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/5600)):'—')+e('Combinata − 3200 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/3200)):'—');
@@ -307,7 +410,7 @@ function sliders(){$('day').max=new Date(Date.UTC(S.y,1,29)).getUTCMonth()===1?3
 function labels(){sliders();const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
  $('where').textContent=`${S.name} · ${S.lat.toFixed(3)}, ${S.lon.toFixed(3)} · UTC${off<0?'−':'+'}${Math.floor(o/60)}${o%60?':'+String(o%60).padStart(2,'0'):''}`;
  $('date').value=`${S.y}-${String(S.m).padStart(2,'0')}-${String(S.d).padStart(2,'0')}`;
- $('sky').value=S.live?'live':Object.keys(PRE).find(k=>PRE[k][0]===S.cloud&&PRE[k][1]===S.veil)||'custom';
+ {const cur=S.live?'live':Object.keys(PRE).find(k=>PRE[k][0]===S.cloud&&PRE[k][1]===S.veil);document.querySelectorAll('#sky button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur))}
  wxUI();
 }
 function refreshDay(){if(S.live&&!window.claude&&(!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch();EV=events();MEV=moonEvents();{const t0=utc(S.y,S.m,S.d,720);MNEXT=[nextPhase(t0,0),nextPhase(t0,180)]}DAY=[];for(let t=0;t<=1440;t+=10)DAY.push({t,...at(t)});labels();chart();table();
@@ -362,11 +465,11 @@ async function wxFetch(force){const key=wxKey();if(busy||(!force&&tried&&Date.no
  busy=false;if(key!==wxKey())tried=0;refresh()}
 function wxUI(){$('wxref').hidden=!!window.claude;$('wxbox').hidden=!S.live;if(!S.live)return;const inside=!!window.claude,ok=WX&&WX.key===wxKey()&&WX.w;
  $('wxpaste').hidden=!inside;$('wxl1').href=URL1();$('wxl2').href=URL2();
- let m;if(busy)m='Scarico il meteo…';else if(wxErr)m=wxErr;else if(ok){const n=skyAt(utc(S.y,S.m,S.d,720));m=`Dati caricati il ${new Date(WX.got).toLocaleString('it-IT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${WX.a?', con foschia':', foschia standard'}. `+(n.real?'Il giorno scelto usa il meteo reale.':'Il giorno scelto è fuori dal periodo disponibile (7 giorni indietro, 15 avanti): uso il cielo manuale.')}else m='Nessun dato meteo per questa posizione: per ora uso il cielo manuale.';$('wxmsg').textContent=m}
+ let m;if(busy)m='Scarico il meteo…';else if(wxErr)m=wxErr;else if(ok){const n=skyAt(utc(S.y,S.m,S.d,720));m=`Dati caricati il ${new Date(WX.got).toLocaleString('it-IT',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${WX.a?', con foschia':', foschia standard'}. `+(n.real?'Il giorno scelto usa il meteo reale.':'Il giorno scelto è fuori dal periodo disponibile (7 giorni indietro, 15 avanti): uso il cielo limpido.')}else m='Nessun dato meteo per questa posizione: per ora uso il cielo limpido.';$('wxmsg').textContent=m}
 $('wxref').onclick=()=>{goLive();refresh();wxFetch(true)};
 $('wxload').onclick=()=>{try{const p=parse(JSON.parse($('wxtxt').value.trim()));if(Math.abs(p.lat-S.lat)>.6||Math.abs(p.lon-S.lon)>.8){$('wxmsg').textContent='Questi dati sono di un\'altra posizione. Riapri il link per quella attuale.';return}if(p.a&&!(WX&&WX.key===wxKey()&&WX.w)){$('wxmsg').textContent='Carica prima i dati meteo, poi quelli della foschia.';return}store(p);wxErr='';$('wxtxt').value='';refresh()}catch(e){$('wxmsg').textContent='Testo non riconosciuto. Copia tutto il contenuto della pagina aperta dal link, dalla prima { all\'ultima }.'}};
-function goLive(){S.live=true;wxErr='';tried=0;const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes()}
-$('sky').onchange=e=>{const k=e.target.value;if(k==='live')goLive();else{S.live=false;if(PRE[k])[S.cloud,S.veil]=PRE[k]}refresh()};
+function goLive(){S.live=true;S.cloud=S.veil=0;wxErr='';tried=0;const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes()}
+document.querySelectorAll('#sky button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='live')goLive();else{S.live=false;[S.cloud,S.veil]=PRE[k]}refresh()});
 setInterval(()=>{if(S.live&&!window.claude&&!document.hidden&&(wxErr||!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch(true)},6e4);
 const pick=e=>{const r=$('chart').getBoundingClientRect(),x=(e.clientX-r.left)*CW/r.width;S.min=Math.max(0,Math.min(1435,Math.round((x-44)/(CW-80)*288)*5));now()};
 $('chart').onpointerdown=pick;$('chart').onpointermove=e=>{if(e.buttons)pick(e)};
@@ -377,7 +480,7 @@ if(!window.claude){let first=true;try{first=!localStorage.getItem('luce')}catch(
   if(first&&navigator.geolocation)$('gps').click()}
 let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;refresh(false)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.claude&&S.live&&(!WX||Date.now()-WX.got>18e5))wxFetch(true)});
-refreshDay();
+expInit();refreshDay();
 
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
