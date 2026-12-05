@@ -50,7 +50,7 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
 .leg{display:flex;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:12px;margin-top:6px}
 @media(pointer:coarse){input[type=range]{height:38px}input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:-10px}input[type=range]::-moz-range-thumb{width:22px;height:22px}button,select,input[type=date]{min-height:44px}button{touch-action:manipulation}}
 @media(max-width:760px){input[type=text],input[type=date],select,textarea{font-size:16px}}
-@media(max-width:600px){th,td{padding:7px 4px}th:nth-child(2),td:nth-child(2),th:nth-child(4),td:nth-child(4),th:nth-child(8),td:nth-child(8),th:nth-child(9),td:nth-child(9){display:none}}
+@media(max-width:600px){table{font-size:10.5px}th,td{padding:7px 1px}th:nth-child(2),td:nth-child(2),th:nth-child(4),td:nth-child(4),th:nth-child(8),td:nth-child(8),th:nth-child(9),td:nth-child(9){display:none}}
 #chart,#year{touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px}
 .hero .sun{padding:6px;display:grid;align-content:center}
@@ -70,6 +70,9 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
 #res{list-style:none;margin:0;padding:0;display:grid;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 #res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 12px}
 #res small{display:block;color:var(--mut)}#res li.src{color:var(--mut);font-size:11px;padding:4px 12px}
+.hero .sun{position:relative}
+.phase{position:absolute;top:5px;right:5px;display:grid;justify-items:center;gap:1px;font:10px var(--mono);color:var(--mut);pointer-events:none}
+#mphase{width:clamp(30px,9vw,52px);height:auto}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <div class="wrap">
@@ -86,7 +89,7 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
  <div class="note" id="msg" role="status" style="margin:0" hidden></div>
 </section>
 <div class="hero">
- <section class="panel sun"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg></section>
+ <section class="panel sun"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg><div class="phase"><svg id="mphase" viewBox="-52 -52 104 104" role="img" aria-label="Fase lunare"></svg><span id="mpct"></span></div></section>
  <div class="reads" id="reads"></div>
  <section class="panel eph" id="eph"></section>
 </div>
@@ -108,8 +111,11 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
   </div>
   </section>
 <section class="panel"><h2>Altezza del sole e temperatura colore nella giornata</h2><svg id="chart"></svg>
- <div class="leg"><span style="color:var(--fg)">━ combinata</span><span style="color:var(--sun)">━ sole diretto</span><span style="color:var(--sky)">━ cielo</span><span>area = altezza del sole</span></div></section>
-<section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+ <div class="leg"><span style="color:var(--fg)">━ combinata</span><span style="color:var(--sun)">━ sole diretto</span><span style="color:var(--sky)">━ cielo</span><span>area = altezza del sole</span><span style="color:#b9c6e4">- - altezza della luna</span></div></section>
+<section class="panel" aria-label="Luna"><h2 id="mtitle">Luna</h2>
+ <div class="eph" id="meph"></div>
+</section>
+<section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
@@ -177,6 +183,31 @@ function light(alt,beta,cloud,surf,veil=0){const app=refr(alt),BL=5;
  const comb=add(skyT,dirT,ks,kd);
  return{sun:sunUp&&c<.9?info(dirT):null,sky:info(skyT),comb:info(comb),app}}
 
+// Luna: posizione a bassa precisione (circa mezzo grado), fase e luce al suolo
+function moonPos(ms,lat,lon){const d=ms/864e5+2440587.5-2451545,s=x=>Math.sin(x*D2R),c=x=>Math.cos(x*D2R);
+ const L=218.316+13.176396*d,M=134.963+13.064993*d,F=93.272+13.22935*d,D=297.85+12.190749*d,Ms=357.529+.9856003*d;
+ const el=L+6.289*s(M)+1.274*s(2*D-M)+.658*s(2*D)+.214*s(2*M)-.186*s(Ms)-.114*s(2*F)+.059*s(2*D-2*M)+.057*s(2*D-Ms-M)+.053*s(2*D+M)+.046*s(2*D-Ms)-.041*s(Ms-M)-.035*s(D)-.031*s(Ms+M);
+ const eb=5.128*s(F)+.281*s(M+F)+.278*s(M-F)+.173*s(2*D-F)+.055*s(2*D-M+F)+.046*s(2*D-M-F)+.033*s(2*D+F);
+ const dist=385001-20905*c(M)-3699*c(2*D-M)-2956*c(2*D)-570*c(2*M);
+ const e=23.439-3.6e-7*d;
+ const ra=Math.atan2(s(el)*c(e)-Math.tan(eb*D2R)*s(e),c(el))/D2R,dec=Math.asin(s(eb)*c(e)+c(eb)*s(e)*s(el))/D2R;
+ const H=280.46061837+360.98564736629*d+lon-ra;
+ let alt=Math.asin(s(lat)*s(dec)+c(lat)*c(dec)*c(H))/D2R;
+ const az=(Math.atan2(s(H),c(H)*s(lat)-Math.tan(dec*D2R)*c(lat))/D2R+540)%360;
+ alt-=Math.asin(6378.14/dist)/D2R*c(alt);
+ const sl=280.459+.98564736*d+1.915*s(Ms)+.02*s(2*Ms);
+ const diff=(((el-sl)%360)+360)%360,psi=Math.acos(c(eb)*c(diff))/D2R,i=180-psi;
+ return{alt,az,dist,diff,i,illum:(1+c(i))/2,waxing:diff<180}}
+// luce lunare: spettro solare riflesso (albedo che cresce verso il rosso) attraverso l'atmosfera
+function moonLight(m,beta,cloud,veil){if(m.alt<=-.3)return null;const app=refr(m.alt),cs=clearSky(app,beta);
+ const alb=WL.map(l=>Math.pow(l/550,1.15));
+ const ref=XYZ(E0.map((v,k)=>v*alb[k]))[1],dir=XYZ(cs.dir.map((v,k)=>v*alb[k])),dif=XYZ(cs.dif.map((v,k)=>v*alb[k]));
+ const mag=-12.73+.026*Math.abs(m.i)+4e-9*Math.pow(m.i,4);
+ const E=.267*Math.pow(10,-.4*(mag+12.73))*Math.pow(384400/m.dist,2);
+ const kd=Math.max(0,Math.sin(Math.max(app,0)*D2R)),thru=(1-.4*veil)*Math.pow(1-cloud,1.5),vis=Math.min(1,(m.alt+.3)/1);
+ const dN=dir.map(v=>v*E/ref*vis),glob=dir.map((v,k)=>v*kd+dif[k]),ground=dir.map((v,k)=>(v*kd*thru+dif[k]*(1-cloud)+glob[k]*cloud*(.32-.18*cloud*cloud))*E/ref*vis);
+ return{...cctOf(dir),ground:cctOf(ground[1]>0?ground:glob).K,alt:m.alt,luxDirect:dN[1]*thru,lux:ground[1],xyz:dir}}
+
 const $=id=>document.getElementById(id);
 const CITIES=[["Roma",41.90,12.50,"Europe/Rome"],["Milano",45.46,9.19,"Europe/Rome"],["Torino",45.07,7.69,"Europe/Rome"],["Venezia",45.44,12.32,"Europe/Rome"],["Bologna",44.49,11.34,"Europe/Rome"],["Firenze",43.77,11.26,"Europe/Rome"],["Napoli",40.85,14.27,"Europe/Rome"],["Bari",41.12,16.87,"Europe/Rome"],["Palermo",38.12,13.36,"Europe/Rome"],["Cagliari",39.22,9.12,"Europe/Rome"],["Londra",51.51,-.13,"Europe/London"],["Parigi",48.86,2.35,"Europe/Paris"],["Berlino",52.52,13.40,"Europe/Berlin"],["Madrid",40.42,-3.70,"Europe/Madrid"],["Reykjavík",64.15,-21.94,"Atlantic/Reykjavik"],["Tromsø",69.65,18.96,"Europe/Oslo"],["New York",40.71,-74.01,"America/New_York"],["Los Angeles",34.05,-118.24,"America/Los_Angeles"],["Dubai",25.20,55.27,"Asia/Dubai"],["Colombo",6.93,79.85,"Asia/Colombo"],["Tokyo",35.68,139.69,"Asia/Tokyo"],["Sydney",-33.87,151.21,"Australia/Sydney"],["Città del Capo",-33.92,18.42,"Africa/Johannesburg"],["Buenos Aires",-34.60,-58.38,"America/Argentina/Buenos_Aires"]];
 const today=new Date(),Y0=today.getFullYear();
@@ -207,6 +238,24 @@ function scala(o){if(!o)return'#232c34';const k=Math.max(1800,Math.min(15000,o.K
 const lux=v=>v>=100?Math.round(v).toLocaleString('it-IT'):v>=1?v.toFixed(1):v.toFixed(2);
 function phase(a){return a>50?'Sole alto':a>6?'Giorno':a>-.833?'Golden hour':a>-4?'Crepuscolo dorato':a>-6?'Ora blu':a>-12?'Crepuscolo nautico':'Notte'}
 // eventi del giorno (passo 2 min con interpolazione)
+const moonAt=(min,m=S.m,d=S.d)=>moonPos(utc(S.y,m,d,min),S.lat,S.lon);
+function moonEvents(){let r={},p=moonAt(0).alt,mx=-99;for(let t=5;t<=1440;t+=5){const a=moonAt(t).alt;if(a>mx){mx=a;r.noon=t}const f=(-.833-p)/(a-p);if(p<-.833&&a>=-.833&&r.rise===undefined)r.rise=t-5+5*f;if(p>=-.833&&a<-.833&&r.set===undefined)r.set=t-5+5*f;p=a}r.max=mx;return r}
+// prossimo istante in cui la differenza di longitudine Luna-Sole raggiunge target
+function nextPhase(ms,target){const g=t=>(moonPos(t,0,0).diff-target+360)%360;let t=ms,p=g(t);for(let k=0;k<800;k++){const n=t+36e5,v=g(n);if(p>300&&v<60){return t+36e5*(360-p)/(360-p+v)}t=n;p=v}return null}
+const phaseName=m=>m.illum<.015?'Luna nuova':m.illum>.985?'Luna piena':Math.abs(m.illum-.5)<.04?(m.waxing?'Primo quarto':'Ultimo quarto'):(m.illum<.5?'Falce ':'Gibbosa ')+(m.waxing?'crescente':'calante');
+function moonDraw(m){const r=46,rx=r*Math.abs(Math.cos(m.i*D2R)),flip=(m.waxing?1:-1)*(S.lat<0?-1:1);
+ $('mphase').innerHTML=`<circle r="${r}" fill="#26323b" stroke="#4a5863"/><path transform="scale(${flip},1)" d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx} ${r} 0 0 ${m.illum>.5?1:0} 0 ${-r}Z" fill="#e6e9ef"/>`}
+let MEV,MNEXT;
+// K della luna: all'ora scelta se è sopra l'orizzonte, altrimenti al culmine del giorno
+function moonK(){const calc=min=>{const q=moonAt(min),w=skyAt(utc(S.y,S.m,S.d,min),false);return moonLight(q,w.haze,w.c,w.v)};
+ const l=calc(S.min);if(l)return{l,now:true};const c=MEV.noon!==undefined?calc(MEV.noon):null;return{l:c,now:false,at:MEV.noon}}
+function moonBox(){const k=moonK(),l=k.l,v=l?Math.round(l.K/10)*10+'K':'—',sub=!l?'non sorge':(k.now?'':'al culmine · ')+'alt '+Math.max(l.alt,0).toFixed(0)+'° · al suolo '+Math.round(l.ground/10)*10+'K';
+ return`<div class="read"><div class="sw" style="background:${l?rgb(l):'#222d35'};opacity:${k.now?1:.45}"></div><div class="b"><div class="n">Luna diretta</div><div class="k"${k.now?'':' style="color:var(--mut)"'}>${v}</div><small>${sub}</small></div></div>`}
+function moonNow(){const m=moonAt(S.min),ms=utc(S.y,S.m,S.d,S.min),w=skyAt(ms,false),l=moonLight(m,w.haze,w.c,w.v);
+ moonDraw(m);$('mpct').textContent=Math.round(m.illum*100)+'%';$('mphase').setAttribute('aria-label',phaseName(m));
+ $('mtitle').textContent=`Luna · ${phaseName(m)} ${Math.round(m.illum*100)}%`;
+ const e=(a,v)=>`<div><span>${a}</span>${v}</div>`,t=v=>v===undefined?'—':hm(Math.floor(v)),day=x=>x?new Date(x+tzOff(x)*6e4).toLocaleDateString('it-IT',{day:'numeric',month:'short',timeZone:'UTC'}):'—',k=moonK();
+ $('meph').innerHTML=e('Altezza',m.alt.toFixed(1)+'°')+e('Sorge',t(MEV.rise))+e('Tramonta',t(MEV.set))+e('K diretta',k.l?Math.round(k.l.K/10)*10+' K':'—')+e('K al suolo',k.l?Math.round(k.l.ground/10)*10+' K':'—')+e('Prossima piena',day(MNEXT[1]))+(k.l&&!k.now?'<div style="grid-column:1/-1;color:var(--mut);font-size:11px">Luna sotto l\'orizzonte: K previsti al culmine delle '+hm(k.at)+'</div>':'')}
 function events(m=S.m,d=S.d){const alt=t=>solar(utc(S.y,m,d,t),S.lat,S.lon).alt;let r={},p=alt(0),mx=-99;for(let t=2;t<=1440;t+=2){const a=alt(t);if(a>mx){mx=a;r.noon=t}if(p<-.833&&a>=-.833&&r.rise===undefined)r.rise=t-2+2*(-.833-p)/(a-p);if(p>=-.833&&a<-.833)r.set=t-2+2*(p+.833)/(p-a);p=a}r.max=mx;return r}
 const P=(alt,az,R=170)=>{const r=R*(90-alt)/90,t=az*D2R;return[200+r*Math.sin(t),200-r*Math.cos(t)]};
 const L=(a,b,st)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${st}/>`;
@@ -225,6 +274,9 @@ function dome(cur,ev){let h='<circle cx="200" cy="200" r="170" fill="#111a21" st
  if(cur.alt>-.833){const p=P(Math.max(cur.alt,0),cur.az),sh=P(0,(cur.az+180)%360,Math.min(160,40/Math.tan(Math.max(cur.alt,1)*D2R)));
   h+=L([200,200],sh,'stroke="#000" stroke-width="6" opacity=".65"')+L([200,200],p,'stroke="#ffc531" stroke-width="2"')+`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="#ffc531" opacity=".25"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${rgb(cur.sun||cur.comb)}" stroke="#ffc531" stroke-width="2"/>`}
  else h+=L([200,200],P(0,cur.az),'stroke="#62b4ff" stroke-dasharray="3 5"')+T(200,330,'sotto orizzonte');
+ let md='',on=false;for(let t=0;t<=1440;t+=10){const q=moonAt(t);if(q.alt<0){on=false;continue}const p=P(q.alt,q.az);md+=(on?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);on=true}
+ h+=`<path d="${md}" fill="none" stroke="#b9c6e4" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+ const mn=moonAt(S.min);if(mn.alt>-.833){const p=P(Math.max(mn.alt,0),mn.az);h+=L([200,200],p,'stroke="#b9c6e4" stroke-width="1.5" opacity=".7"')+`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#dfe5f2" stroke="#0d1216" stroke-width="3"/>`}
  h+='<circle cx="200" cy="200" r="5" fill="#e8eef2"/>';$('dome').innerHTML=h}
 let DAY=[],CW=900;
 function chart(){const W=CW=Math.max(300,$('chart').clientWidth||900),H=300,l=44,r=36,x=t=>l+(W-l-r)*t/1440;
@@ -236,13 +288,14 @@ function chart(){const W=CW=Math.max(300,$('chart').clientWidth||900),H=300,l=44
  [0,30,60,90].forEach(v=>h+=`<text x="${W-r+5}" y="${ya(v)+4}">${v}°</text>`);h+=L([l,ya(0)],[W-r,ya(0)],'stroke="#ff6b3d" opacity=".6"');
  for(let t=0;t<=24;t+=W<600?4:2)h+=T(x(t*60),298,t);
  [['sky','#62b4ff'],['sun','#ffc531'],['comb','#e8eef2']].forEach(([k,c])=>{let d='',on=false;DAY.forEach(s=>{const o=s[k];if(!o){on=false;return}d+=(on?'L':'M')+x(s.t).toFixed(1)+' '+yk(o.K).toFixed(1);on=true});h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${k==='comb'?3:2}"/>`});
+ h+=`<path d="${DAY.map((s,i)=>(i?'L':'M')+x(s.t)+' '+ya(Math.max(moonAt(s.t).alt,-20))).join('')}" fill="none" stroke="#b9c6e4" stroke-width="1.5" stroke-dasharray="6 4"/>`;
  h+=`<g id="cursor">${L([x(S.min),16],[x(S.min),284],'stroke="#e8eef2"')}</g>`;
  const s=$('chart');s.setAttribute('viewBox',`0 0 ${W} 302`);s.innerHTML=h}
-function table(){let h='';for(let i=0;i<24;i++){const s=at(i*60);h+=`<tr tabindex="0" data-t="${i*60}" class="${s.alt<-.833?'night':''}"><td><i class="d" style="background:${scala(s.comb)}"></i>${hm(i*60)}</td><td style="text-align:left">${NOMI[kind(s.w.c,s.w.v)]}${s.w.real?' '+Math.round(s.w.tot)+'%':S.live?' (manuale)':''}</td><td>${s.alt.toFixed(1)}°</td><td>${s.az.toFixed(0)}°</td><td>${kt(s.sun)}</td><td>${kt(s.sky)}</td><td><b>${kt(s.comb)}</b></td><td>${s.comb?(s.comb.duv>=0?'+':'')+s.comb.duv.toFixed(4):'—'}</td><td>${s.comb?lux(s.comb.lux):'—'}</td></tr>`}
+function table(){let h='';for(let i=0;i<24;i++){const s=at(i*60);h+=`<tr tabindex="0" data-t="${i*60}" class="${s.alt<-.833?'night':''}"><td><i class="d" style="background:${scala(s.comb)}"></i>${hm(i*60)}</td><td style="text-align:left">${NOMI[kind(s.w.c,s.w.v)]}${s.w.real?' '+Math.round(s.w.tot)+'%':S.live?' (manuale)':''}</td><td>${s.alt.toFixed(1)}°</td><td>${s.az.toFixed(0)}°</td><td>${kt(s.sun)}</td><td>${kt(s.sky)}</td><td><b>${kt(s.comb)}</b></td><td>${s.comb?(s.comb.duv>=0?'+':'')+s.comb.duv.toFixed(4):'—'}</td><td>${s.comb?lux(s.comb.lux):'—'}</td><td>${(l=>l?Math.round(l.K/10)*10:'—')(moonLight(moonAt(i*60),s.w.haze,s.w.c,s.w.v))}</td></tr>`}
  $('tb').innerHTML=h;$('th').textContent=`Ora per ora, ${S.d}/${S.m}/${S.y}`}
 let EV;
-function now(){const c=at(S.min);dome(c,EV);
- $('reads').innerHTML=[['Sole diretto','sun'],['Cielo','sky'],['Combinata','comb']].map(([n,k])=>{const o=c[k];return`<div class="read"><div class="sw" style="background:${rgb(o)}"></div><div class="b"><div class="n">${n}</div><div class="k">${o?kt(o)+'K':'—'}</div><small>${o?lux(o.lux)+' lx':k==='sun'?(c.alt>-.833?'coperto dalle nubi':'tramontato'):'buio'}</small><small>${o?Math.round(1e6/o.K)+' mired · Δuv '+(o.duv>=0?'+':'')+o.duv.toFixed(3):'&nbsp;'}</small></div></div>`}).join('');
+function now(){const c=at(S.min);dome(c,EV);moonNow();
+ $('reads').innerHTML=[['Sole diretto','sun'],['Cielo','sky'],['Combinata','comb']].map(([n,k])=>{const o=c[k];return`<div class="read"><div class="sw" style="background:${rgb(o)}"></div><div class="b"><div class="n">${n}</div><div class="k">${o?kt(o)+'K':'—'}</div><small>${o?lux(o.lux)+' lx':k==='sun'?(c.alt>-.833?'coperto dalle nubi':'tramontato'):'buio'}</small><small>${o?Math.round(1e6/o.K)+' mired · Δuv '+(o.duv>=0?'+':'')+o.duv.toFixed(3):'&nbsp;'}</small></div></div>`}).join('')+moonBox();
  const e=(l,v)=>`<div><span>${l}</span>${v}</div>`,t=v=>v===undefined?'—':hm(Math.floor(v));
  $('eph').innerHTML=e('Altezza sole',c.alt.toFixed(1)+'°')+e('Azimut',c.az.toFixed(1)+'°')+e('Fase',phase(c.alt))+e('Alba',t(EV.rise))+e('Culmine',t(EV.noon)+' · '+EV.max.toFixed(1)+'°')+e('Tramonto',t(EV.set))+e('Ombra (h = 1 m)',c.alt>1?(1/Math.tan(c.alt*D2R)).toFixed(2)+' m':'—')+e('Combinata − 5600 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/5600)):'—')+e('Combinata − 3200 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/3200)):'—');
  $('timeO').textContent=hm(S.min);$('time').value=S.min;
@@ -257,7 +310,7 @@ function labels(){sliders();const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off
  $('sky').value=S.live?'live':Object.keys(PRE).find(k=>PRE[k][0]===S.cloud&&PRE[k][1]===S.veil)||'custom';
  wxUI();
 }
-function refreshDay(){if(S.live&&!window.claude&&(!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch();EV=events();DAY=[];for(let t=0;t<=1440;t+=10)DAY.push({t,...at(t)});labels();chart();table();
+function refreshDay(){if(S.live&&!window.claude&&(!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch();EV=events();MEV=moonEvents();{const t0=utc(S.y,S.m,S.d,720);MNEXT=[nextPhase(t0,0),nextPhase(t0,180)]}DAY=[];for(let t=0;t<=1440;t+=10)DAY.push({t,...at(t)});labels();chart();table();
  now()}
 let pend;
 function refresh(all=true){if(!pend){pend=requestAnimationFrame(()=>{pend=0;refreshDay()})}if(all)save()}
