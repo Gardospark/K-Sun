@@ -78,14 +78,25 @@ i.d{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6
 .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.chips button{padding:6px 4px;font:12px var(--mono)}
 input[type=number]{font:16px var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-width:0}
 .sky{border-top:1px solid var(--line);padding-top:12px}
-#xopen{position:fixed;z-index:20;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:999px;background:var(--sun);border-color:var(--sun);color:var(--bg);font-weight:600;box-shadow:0 4px 18px #0009}
+#bar{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));pointer-events:none}
+#bar button{pointer-events:auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;box-shadow:0 4px 18px #0009}
+#bar #xopen{background:var(--sun);border-color:var(--sun);color:var(--bg)}
+.lrow{list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;border:1px solid var(--line);border-radius:8px;padding:4px}
+.lmain{flex:1 1 0;display:flex;gap:10px;align-items:center;text-align:left;border:0!important;background:transparent!important;min-width:0}
+.ltx{display:flex;flex-direction:column;min-width:0}.ltx small{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lact{flex:1 1 100%;display:flex;gap:6px;flex-wrap:wrap}
+#llist,#csum,#clist{margin:0;padding:0;display:grid;gap:6px;list-style:none}
+#lform{border:1px solid var(--sun);border-radius:8px;padding:10px;display:grid;gap:8px}
+#lcrumb{display:flex;flex-wrap:wrap;gap:4px}
+.crow small{display:block;color:var(--mut)}.crow label{display:flex;gap:8px;align-items:flex-start}
+textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 10px}
 #xopen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
 .wrap{padding-bottom:80px}
-dialog#exp{box-sizing:border-box;width:min(460px,calc(100% - 20px));max-height:calc(100% - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;padding:0 14px 14px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px}
-dialog#exp::backdrop{background:#000b}
+dialog.dlg{box-sizing:border-box;width:min(460px,calc(100% - 20px));max-height:calc(100% - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;padding:0 14px 14px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px}
+dialog.dlg::backdrop{background:#000b}
 .xhead{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);padding:12px 0 6px}
 #xclose{min-width:44px}
-html:has(dialog#exp[open]){overflow:hidden}
+html:has(dialog.dlg[open]){overflow:hidden}
 .wxic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .wxic button{display:grid;justify-items:center;gap:4px;padding:8px 0 6px;color:var(--mut);font-size:11px}
 .wxic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.wxic svg .f{fill:currentColor}
@@ -102,7 +113,7 @@ html:has(dialog#exp[open]){overflow:hidden}
 .hero .read .n,.hero .read small{font-size:11px}
 .hero .read small+small{display:block}
 .wrap{padding-bottom:70px}
-dialog#exp{width:min(720px,calc(100% - 20px))}
+dialog.dlg{width:min(720px,calc(100% - 20px))}
 dialog#exp>.col{grid-template-columns:repeat(2,minmax(0,1fr))}
 dialog#exp .xhead,dialog#exp .xout,dialog#exp .note,dialog#exp [role=group],dialog#exp #xr-ang{grid-column:1/-1}
 }
@@ -124,6 +135,15 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 @media(min-width:640px) and (min-aspect-ratio:5/4){.hero{--rh:84px}}
 .hero .read small{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 .hero .read small+small{display:none!important}
+.vw{position:absolute;top:5px;left:5px;z-index:2;display:flex;gap:3px}
+.vw button{min-height:0;padding:3px 7px;font-size:11px;border-radius:999px;background:#0d1216cc}
+#shtxt{text-align:center;font:11px/1.4 var(--mono);color:var(--mut);margin-top:6px}#shtxt b{color:var(--fg);font-size:14px}
+.oh{position:absolute;left:5px;right:5px;bottom:4px;z-index:2;display:flex;gap:4px;align-items:center;font-size:11px;color:var(--mut)}
+.oh input{width:4.5em;min-height:0;padding:3px 5px;font:12px var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px}
+.oh select{min-height:0;padding:2px 3px;font-size:12px}
+.hero .sun{overflow:visible}
+.elv{gap:8px;color:var(--mut);font-size:12px}.elv input{width:6em;min-height:0;padding:5px 8px;font:14px var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px}.elv small{flex:1 1 140px}
+.xpre{border:1px solid var(--line,#444);border-radius:10px;padding:8px 10px}.xpre summary{cursor:pointer;font-weight:600}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <div class="wrap">
@@ -137,10 +157,11 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
   <button id="gps" type="button" aria-label="Usa la posizione attuale" title="Posizione attuale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" class="f"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
  </div>
  <ul id="res" hidden></ul>
+ <div class="row elv"><label for="elev">Altitudine</label><input type="number" id="elev" inputmode="decimal" step="1" min="-400" max="9000"><span>m s.l.m.</span><small id="elvn">aggiorna la trasparenza dell'aria</small></div>
  <div class="note" id="msg" role="status" style="margin:0" hidden></div>
 </section>
 <div class="hero">
- <section class="panel sun"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg><div class="phase"><svg id="mphase" viewBox="-52 -52 104 104" role="img" aria-label="Fase lunare"></svg><span id="mpct"></span></div></section>
+ <section class="panel sun"><div class="vw" role="group" aria-label="Vista"><button type="button" data-v="path" aria-pressed="true">Sun path</button><button type="button" data-v="shadow" aria-pressed="false">Ombra</button></div><div class="oh" id="ohbox" hidden><label for="oh">Altezza</label><input type="number" id="oh" min="0.01" step="any" inputmode="decimal" value="1.8"><select id="ohu" aria-label="Unità"><option value="1">m</option><option value="0.01">cm</option></select></div><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg><div id="shtxt" hidden></div><div class="phase"><svg id="mphase" viewBox="-52 -52 104 104" role="img" aria-label="Fase lunare"></svg><span id="mpct"></span></div></section>
  <div class="reads" id="reads"></div>
 </div>
   <section class="panel col" style="gap:10px"><h2 style="margin:0">Ora locale</h2>
@@ -170,12 +191,13 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 06-12-A</p>
+<p class="note" id="ver">K-Sun versione 06-12-B</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
-<button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button>
-<dialog id="exp" aria-labelledby="exph"><div class="col" style="gap:10px"><div class="xhead"><h2 id="exph" style="margin:0">Esposizione</h2><button type="button" id="xclose" aria-label="Chiudi">✕</button></div>
+<nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button><button type="button" id="copen" aria-haspopup="dialog">⌖ Taratura</button><button type="button" id="lopen" aria-haspopup="dialog">★ Libreria</button></nav>
+<dialog id="exp" class="dlg" aria-labelledby="exph"><div class="col" style="gap:10px"><div class="xhead"><h2 id="exph" style="margin:0">Esposizione</h2><button type="button" id="xclose" aria-label="Chiudi">✕</button></div>
  <div class="row" role="group" aria-label="Modalità"><button type="button" data-xm="foto">Foto</button><button type="button" data-xm="cine">Video / Cine</button></div>
+ <details class="xpre"><summary>Camera e ottiche</summary><div class="col" style="gap:8px;margin-top:8px"><div class="row"><label for="xcam">Camera</label><select id="xcam" class="grow"></select></div><p class="note" id="xcaminfo" style="margin:0"></p><div class="row"><label for="xlens">Ottica</label><select id="xlens" class="grow"></select></div><p class="note" id="xlninfo" style="margin:0"></p></div></details>
  <div class="row"><label for="xsrc">Luce</label><select id="xsrc" class="grow"><option value="h">Scena: piano orizzontale</option><option value="f">Scena: verso il sole</option><option value="s">Scena: ombra (solo cielo)</option><option value="m">Lux inseriti a mano</option><option value="l">Scena: luna</option></select></div>
  <div class="row" id="xr-lux"><label for="xlux">Lux misurati</label><input type="number" id="xlux" class="grow" min="0" step="any" inputmode="decimal"></div>
  <div class="note" id="xlight" style="margin:0"></div>
@@ -191,6 +213,30 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
  <p class="note" id="xwarn" style="margin:0"></p>
  <p class="note" style="margin:0">Calcolo a luce incidente (C = 250). Le luci di scena sono stime di K-Sun: sul set conferma con esposimetro, false color o waveform.</p>
 </div></dialog>
+<dialog id="cal" class="dlg" aria-labelledby="calh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="calh" style="margin:0">Taratura</h2><button type="button" id="cclose" aria-label="Chiudi">✕</button></div>
+ <p class="note" style="margin:0">Inserisci ciò che misuri qui e ora (cromametro o app, esposimetro). K-Sun confronta con il modello e si corregge: scarto in mired per ogni sorgente e fattore sui lux.</p>
+ <div class="note" id="cwhere" style="margin:0"></div>
+ <div class="row"><label for="csrc">Sorgente</label><select id="csrc" class="grow"></select></div>
+ <div class="note" id="cmod" style="margin:0"></div>
+ <div class="row"><label for="cval">Kelvin misurati</label><input type="number" id="cval" class="grow" min="1000" max="40000" step="any" inputmode="decimal"></div>
+ <div class="row"><label for="clux">Lux misurati</label><input type="number" id="clux" class="grow" min="0" step="any" inputmode="decimal" placeholder="facoltativo"></div>
+ <div class="row"><label for="cnote">Nota</label><input type="text" id="cnote" class="grow" maxlength="80" placeholder="facoltativa"></div>
+ <div class="row"><label for="cfold">Salva in</label><select id="cfold" class="grow"></select></div>
+ <div class="row"><button type="button" id="cadd" style="border-color:var(--sun);color:var(--sun)">Aggiungi lettura</button></div>
+ <div class="note" id="cmsg" style="margin:0" role="status"></div>
+ <div class="row"><label><input type="checkbox" id="con"> Applica taratura</label><select id="cscope" class="grow" aria-label="Letture usate"></select></div>
+ <ul id="csum"></ul><ul id="clist"></ul>
+ <div class="row"><button type="button" id="creset">Azzera taratura</button></div>
+ <p class="note" style="margin:0">La taratura vale per questo tipo di luce, non per ogni luogo: usa più letture in condizioni diverse e controlla gli scarti. Sono correzioni statistiche, non misure.</p>
+</div></dialog>
+<dialog id="lib" class="dlg" aria-labelledby="libh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="libh" style="margin:0">Libreria</h2><button type="button" id="lclose" aria-label="Chiudi">✕</button></div>
+ <div id="lcrumb"></div>
+ <div class="row"><button type="button" id="lnf">＋ Cartella</button><button type="button" id="lnp">★ Luogo attuale</button><button type="button" id="lnr">☀ Lettura attuale</button><button type="button" id="lim">Importa</button></div>
+ <div id="lform" hidden></div>
+ <ul id="llist"></ul>
+ <p class="note" style="margin:0">Salvato solo su questo dispositivo. Per la troupe: “⋯ → Condividi” crea un link, un file o un testo, senza server.</p>
+</div></dialog>
+
 <script>
 const D2R=Math.PI/180;
 // Spettro extra-atmosferico (W/m2/nm) 380-780 nm, passo 10
@@ -219,9 +265,10 @@ function solar(ms,lat,lon){const jd=ms/864e5+2440587.5,T=(jd-2451545)/36525;
  return{alt,az,dec:dec/D2R,eq}}
 const refr=a=>a<-1?a:a+1.02/Math.tan((a+10.3/(a+5.11))*D2R)/60;
 // direct: spettro normale al sole; diffuse: spettro orizzontale del cielo sereno
+let ELEV=0;
 function clearSky(alt,beta){const a=Math.max(alt,0),cz=Math.max(Math.sin(a*D2R),.0001);
  let m=1/(cz+.50572*Math.pow(a+6.07995,-1.6364));if(m>10)m=10+(m-10)*.5;const k=22/6371,mo=(1+k)/Math.sqrt(cz*cz+2*k);
- const dir=[],dif=[];for(let i=0;i<WL.length;i++){const u=WL[i]/1000,tr=.008735*Math.pow(u,-4.08),ta=beta*Math.pow(u,-1.3),w=.92;
+ const dir=[],dif=[];for(let i=0;i<WL.length;i++){const u=WL[i]/1000,tr=.008735*Math.pow(u,-4.08)*Math.exp(-ELEV/8400),ta=beta*Math.exp(-ELEV/1800)*Math.pow(u,-1.3),w=.92;
   const To=Math.exp(-OZ[i]*.3*mo),Tr=Math.exp(-tr*m),Taa=Math.exp(-(1-w)*ta*m),Tas=Math.exp(-w*ta*m);
   dir.push(E0[i]*To*Tr*Taa*Tas);
   const h=E0[i]*cz*To*Taa;dif.push(h*((1-Math.pow(Tr,.95))*.5+Math.pow(Tr,1.5)*(1-Tas)*.8))}
@@ -233,6 +280,8 @@ function fromMired(m,lux,duv){const i=Math.max(0,Math.min(LOCUS.length-1,Math.ro
 const add=(a,b,k=1,j=1)=>a.map((v,i)=>v*k+b[i]*j);
 function info(c){if(!c||c[1]<.004)return null;return{...cctOf(c),lux:c[1],xyz:c}}
 // surf: 'h' orizzontale, 'f' verticale rivolta al sole
+let RAW=false;const CAL={on:true,off:{sun:0,sky:0,comb:0,moon:0},lux:{sun:1,sky:1,comb:1,moon:1}};
+function calI(src,o){if(!o||RAW||!CAL.on)return o;return{...o,K:calK(o.K,src),lux:o.lux*CAL.lux[src]}}
 function light(alt,beta,cloud,surf,veil=0){const app=refr(alt),BL=5;
  const cs=clearSky(app,beta);const sunUp=alt>-.833;
  const vis=sunUp?Math.min(1,(alt+.833)/1.1):0;
@@ -253,7 +302,7 @@ function light(alt,beta,cloud,surf,veil=0){const app=refr(alt),BL=5;
  const kd=surf==='f'?Math.cos(Math.max(app,0)*D2R):Math.max(0,Math.sin(Math.max(app,0)*D2R));
  const ks=surf==='f'?.5:1;
  const comb=add(skyT,dirT,ks,kd);
- return{sun:sunUp&&c<.9?info(dirT):null,sky:info(skyT),comb:info(comb),app}}
+ return{sun:calI('sun',sunUp&&c<.9?info(dirT):null),sky:calI('sky',info(skyT)),comb:calI('comb',info(comb)),app}}
 
 // Luna: posizione a bassa precisione (circa mezzo grado), fase e luce al suolo
 function moonPos(ms,lat,lon){const d=ms/864e5+2440587.5-2451545,s=x=>Math.sin(x*D2R),c=x=>Math.cos(x*D2R);
@@ -278,7 +327,161 @@ function moonLight(m,beta,cloud,veil){if(m.alt<=-.3)return null;const app=refr(m
  const E=.267*Math.pow(10,-.4*(mag+12.73))*Math.pow(384400/m.dist,2);
  const kd=Math.max(0,Math.sin(Math.max(app,0)*D2R)),thru=(1-.4*veil)*Math.pow(1-cloud,1.5),vis=Math.min(1,(m.alt+.3)/1);
  const dN=dir.map(v=>v*E/ref*vis),glob=dir.map((v,k)=>v*kd+dif[k]),ground=dir.map((v,k)=>(v*kd*thru+dif[k]*(1-cloud)+glob[k]*cloud*(.32-.18*cloud*cloud))*E/ref*vis);
- return{...cctOf(dir),ground:cctOf(ground[1]>0?ground:glob).K,alt:m.alt,luxDirect:dN[1]*thru,lux:ground[1],xyz:dir}}
+ const r={...cctOf(dir),ground:cctOf(ground[1]>0?ground:glob).K,alt:m.alt,luxDirect:dN[1]*thru,lux:ground[1],xyz:dir};
+ if(!RAW&&CAL.on){r.K=calK(r.K,'moon');r.ground=calK(r.ground,'moon');r.lux*=CAL.lux.moon;r.luxDirect*=CAL.lux.moon}
+ return r}
+
+// Preset indicativi di camere e ottiche. Valori approssimati dai dati dei costruttori: verificali sul manuale.
+const CAMS=[
+ {id:'a35',m:'cine',n:'ARRI ALEXA 35',iso:[160,6400],nat:[800],fps:120,dr:17},
+ {id:'amlf',m:'cine',n:'ARRI ALEXA Mini LF',iso:[160,3200],nat:[800],fps:150,dr:14.5},
+ {id:'am',m:'cine',n:'ARRI ALEXA Mini',iso:[160,3200],nat:[800],fps:200,dr:14.5},
+ {id:'v2',m:'cine',n:'Sony VENICE 2',iso:[800,3200],nat:[800,3200],fps:120,dr:16},
+ {id:'fx9',m:'cine',n:'Sony FX9',iso:[800,4000],nat:[800,4000],fps:180,dr:15},
+ {id:'fx6',m:'cine',n:'Sony FX6',iso:[800,12800],nat:[800,12800],fps:240,dr:15},
+ {id:'fx3',m:'cine',n:'Sony FX3',iso:[800,12800],nat:[800,12800],fps:240,dr:15},
+ {id:'c70',m:'cine',n:'Canon EOS C70',iso:[400,12800],nat:[800,3200],fps:180,dr:16},
+ {id:'c300',m:'cine',n:'Canon C300 Mark III',iso:[400,12800],nat:[800,3200],fps:180,dr:16},
+ {id:'komodo',m:'cine',n:'RED KOMODO 6K',iso:[250,6400],nat:[800],fps:120,dr:16},
+ {id:'vraptor',m:'cine',n:'RED V-RAPTOR 8K VV',iso:[250,6400],nat:[800],fps:120,dr:17},
+ {id:'bm6',m:'cine',n:'Blackmagic Pocket Cinema 6K Pro',iso:[400,3200],nat:[400,3200],fps:120,dr:13},
+ {id:'bm4',m:'cine',n:'Blackmagic Pocket Cinema 4K',iso:[400,3200],nat:[400,3200],fps:120,dr:13},
+ {id:'s1h',m:'cine',n:'Panasonic LUMIX S1H',iso:[640,4000],nat:[640,4000],fps:180,dr:14},
+ {id:'mffull',m:'foto',n:'Mirrorless full frame (generica)',iso:[100,51200],nat:[100],fps:0,dr:14},
+ {id:'mfaps',m:'foto',n:'Mirrorless APS-C (generica)',iso:[100,25600],nat:[100],fps:0,dr:13},
+ {id:'dslr',m:'foto',n:'Reflex (generica)',iso:[100,25600],nat:[100],fps:0,dr:12}];
+const LENSES=[
+ {id:'mp',m:'cine',n:'ARRI / Zeiss Master Prime',t:[1.3,22]},
+ {id:'up',m:'cine',n:'ARRI / Zeiss Ultra Prime',t:[1.9,22]},
+ {id:'sp',m:'cine',n:'Zeiss Supreme Prime',t:[1.5,22]},
+ {id:'cp3',m:'cine',n:'Zeiss CP.3',t:[2.1,22]},
+ {id:'s4',m:'cine',n:'Cooke S4/i',t:[2,22]},
+ {id:'s7',m:'cine',n:'Cooke S7/i',t:[2,22]},
+ {id:'pan',m:'cine',n:'Cooke Panchro/i Classic',t:[2.2,22]},
+ {id:'sigff',m:'cine',n:'Sigma Cine FF High Speed',t:[1.5,16]},
+ {id:'cne',m:'cine',n:'Canon CN-E',t:[1.5,22]},
+ {id:'opt',m:'cine',n:'Angénieux Optimo zoom',t:[2.8,22]},
+ {id:'f12',m:'foto',n:'Fisso luminoso f/1.2',t:[1.2,16]},
+ {id:'f14',m:'foto',n:'Fisso f/1.4',t:[1.4,16]},
+ {id:'f18',m:'foto',n:'Fisso f/1.8',t:[1.8,22]},
+ {id:'z28',m:'foto',n:'Zoom f/2.8',t:[2.8,22]},
+ {id:'z4',m:'foto',n:'Zoom f/4',t:[4,22]},
+ {id:'zv',m:'foto',n:'Zoom variabile f/3.5–5.6',t:[3.5,22]}];
+// valori personalizzati, modificabili
+const CUSTOM={cam:{iso:[100,12800],nat:[800],fps:60,dr:14},lens:{t:[1.8,22]}};
+const FPS_ALL=[23.976,24,25,29.97,30,48,50,60,96,100,120,180,240];
+function camOf(X){if(X.cam==='custom')return{id:'custom',n:'Personalizzata',...CUSTOM.cam};return CAMS.find(c=>c.id===X.cam&&c.m===(X.mode==='cine'?'cine':'foto'))||null}
+function lensOf(X){if(X.lens==='custom')return{id:'custom',n:'Personalizzata',...CUSTOM.lens};return LENSES.find(c=>c.id===X.lens&&c.m===(X.mode==='cine'?'cine':'foto'))||null}
+
+// Libreria (cartelle, luoghi, letture), taratura e condivisione
+const LK='ksun-lib',SRCN={sun:'Sole diretto',sky:'Cielo',comb:'Combinata',moon:'Luna al suolo'};
+let LIB={nodes:[],cal:{on:true,scope:''}};
+try{const j=JSON.parse(localStorage.getItem(LK));if(j&&Array.isArray(j.nodes))LIB=Object.assign(LIB,j)}catch(e){}
+const lsave=()=>{try{localStorage.setItem(LK,JSON.stringify(LIB))}catch(e){}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const L$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nd=id=>LIB.nodes.find(n=>n.id===id);
+const kids=id=>LIB.nodes.filter(n=>n.parent===id).sort((a,b)=>(a.t==='f'?0:1)-(b.t==='f'?0:1)||a.name.localeCompare(b.name,'it'));
+function desc(id){const o=[id];for(let i=0;i<o.length;i++)LIB.nodes.forEach(n=>{if(n.parent===o[i])o.push(n.id)});return o}
+function lpath(id){const p=[];let n=nd(id),g=0;while(n&&g++<30){p.unshift(n);n=nd(n.parent)}return p}
+const folders=(skip)=>{const out=[],bad=skip?new Set(desc(skip)):new Set();(function w(p,d){kids(p).filter(n=>n.t==='f'&&!bad.has(n.id)).forEach(n=>{out.push({id:n.id,label:' '.repeat(d)+n.name});w(n.id,d+1)})})('',0);return out};
+const folderOpts=(sel,skip)=>'<option value="">Libreria (radice)</option>'+folders(skip).map(f=>`<option value="${f.id}"${f.id===sel?' selected':''}>${esc(f.label)}</option>`).join('');
+// ---- taratura
+function calK(K,src){if(RAW||!CAL.on||!CAL.off[src])return K;return Math.round(1e6/Math.max(30,Math.min(1000,1e6/K+CAL.off[src])))}
+function recalc(){const ids=LIB.cal.scope&&nd(LIB.cal.scope)?new Set(desc(LIB.cal.scope)):null,off={sun:0,sky:0,comb:0,moon:0},lx={sun:1,sky:1,comb:1,moon:1},cnt={sun:0,sky:0,comb:0,moon:0},cl={sun:0,sky:0,comb:0,moon:0};
+ for(const s in off){const a=LIB.nodes.filter(n=>n.t==='r'&&n.src===s&&n.cal!==false&&(!ids||ids.has(n.id))),k=a.filter(n=>n.Km>0&&n.rawK>0),l=a.filter(n=>n.Lm>0&&n.rawL>0);
+  cnt[s]=k.length;cl[s]=l.length;if(k.length)off[s]=k.reduce((t,n)=>t+1e6/n.Km-1e6/n.rawK,0)/k.length;if(l.length)lx[s]=Math.exp(l.reduce((t,n)=>t+Math.log(n.Lm/n.rawL),0)/l.length)}
+ CAL.off=off;CAL.lux=lx;CAL.cnt=cnt;CAL.lcnt=cl;CAL.on=!!LIB.cal.on}
+recalc();
+function modelNow(src){RAW=true;try{const c=at(S.min);if(src==='moon'){const w=skyAt(utc(S.y,S.m,S.d,S.min),false),l=moonLight(moonAt(S.min),w.haze,w.c,w.v);return l?{K:l.ground,lux:l.lux}:null}const o=c[src];return o?{K:o.K,lux:o.lux}:null}finally{RAW=false}}
+const f0=n=>n.toLocaleString('it-IT',{maximumFractionDigits:0}),fK=K=>f0(Math.round(K/10)*10)+' K';
+const fL=v=>v>=10?f0(v):v.toLocaleString('it-IT',{maximumFractionDigits:3});
+const dt=n=>`${String(n.d).padStart(2,'0')}/${String(n.m).padStart(2,'0')}/${n.y} ${String(Math.floor(n.min/60)).padStart(2,'0')}:${String(n.min%60).padStart(2,'0')}`;
+function snap(){return{lat:S.lat,lon:S.lon,tz:S.tz,elev:S.elev,place:S.name,y:S.y,m:S.m,d:S.d,min:S.min,cloud:S.cloud,veil:S.veil,haze:S.haze}}
+function calRender(){const src=L$('csrc').value,m=modelNow(src);
+ L$('cmod').textContent=m?`Il modello (senza taratura) dice: ${fK(m.K)} · ${fL(m.lux)} lux`:'Il modello non ha luce per questa sorgente in questo momento: cambia ora o sorgente.';
+ L$('cwhere').textContent=`${S.name} · ${S.elev} m · ${String(S.d).padStart(2,'0')}/${String(S.m).padStart(2,'0')}/${S.y} ${String(Math.floor(S.min/60)).padStart(2,'0')}:${String(S.min%60).padStart(2,'0')}`;
+ L$('cfold').innerHTML=folderOpts(L$('cfold').value||'');
+ L$('con').checked=!!LIB.cal.on;L$('cscope').innerHTML='<option value="">Tutte le letture</option>'+folders().map(f=>`<option value="${f.id}"${f.id===LIB.cal.scope?' selected':''}>${esc(f.label)}</option>`).join('');
+ const rows=[];for(const s in SRCN){if(!CAL.cnt[s]&&!CAL.lcnt[s])continue;const o=CAL.off[s],ex=Math.round(1e6/(1e6/5600+o)/10)*10;
+  rows.push(`<li><b>${SRCN[s]}</b>: ${CAL.cnt[s]?`${CAL.cnt[s]} letture K, scarto ${o>=0?'+':'−'}${Math.abs(o).toFixed(1)} mired (5600 K del modello → ${f0(ex)} K)`:'nessuna lettura K'}${CAL.lcnt[s]?` · lux ×${CAL.lux[s].toFixed(2)} (${CAL.lcnt[s]})`:''}${Math.abs(o)>100?' <span style="color:var(--set)">scarto grande: controlla le letture</span>':''}</li>`)}
+ L$('csum').innerHTML=rows.length?rows.join(''):'<li class="note">Nessuna lettura ancora: il modello resta invariato.</li>';
+ const rs=LIB.nodes.filter(n=>n.t==='r'&&(n.Km>0||n.Lm>0));
+ L$('clist').innerHTML=rs.length?rs.map(n=>{const res=n.Km>0&&n.rawK>0?` · scarto ${n.Km-Math.round(1e6/(1e6/n.rawK+(CAL.off[n.src]||0)))>=0?'+':'−'}${Math.abs(n.Km-Math.round(1e6/(1e6/n.rawK+(CAL.off[n.src]||0)))).toFixed(0)} K dopo taratura`:'';
+  return`<li class="crow"><label><input type="checkbox" data-c="${n.id}"${n.cal!==false?' checked':''}> <span><b>${esc(n.name)}</b><small>${SRCN[n.src]||''}${n.Km?` · misurato ${f0(n.Km)} K (modello ${f0(n.rawK||0)})`:''}${n.Lm?` · ${fL(n.Lm)} lux`:''}${res}</small></span></label></li>`}).join(''):''}
+function calApply(){recalc();lsave();calRender();refresh(false)}
+// ---- libreria
+let lcur='',menu='';
+function lcrumb(){const b=L$('lcrumb');b.textContent='';const add=(id,t)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=()=>{lcur=id;menu='';lform(null);lrender()};b.appendChild(x)};add('','Libreria');lpath(lcur).forEach(n=>add(n.id,n.name))}
+function lsub(n){if(n.t==='f'){const c=desc(n.id).length-1;return c+(c===1?' elemento':' elementi')}
+ if(n.t==='p')return`${n.lat.toFixed(4)}, ${n.lon.toFixed(4)} · ${f0(n.elev||0)} m`;
+ return`${SRCN[n.src]||''}${n.Km?' · '+f0(n.Km)+' K (mod. '+f0(n.rawK||0)+')':''}${n.Lm?' · '+fL(n.Lm)+' lux':''} · ${dt(n)} · ${n.place||''}`}
+function lrender(){lcrumb();const ul=L$('llist');ul.textContent='';const ks=kids(lcur);
+ if(!ks.length){const li=document.createElement('li');li.className='note';li.textContent=lcur?'Cartella vuota.':'Ancora niente. Crea una cartella (per esempio un progetto), salva un luogo preferito o una lettura.';ul.appendChild(li)}
+ ks.forEach(n=>{const li=document.createElement('li');li.className='lrow';const b=document.createElement('button');b.type='button';b.className='lmain';
+  const ic=document.createElement('span');ic.className='lic';ic.textContent=n.t==='f'?'📁':n.t==='p'?'★':'☀';const tx=document.createElement('span');tx.className='ltx';const nm=document.createElement('b');nm.textContent=n.name;const sm=document.createElement('small');sm.textContent=lsub(n);tx.append(nm,sm);b.append(ic,tx);
+  b.onclick=()=>{if(n.t==='f'){lcur=n.id;menu='';lform(null);lrender()}else openNode(n)};
+  const m=document.createElement('button');m.type='button';m.className='lmore';m.textContent='⋯';m.setAttribute('aria-label','Azioni per '+n.name);m.onclick=()=>{menu=menu===n.id?'':n.id;lrender()};li.append(b,m);
+  if(menu===n.id){const r=document.createElement('div');r.className='lact';[['Rinomina',()=>fRename(n)],['Sposta',()=>fMove(n)],['Condividi',()=>fShare(n)],['Elimina',()=>fDel(n)]].forEach(([t,f])=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=f;r.appendChild(x)});li.appendChild(r)}
+  ul.appendChild(li)})}
+function lform(html,wire){const f=L$('lform');if(!html){f.hidden=true;f.textContent='';return}f.hidden=false;f.innerHTML=html;const c=f.querySelector('[data-x]');if(c)c.onclick=()=>lform(null);wire&&wire(f);const i=f.querySelector('input[type=text]');if(i&&!i.readOnly)i.focus()}
+const fOk=(t)=>`<div class="row"><button type="button" data-ok style="border-color:var(--sun);color:var(--sun)">${t}</button><button type="button" data-x>Annulla</button></div>`;
+function fNewFolder(){lform(`<b>Nuova cartella</b><div class="row"><input type="text" id="lf1" class="grow" maxlength="60" placeholder="Nome (es. Progetto, Location)">${''}</div>${fOk('Crea')}`,f=>{const go=()=>{const v=f.querySelector('#lf1').value.trim();if(!v)return;LIB.nodes.push({id:uid(),t:'f',name:v.slice(0,60),parent:lcur});lsave();lform(null);lrender()};f.querySelector('[data-ok]').onclick=go;f.querySelector('#lf1').onkeydown=e=>{if(e.key==='Enter')go()}})}
+function fNewPlace(){lform(`<b>Salva luogo preferito</b><div class="note">${esc(S.name)} · ${S.lat.toFixed(4)}, ${S.lon.toFixed(4)} · ${S.elev} m</div><div class="row"><input type="text" id="lf1" class="grow" maxlength="60" value="${esc(S.name)}"></div>${fOk('Salva')}`,f=>{const go=()=>{const v=f.querySelector('#lf1').value.trim()||S.name;LIB.nodes.push({id:uid(),t:'p',name:v.slice(0,60),parent:lcur,lat:S.lat,lon:S.lon,tz:S.tz,elev:S.elev});lsave();lform(null);lrender()};f.querySelector('[data-ok]').onclick=go;f.querySelector('#lf1').onkeydown=e=>{if(e.key==='Enter')go()}})}
+function fNewRead(){lform(`<b>Salva lettura</b><div class="note">Salva luogo, data, ora e cielo di adesso. Per aggiungere misure reali usa “Taratura”.</div><div class="row"><select id="lf2">${Object.keys(SRCN).map(k=>`<option value="${k}">${SRCN[k]}</option>`).join('')}</select><input type="text" id="lf1" class="grow" maxlength="60" placeholder="Nome (facoltativo)"></div>${fOk('Salva')}`,f=>{f.querySelector('[data-ok]').onclick=()=>{const s=f.querySelector('#lf2').value,m=modelNow(s);if(!m){f.insertAdjacentHTML('beforeend','<div class="note">Nessuna luce per questa sorgente adesso.</div>');return}
+  LIB.nodes.push({id:uid(),t:'r',name:(f.querySelector('#lf1').value.trim()||`${S.name} ${SRCN[s]}`).slice(0,60),parent:lcur,src:s,rawK:Math.round(m.K),rawL:+m.lux.toPrecision(4),cal:false,...snap()});lsave();lform(null);lrender()}})}
+function fRename(n){lform(`<b>Rinomina</b><div class="row"><input type="text" id="lf1" class="grow" maxlength="60" value="${esc(n.name)}"></div>${fOk('Salva')}`,f=>{const go=()=>{const v=f.querySelector('#lf1').value.trim();if(!v)return;n.name=v.slice(0,60);lsave();lform(null);menu='';lrender()};f.querySelector('[data-ok]').onclick=go;f.querySelector('#lf1').onkeydown=e=>{if(e.key==='Enter')go()}})}
+function fMove(n){lform(`<b>Sposta “${esc(n.name)}” in</b><div class="row"><select id="lf2" class="grow">${folderOpts(n.parent,n.t==='f'?n.id:'')}</select></div>${fOk('Sposta')}`,f=>{f.querySelector('[data-ok]').onclick=()=>{n.parent=f.querySelector('#lf2').value;lsave();recalc();lform(null);menu='';lrender();refresh(false)}})}
+function fDel(n){const c=desc(n.id).length-1;lform(`<b>Eliminare “${esc(n.name)}”?</b>${c?`<div class="note">Verranno eliminati anche ${c} elementi contenuti.</div>`:''}`+fOk('Elimina'),f=>{f.querySelector('[data-ok]').onclick=()=>{const g=new Set(desc(n.id));LIB.nodes=LIB.nodes.filter(x=>!g.has(x.id));if(LIB.cal.scope&&g.has(LIB.cal.scope))LIB.cal.scope='';if(lcur&&!nd(lcur))lcur='';recalc();lsave();lform(null);menu='';lrender();refresh(false)}})}
+function openNode(n){if(n.t==='r'){S.y=n.y;S.m=n.m;S.d=n.d;S.min=n.min;S.live=false;S.cloud=n.cloud||0;S.veil=n.veil||0;if(n.haze>0)S.haze=n.haze;setPos(n.lat,n.lon,n.place||n.name,n.tz,n.elev)}else setPos(n.lat,n.lon,n.name,n.tz,n.elev);
+ const q=L$('q');if(q)q.value=n.t==='r'?(n.place||''):n.name;save();refresh();L$('lib').close()}
+// ---- condivisione
+function b64u(buf){const a=new Uint8Array(buf);let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+async function enc(o){const s=new TextEncoder().encode(JSON.stringify(o));if(window.CompressionStream){try{return'g'+b64u(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer())}catch(e){}}return'p'+b64u(s)}
+async function ldec(c){const b=unb64u(c.slice(1));if(c[0]==='g')return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());return JSON.parse(new TextDecoder().decode(b))}
+const NUM=['lat','lon','elev','Km','Lm','rawK','rawL','y','m','d','min','cloud','veil','haze'],STR=['name','tz','src','place','note'];
+function clean(o){if(!o||o.k!=='ksun'||!Array.isArray(o.nodes)||o.nodes.length>400)throw 0;const out=[];for(const r of o.nodes){if(!r||!['f','r','p'].includes(r.t))continue;const n={id:String(r.id||'').slice(0,20),t:r.t,parent:String(r.parent||'').slice(0,20),name:String(r.name||'Senza nome').slice(0,60)};
+  for(const k of NUM)if(r[k]!==undefined&&r[k]!==null&&isFinite(+r[k]))n[k]=+r[k];for(const k of ['tz','src','place','note'])if(typeof r[k]==='string')n[k]=r[k].slice(0,80);
+  if(r.t!=='f'&&!(Math.abs(n.lat)<=90&&Math.abs(n.lon)<=180))continue;if(n.tz&&typeof okTz==='function'&&!okTz(n.tz))delete n.tz;
+  if(r.t==='r'){if(!SRCN[n.src]||!(n.y>1900&&n.y<2200&&n.m>=1&&n.m<=12&&n.d>=1&&n.d<=31&&n.min>=0&&n.min<=1440))continue;n.cal=r.cal!==false}out.push(n)}
+ if(!out.length)throw 0;return out}
+function payload(n){const ids=new Set(desc(n.id)),nodes=LIB.nodes.filter(x=>ids.has(x.id)).map(x=>x.id===n.id?{...x,parent:''}:x);return{k:'ksun',v:1,nodes}}
+function asText(n){const ids=desc(n.id),L=[];(function w(x,d){const p='  '.repeat(d);if(x.t==='f'){L.push(p+'📁 '+x.name);kids(x.id).forEach(k=>w(k,d+1))}else if(x.t==='p')L.push(`${p}★ ${x.name} — ${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}, ${f0(x.elev||0)} m`);else L.push(`${p}☀ ${x.name} — ${SRCN[x.src]}, ${dt(x)}, ${x.place||''} (${x.lat.toFixed(4)}, ${x.lon.toFixed(4)}, ${f0(x.elev||0)} m)${x.Km?', misurato '+f0(x.Km)+' K':''}${x.Lm?', '+fL(x.Lm)+' lux':''}, modello ${f0(x.rawK||0)} K${x.note?' · '+x.note:''}`)})(n,0);return'K-Sun\n'+L.join('\n')}
+async function fShare(n){lform('<b>Condividi “'+esc(n.name)+'”</b><div class="note">Preparo il link…</div>');const p=payload(n),code=await enc(p),base=location.href.split('#')[0],link=/^https?:/.test(location.protocol)?base+'#k='+code:'',txt=asText(n);
+ lform(`<b>Condividi “${esc(n.name)}”</b>${link?`<textarea id="lf3" rows="3" readonly style="width:100%;font:11px var(--mono)">${esc(link)}</textarea>${link.length>2000?'<div class="note">Link molto lungo: alcune app lo tagliano. Meglio il file.</div>':''}`:'<div class="note">Il link è disponibile solo dal sito K-Sun (non da un file locale). Usa il file o il testo.</div>'}<div class="row">${link?'<button type="button" data-s="share">Condividi…</button><button type="button" data-s="copy">Copia link</button>':''}<button type="button" data-s="file">Scarica file</button><button type="button" data-s="txt">Copia testo</button><button type="button" data-x>Chiudi</button></div><div class="note" id="lmsg"></div><div class="note">Chi lo riceve lo apre in K-Sun e sceglie “Importa”. Non passa da nessun server.</div>`,f=>{const msg=t=>f.querySelector('#lmsg').textContent=t;
+  const cp=async(t,ok)=>{try{await navigator.clipboard.writeText(t);msg(ok)}catch(e){const a=f.querySelector('#lf3');if(a&&t===link){a.select();msg('Seleziona e copia il testo qui sopra.')}else{msg('Copia non permessa qui. Usa il file.')}}};
+  f.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const k=b.dataset.s;
+   if(k==='share'){try{await navigator.share({title:'K-Sun · '+n.name,text:'Lettura K-Sun: '+n.name,url:link})}catch(e){if(e&&e.name!=='AbortError')cp(link,'Link copiato.')}}
+   else if(k==='copy')cp(link,'Link copiato.');else if(k==='txt')cp(txt,'Testo copiato.');
+   else{const u=URL.createObjectURL(new Blob([JSON.stringify(p)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=(n.name.replace(/[^\p{L}\p{N} _.-]/gu,'')||'K-Sun')+'.ksun.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('File scaricato.')}})})}
+async function parseIn(t){t=String(t).trim();const i=t.indexOf('#k=');if(i>=0)t=t.slice(i+3);if(t[0]==='{')return clean(JSON.parse(t));return clean(await ldec(t.replace(/\s+/g,'')))}
+function fImport(pre){lform(`<b>Importa</b><div class="note">Incolla un link o un codice ricevuto, oppure scegli un file .ksun.json.</div><textarea id="lf3" rows="3" style="width:100%;font:11px var(--mono)" placeholder="Link K-Sun…">${esc(pre||'')}</textarea><div class="row"><input type="file" id="lff" accept=".json,application/json" class="grow"></div><div id="limp"></div><div class="row"><button type="button" data-ok style="border-color:var(--sun);color:var(--sun)">Leggi</button><button type="button" data-x>Annulla</button></div>`,f=>{
+  const out=f.querySelector('#limp');let nodes=null;
+  const show=ns=>{nodes=ns;const c=ns.length,r=ns.filter(x=>!ns.some(y=>y.id===x.parent)).length;out.innerHTML=`<div class="note">Trovati ${c} elementi (${ns.filter(x=>x.t==='f').length} cartelle, ${ns.filter(x=>x.t==='p').length} luoghi, ${ns.filter(x=>x.t==='r').length} letture). Importa in:</div><div class="row"><select id="lf2" class="grow">${folderOpts(lcur)}</select><button type="button" id="lgo" style="border-color:var(--sun);color:var(--sun)">Importa</button></div>`;
+   out.querySelector('#lgo').onclick=()=>{const dest=out.querySelector('#lf2').value,map={};ns.forEach(x=>map[x.id]=uid());ns.forEach(x=>{LIB.nodes.push({...x,id:map[x.id],parent:map[x.parent]||dest})});recalc();lsave();lform(null);lrender();refresh(false)}};
+  const run=async()=>{try{show(await parseIn(f.querySelector('#lf3').value))}catch(e){out.innerHTML='<div class="note" style="color:var(--set)">Contenuto non valido.</div>'}};
+  f.querySelector('[data-ok]').onclick=run;f.querySelector('#lff').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{show(clean(JSON.parse(await fl.text())))}catch(x){out.innerHTML='<div class="note" style="color:var(--set)">File non valido.</div>'}};
+  if(pre)run()})}
+// ---- avvio
+function dlgInit(id,openId,closeId,onOpen){const d=L$(id);L$(openId).onclick=()=>{onOpen&&onOpen();d.showModal();d.scrollTop=0};L$(closeId).onclick=()=>d.close();d.onclick=e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()};return d}
+function libInit(){
+ dlgInit('lib','lopen','lclose',()=>{menu='';lform(null);lrender()});
+ L$('lnf').onclick=fNewFolder;L$('lnp').onclick=fNewPlace;L$('lnr').onclick=fNewRead;L$('lim').onclick=()=>fImport('');
+ const cd=dlgInit('cal','copen','cclose',()=>{L$('cval').value='';L$('clux').value='';L$('cnote').value='';calRender()});
+ L$('csrc').innerHTML=Object.keys(SRCN).map(k=>`<option value="${k}">${SRCN[k]}</option>`).join('');L$('csrc').value='comb';L$('csrc').onchange=calRender;
+ L$('cadd').onclick=()=>{const s=L$('csrc').value,K=+L$('cval').value,Lx=+L$('clux').value,m=modelNow(s),msg=L$('cmsg');
+  if(!m){msg.textContent='Il modello non ha luce per questa sorgente adesso.';return}
+  if(!(K>=1000&&K<=40000)&&!(Lx>0)){msg.textContent='Inserisci i kelvin misurati (1000–40000) e/o i lux.';return}
+  const note=L$('cnote').value.trim().slice(0,80);
+  LIB.nodes.push({id:uid(),t:'r',name:(note||`${S.name} ${SRCN[s]} ${String(Math.floor(S.min/60)).padStart(2,'0')}:${String(S.min%60).padStart(2,'0')}`).slice(0,60),parent:L$('cfold').value,src:s,Km:K>=1000?Math.round(K):undefined,Lm:Lx>0?Lx:undefined,rawK:Math.round(m.K),rawL:+m.lux.toPrecision(4),cal:true,note,...snap()});
+  L$('cval').value='';L$('clux').value='';L$('cnote').value='';msg.textContent='Lettura aggiunta: il modello si è corretto.';calApply()};
+ L$('con').onchange=e=>{LIB.cal.on=e.target.checked;calApply()};L$('cscope').onchange=e=>{LIB.cal.scope=e.target.value;calApply()};
+ L$('clist').onchange=e=>{const id=e.target.dataset&&e.target.dataset.c,n=id&&nd(id);if(n){n.cal=e.target.checked;calApply()}};
+ L$('creset').onclick=()=>{if(L$('creset').dataset.s!=='1'){L$('creset').dataset.s='1';L$('creset').textContent='Confermi? Elimina tutte le letture con misura';setTimeout(()=>{L$('creset').dataset.s='';L$('creset').textContent='Azzera taratura'},4000);return}
+  LIB.nodes=LIB.nodes.filter(n=>!(n.t==='r'&&(n.Km>0||n.Lm>0)));L$('creset').dataset.s='';L$('creset').textContent='Azzera taratura';calApply()};
+ if(/^#k=/.test(location.hash)){const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}L$('lib').showModal();lrender();fImport(h)}}
 
 // Esposimetro: formula della luce incidente N²/t = E·S/C
 const XC=250;
@@ -287,7 +490,7 @@ const X_F=[.95,1,1.1,1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8
 const X_TD=[30,25,20,15,13,10,8,6,5,4,3.2,2.5,2,1.6,1.3,1,.8,.6,.5,.4,.3],X_TF=[4,5,6,8,10,13,15,20,25,30,40,50,60,80,100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000];
 const X_T=X_TD.concat(X_TF.map(v=>1/v));
 const X_FPS=[23.976,24,25,29.97,30,48,50,60,96,100,120,180,240];
-const X={mode:'cine',src:'h',solve:'n',iso:21-6,n:10,t:X_T.indexOf(1/125),ang:180,fps:25,nd:0,ec:0,lux:1000};
+const X={cam:'',lens:'',mode:'cine',src:'h',solve:'n',iso:21-6,n:10,t:X_T.indexOf(1/125),ang:180,fps:25,nd:0,ec:0,lux:1000};
 X.iso=X_ISO.indexOf(800);
 try{Object.assign(X,JSON.parse(localStorage.getItem('luce-exp'))||{})}catch(e){}
 const x$=id=>document.getElementById(id);
@@ -305,13 +508,15 @@ function sceneLux(){if(X.src==='m')return{E:X.lux,what:'valore inserito'};
  const q=moonAt(S.min),l=moonLight(q,c.w.haze,c.w.c,c.w.v);return{E:l?l.lux:0,K:l?{K:l.ground}:null,what:'luce lunare al suolo'}}
 function expCalc(){if(!x$('xres'))return;const cine=X.mode==='cine',L=sceneLux(),E=L.E;
  if(!cine&&X.solve==='a')X.solve='t';if(cine&&X.solve==='t')X.solve='a';
+ const cam=camOf(X),ln=lensOf(X),I0=cam?X_ISO.indexOf(near(X_ISO,cam.iso[0])):0,I1=cam?X_ISO.indexOf(near(X_ISO,cam.iso[1])):X_ISO.length-1,N0=ln?X_F.indexOf(near(X_F,ln.t[0])):0,N1=ln?X_F.indexOf(near(X_F,ln.t[1])):X_F.length-1,F0=X_F[N0],F1=X_F[N1],ISO0=X_ISO[I0],ISO1=X_ISO[I1];
+ X.iso=Math.min(I1,Math.max(I0,X.iso));X.n=Math.min(N1,Math.max(N0,X.n));if(cine&&cam&&cam.fps&&X.fps>cam.fps)X.fps=near(FPS_ALL.filter(v=>v<=cam.fps),cam.fps);
  const iso=X_ISO[X.iso],N=X_F[X.n],t=cine?X.ang/(360*X.fps):X_T[X.t],f=Math.pow(2,X.nd+X.ec);
  document.querySelectorAll('[data-xm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.xm===X.mode));
  x$('xsolve').innerHTML=[['n','Diaframma'],cine?['a','Angolo otturatore']:['t','Tempo di posa'],['i','ISO'],['d','Filtro ND']].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
  x$('xsolve').value=X.solve;x$('xsrc').value=X.src;
  const show=(id,v)=>x$(id).hidden=!v;
  show('xr-iso',X.solve!=='i');show('xr-n',X.solve!=='n');show('xr-t',!cine&&X.solve!=='t');show('xr-ang',cine&&X.solve!=='a');show('xr-fps',cine);show('xr-nd',X.solve!=='d');show('xr-lux',X.src==='m');
- x$('xiso').value=X.iso;x$('xisoO').textContent=iso;x$('xn').value=X.n;x$('xnO').textContent=fmtF(N);x$('xnl').textContent=cine?'Diaframma (T-stop)':'Diaframma';
+ x$('xiso').min=I0;x$('xiso').max=I1;x$('xn').min=N0;x$('xn').max=N1;x$('xiso').value=X.iso;x$('xisoO').textContent=iso+(cam&&cam.nat.includes(iso)?' ★ nativo':'');x$('xn').value=X.n;x$('xnO').textContent=fmtF(N);x$('xnl').textContent=cine?'Diaframma (T-stop)':'Diaframma';
  x$('xt').value=X.t;x$('xtO').textContent=fmtT(X_T[X.t]);x$('xang').value=X.ang;x$('xangO').textContent=num(X.ang)+'° = '+fmtT(X.ang/(360*X.fps));x$('xfps').value=X.fps;
  x$('xnd').value=X.nd;x$('xndO').textContent=ndTxt(X.nd);x$('xec').value=Math.round(X.ec*3);x$('xecO').textContent=(third(X.ec)||'0')+' stop';
  if(document.activeElement!==x$('xlux'))x$('xlux').value=X.lux;
@@ -319,36 +524,44 @@ function expCalc(){if(!x$('xres'))return;const cine=X.mode==='cine',L=sceneLux()
  x$('xlight').textContent=E>0?`${E>=10?num(E,0):E<.001?'meno di 0,001':num(E,3)} lux · EV₁₀₀ ${num(ev)} · ${L.what}${L.K?' · '+Math.round(L.K.K/10)*10+' K':''}`:`Nessuna luce utile (${L.what}). Cambia ora o sorgente.`;
  let big='—',sub=E>0?'':'Per calcolare senza luce di scena scegli “Lux inseriti a mano”.',warn=[],r={iso,N,t,nd:X.nd};
  if(E>0){const K=E*iso/XC/f; // N²/t
-  if(X.solve==='n'){const v=Math.sqrt(K*t);if(v<X_F[0]*.94){big=fmtF(X_F[0]);warn.push(`Manca luce: ${num(2*Math.log2(X_F[0]/v))} stop. Alza gli ISO, togli ND o ${cine?'apri l\'angolo':'allunga il tempo'}.`);r.N=X_F[0]}
-   else if(v>32*1.06){big=fmtF(32);const s=2*Math.log2(v/32);warn.push(`Troppa luce: ${num(s)} stop oltre ${fmtF(32)}. Aggiungi ND o abbassa gli ISO.`);r.N=32}
+  if(X.solve==='n'){const v=Math.sqrt(K*t);if(v<F0*.94){big=fmtF(F0);warn.push(`Manca luce: ${num(2*Math.log2(F0/v))} stop. Alza gli ISO, togli ND o ${cine?'apri l\'angolo':'allunga il tempo'}.`);r.N=F0}
+   else if(v>F1*1.06){big=fmtF(F1);const s=2*Math.log2(v/F1);warn.push(`Troppa luce: ${num(s)} stop oltre ${fmtF(F1)}. Aggiungi ND o abbassa gli ISO.`);r.N=F1}
    else{r.N=near(X_F,v);big=fmtF(r.N);const d=2*Math.log2(v/r.N);sub=`Valore esatto ${fmtF(v)} · con ${fmtF(r.N)} l'immagine è ${delta(d)}`}}
   else if(X.solve==='t'){const v=N*N/K;r.t=near(X_T,v);big=fmtT(r.t);if(v>30*1.1){big='oltre 30 s';sub=`Servono circa ${num(v,0)} s (posa B).`;r.t=v}else if(v<1/8000/1.1){warn.push(`Troppa luce: ${num(Math.log2(1/8000/v))} stop oltre 1/8000. Aggiungi ND o chiudi il diaframma.`);r.t=1/8000}else sub=`Valore esatto ${fmtT(v)} · con ${fmtT(r.t)} l'immagine è ${delta(Math.log2(r.t/v))}`}
   else if(X.solve==='a'){const v=N*N/K*360*X.fps;if(v>360){big='oltre 360°';warn.push(`Manca luce: ${num(Math.log2(v/360))} stop a ${X.fps} fps. Apri il diaframma, alza gli ISO o togli ND.`);r.t=1/X.fps}else if(v<1){big='sotto 1°';warn.push('Troppa luce: aggiungi ND o chiudi il diaframma.');r.t=1/(360*X.fps)}else{big=num(v)+'°';r.t=v/(360*X.fps);sub=`Equivale a ${fmtT(r.t)}`;if(v<90||v>216)warn.push('Angolo lontano da 180°: il movimento apparirà '+(v<90?'a scatti.':'più mosso.')+' Valuta ND o diaframma.')}}
-  else if(X.solve==='i'){const v=N*N*XC*f/(E*t);if(v<25/1.15){big='ISO 25';warn.push(`Troppa luce: ${num(Math.log2(25/v))} stop. Aggiungi ND o chiudi.`);r.iso=25}else if(v>102400*1.15){big='ISO 102400';warn.push(`Manca luce: ${num(Math.log2(v/102400))} stop.`);r.iso=102400}else{r.iso=near(X_ISO,v);big='ISO '+r.iso;sub=`Valore esatto ${num(v,0)} · con ISO ${r.iso} l'immagine è ${delta(Math.log2(r.iso/v))}`}}
+  else if(X.solve==='i'){const v=N*N*XC*f/(E*t);if(v<ISO0/1.15){big='ISO '+ISO0;warn.push(`Troppa luce: ${num(Math.log2(ISO0/v))} stop. Aggiungi ND o chiudi.`);r.iso=ISO0}else if(v>ISO1*1.15){big='ISO '+ISO1;warn.push(`Manca luce: ${num(Math.log2(v/ISO1))} stop.`);r.iso=102400}else{r.iso=near(X_ISO,v);big='ISO '+r.iso;sub=`Valore esatto ${num(v,0)} · con ISO ${r.iso} l'immagine è ${delta(Math.log2(r.iso/v))}`}}
   else{const v=Math.log2(E*t*iso/(XC*N*N*Math.pow(2,X.ec)));if(v<-.2){big='nessun ND';warn.push(`Manca luce: ${num(-v)} stop anche senza filtro.`);r.nd=0}else{r.nd=Math.max(0,Math.round(v));big=r.nd?'ND '+(r.nd*.3).toFixed(1):'nessun ND';sub=`Esatto ${num(Math.max(v,0))} stop · con ${r.nd} stop l'immagine è ${delta(v-r.nd)}`}}
  }
  x$('xres').textContent=big;x$('xsub').textContent=sub;
  x$('xsum').textContent=E>0?[`ISO ${r.iso}`,fmtF(r.N),cine?`${num(Math.min(360,r.t*360*X.fps))}° a ${X.fps} fps`:fmtT(r.t),ndTxt(r.nd)].join(' · '):'';
  if(cine){const ok=[];for(let k=1;k<=12;k++){const a=360*X.fps*k/100;if(a<=360.01)ok.push(num(a)+'°')}if(ok.length)warn.push(`Con luci artificiali a 50 Hz, angoli senza sfarfallio a ${X.fps} fps: ${ok.slice(-4).join(', ')}.`)}
  else if(r.t>1/60&&E>0)warn.push('Tempo lento: usa un treppiede o uno stabilizzatore.');
+ if(cam){const up=Math.round(cam.dr*.46*2)/2,dn=Math.round((cam.dr-up)*2)/2;x$('xcaminfo').textContent=`${cam.n}: ISO ${cam.iso[0]}–${cam.iso[1]} (nativo ${cam.nat.join(' / ')})${cine&&cam.fps?', fino a '+cam.fps+' fps':''}. Latitudine di posa circa ${num(cam.dr)} stop: ~+${up} sopra e ~−${dn} sotto il grigio medio. Valori indicativi, verifica sul manuale.`}else x$('xcaminfo').textContent='';
+ if(ln)x$('xlninfo').textContent=`${ln.n}: ${fmtF(ln.t[0])} – ${fmtF(ln.t[1])}.`;else x$('xlninfo').textContent='';
  x$('xwarn').textContent=warn.join(' ')}
+function fpsFill(){const cam=camOf(X),l=FPS_ALL.filter(v=>!cam||!cam.fps||v<=cam.fps);x$('xfps').innerHTML=l.map(v=>`<option value="${v}">${v} fps</option>`).join('')}
+function presetFill(){const m=X.mode==='cine'?'cine':'foto';
+ x$('xcam').innerHTML='<option value="">Nessuna (tutto libero)</option>'+CAMS.filter(c=>c.m===m).map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+ x$('xlens').innerHTML='<option value="">Nessuna (tutto libero)</option>'+LENSES.filter(c=>c.m===m).map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+ if(!camOf(X))X.cam='';if(!lensOf(X))X.lens='';x$('xcam').value=X.cam;x$('xlens').value=X.lens;fpsFill()}
 function delta(d){return Math.abs(d)<.08?'esposta correttamente':`${num(Math.abs(d))} stop più ${d>0?'chiara':'scura'}`}
 function expInit(){const d=x$('exp');x$('xopen').onclick=()=>{expCalc();d.showModal();d.scrollTop=0};x$('xclose').onclick=()=>d.close();
  d.onclick=e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()};
  const up=()=>{try{localStorage.setItem('luce-exp',JSON.stringify(X))}catch(e){}expCalc()};
- x$('xfps').innerHTML=X_FPS.map(v=>`<option value="${v}">${v} fps</option>`).join('');
- x$('xiso').max=X_ISO.length-1;x$('xn').max=X_F.length-1;x$('xt').max=X_T.length-1;
- document.querySelectorAll('[data-xm]').forEach(b=>b.onclick=()=>{X.mode=b.dataset.xm;up()});
+ fpsFill();
+ x$('xt').max=X_T.length-1;
+ document.querySelectorAll('[data-xm]').forEach(b=>b.onclick=()=>{X.mode=b.dataset.xm;presetFill();up()});
  [['xiso','iso'],['xn','n'],['xt','t'],['xang','ang'],['xnd','nd']].forEach(([id,k])=>x$(id).oninput=e=>{X[k]=+e.target.value;up()});
+ presetFill();x$('xcam').onchange=ev=>{X.cam=ev.target.value;fpsFill();up()};x$('xlens').onchange=ev=>{X.lens=ev.target.value;up()};
  x$('xfps').onchange=e=>{X.fps=+e.target.value;up()};x$('xsrc').onchange=e=>{X.src=e.target.value;up()};x$('xsolve').onchange=e=>{X.solve=e.target.value;up()};
  x$('xec').oninput=e=>{X.ec=e.target.value/3;up()};x$('xlux').oninput=e=>{const v=+e.target.value;if(v>=0){X.lux=v;up()}};
  document.querySelectorAll('[data-ang]').forEach(b=>b.onclick=()=>{X.ang=+b.dataset.ang;if(X.solve==='a')X.solve='n';up()})}
 
 const $=id=>document.getElementById(id);
-const CITIES=[["Roma",41.90,12.50,"Europe/Rome"],["Milano",45.46,9.19,"Europe/Rome"],["Torino",45.07,7.69,"Europe/Rome"],["Venezia",45.44,12.32,"Europe/Rome"],["Bologna",44.49,11.34,"Europe/Rome"],["Firenze",43.77,11.26,"Europe/Rome"],["Napoli",40.85,14.27,"Europe/Rome"],["Bari",41.12,16.87,"Europe/Rome"],["Palermo",38.12,13.36,"Europe/Rome"],["Cagliari",39.22,9.12,"Europe/Rome"],["Londra",51.51,-.13,"Europe/London"],["Parigi",48.86,2.35,"Europe/Paris"],["Berlino",52.52,13.40,"Europe/Berlin"],["Madrid",40.42,-3.70,"Europe/Madrid"],["Reykjavík",64.15,-21.94,"Atlantic/Reykjavik"],["Tromsø",69.65,18.96,"Europe/Oslo"],["New York",40.71,-74.01,"America/New_York"],["Los Angeles",34.05,-118.24,"America/Los_Angeles"],["Dubai",25.20,55.27,"Asia/Dubai"],["Colombo",6.93,79.85,"Asia/Colombo"],["Tokyo",35.68,139.69,"Asia/Tokyo"],["Sydney",-33.87,151.21,"Australia/Sydney"],["Città del Capo",-33.92,18.42,"Africa/Johannesburg"],["Buenos Aires",-34.60,-58.38,"America/Argentina/Buenos_Aires"]];
+const CITIES=[["Roma",41.90,12.50,"Europe/Rome",21],["Milano",45.46,9.19,"Europe/Rome",120],["Torino",45.07,7.69,"Europe/Rome",239],["Venezia",45.44,12.32,"Europe/Rome",1],["Bologna",44.49,11.34,"Europe/Rome",54],["Firenze",43.77,11.26,"Europe/Rome",50],["Napoli",40.85,14.27,"Europe/Rome",17],["Bari",41.12,16.87,"Europe/Rome",5],["Palermo",38.12,13.36,"Europe/Rome",14],["Cagliari",39.22,9.12,"Europe/Rome",4],["Londra",51.51,-.13,"Europe/London",11],["Parigi",48.86,2.35,"Europe/Paris",35],["Berlino",52.52,13.40,"Europe/Berlin",34],["Madrid",40.42,-3.70,"Europe/Madrid",667],["Reykjavík",64.15,-21.94,"Atlantic/Reykjavik",14],["Tromsø",69.65,18.96,"Europe/Oslo",10],["New York",40.71,-74.01,"America/New_York",10],["Los Angeles",34.05,-118.24,"America/Los_Angeles",71],["Dubai",25.20,55.27,"Asia/Dubai",5],["Colombo",6.93,79.85,"Asia/Colombo",1],["Tokyo",35.68,139.69,"Asia/Tokyo",40],["Sydney",-33.87,151.21,"Australia/Sydney",58],["Città del Capo",-33.92,18.42,"Africa/Johannesburg",25],["Buenos Aires",-34.60,-58.38,"America/Argentina/Buenos_Aires",25]];
 const today=new Date(),Y0=today.getFullYear();
-const S={name:"Roma",lat:41.9,lon:12.5,tz:"Europe/Rome",y:Y0,m:today.getMonth()+1,d:today.getDate(),min:today.getHours()*60+today.getMinutes()-today.getMinutes()%5,haze:.07,cloud:0,veil:0,live:true,surf:'h',mode:'comb'};
-const KEEP=['name','lat','lon','tz'];
+const S={name:"Roma",lat:41.9,lon:12.5,tz:"Europe/Rome",y:Y0,m:today.getMonth()+1,d:today.getDate(),min:today.getHours()*60+today.getMinutes()-today.getMinutes()%5,haze:.07,cloud:0,elev:21,veil:0,live:true,surf:'h',mode:'comb'};
+const KEEP=['name','lat','lon','tz','view','elev'];
 try{const o=JSON.parse(localStorage.getItem('luce'));if(o)KEEP.forEach(k=>{if(o[k]!==undefined)S[k]=o[k]})}catch(e){}
 const save=()=>{try{localStorage.setItem('luce',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}};
 const FMT={};
@@ -397,7 +610,25 @@ const P=(alt,az,R=170)=>{const r=R*(90-alt)/90,t=az*D2R;return[200+r*Math.sin(t)
 const L=(a,b,st)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${st}/>`;
 const T=(x,y,s,extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${extra}>${s}</text>`;
 function pathOf(m,d,step=10){const pts=[];for(let t=0;t<=1440;t+=step){const s=solar(utc(S.y,m,d,t),S.lat,S.lon);pts.push({t,...s})}return pts}
-function dome(cur,ev){let h='<circle cx="200" cy="200" r="170" fill="#111a21" stroke="#3a4852"/>';
+function shadowView(cur,ev){let txt='';const hgt=Math.max(.001,(+$('oh').value||0)*(+$('ohu').value)),fmt=v=>v>=100?v.toFixed(0)+' m':v>=10?v.toFixed(1)+' m':v>=1?v.toFixed(2)+' m':(v*100).toFixed(0)+' cm',R=165,cap=6;
+ const tip=(alt,az,Lm)=>{const r=Math.min(Lm,cap*hgt)/(cap*hgt)*R,t=((az+180)%360)*D2R;return[200+r*Math.sin(t),200-r*Math.cos(t)]};
+ let h='<circle cx="200" cy="200" r="170" fill="#111a21" stroke="#3a4852"/>';
+ [1,2,3,4,5].forEach(k=>{const r=R*k/cap;h+=`<circle cx="200" cy="200" r="${r}" fill="none" stroke="#26323b"/>`+T(200,200-r-3,k+'×','style="font-size:9px"')});
+ for(let a=0;a<360;a+=45)h+=L([200,200],[200+R*Math.sin(a*D2R),200-R*Math.cos(a*D2R)],'stroke="#222d35"');
+ [["N",0],["E",90],["S",180],["O",270]].forEach(([n,a])=>{const p=P(0,a,186);h+=T(p[0],p[1]+4,n,'style="fill:#e8eef2;font-weight:600;font-size:14px"')});
+ let d='',on=false,first=null;for(let t=0;t<=1440;t+=10){const q=solar(utc(S.y,S.m,S.d,t),S.lat,S.lon);if(q.alt<1.5){on=false;continue}const L2=hgt/Math.tan(q.alt*D2R),p=tip(q.alt,q.az,L2);d+=(on?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);on=true;if(t%180===0&&t>0&&t<1440)h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#8c9ba7"/>`+T(p[0],p[1]-7,t/60,'style="font-size:10px"')}
+ h+=`<path d="${d}" fill="none" stroke="#ffc531" stroke-width="2" stroke-dasharray="3 4" opacity=".8"/>`;
+ // oggetto
+ h+=`<circle cx="200" cy="200" r="6" fill="#e8eef2" stroke="#0d1216" stroke-width="2"/>`;
+ if(cur.alt>0.3){const Lm=hgt/Math.tan(cur.alt*D2R),p=tip(cur.alt,cur.az,Lm),clipped=Lm>cap*hgt;
+  h+=L([200,200],p,'stroke="#000" stroke-width="9" stroke-linecap="round" opacity=".6"')+L([200,200],p,'stroke="#9fb0bd" stroke-width="3" stroke-linecap="round"')+`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#ffc531"/>`;
+  
+  const sx=200+168*Math.sin(cur.az*D2R),sy=200-168*Math.cos(cur.az*D2R);h+=`<circle cx="${sx}" cy="${sy}" r="9" fill="${rgb(cur.sun||cur.comb)}" stroke="#ffc531" stroke-width="2"/>`;
+  txt=(clipped?'oltre ':'')+fmt(Lm)+' · '+Math.round((cur.az+180)%360)+'°'}
+ else txt=cur.alt>-.833?'ombra lunghissima':'sole sotto l\'orizzonte';
+ // ombra minima del giorno
+ $('shtxt').innerHTML=`<b>${txt}</b>`+(ev.max>.5?`<br>minima ${fmt(hgt/Math.tan(ev.max*D2R))} alle ${hm(Math.floor(ev.noon))}`:'');$('dome').innerHTML=h;return}
+function dome(cur,ev){$('shtxt').hidden=S.view!=='shadow';if(S.view==='shadow')return shadowView(cur,ev);let h='<circle cx="200" cy="200" r="170" fill="#111a21" stroke="#3a4852"/>';
  [30,60].forEach(a=>h+=`<circle cx="200" cy="200" r="${170*(90-a)/90}" fill="none" stroke="#26323b"/>`+'');
  for(let a=0;a<360;a+=30)h+=L([200,200],P(0,a),'stroke="#222d35"');
  [["N",0],["E",90],["S",180],["O",270]].forEach(([n,a])=>{const p=P(0,a,186);h+=T(p[0],p[1]+4,n,'style="fill:#e8eef2;font-weight:600;font-size:14px"')});
@@ -440,13 +671,13 @@ function now(){const c=at(S.min);dome(c,EV);moonNow();expCalc();
 const doy=()=>Math.round((Date.UTC(S.y,S.m-1,S.d)-Date.UTC(S.y,0,0))/864e5);
 function sliders(){$('day').max=new Date(Date.UTC(S.y,1,29)).getUTCMonth()===1?366:365;$('day').value=doy();$('dayO').textContent=new Date(Date.UTC(S.y,S.m-1,S.d)).toLocaleDateString('it-IT',{day:'numeric',month:'long',timeZone:'UTC'});
  const st=[];for(let i=0;i<=96;i++)st.push(scala(at(i/96*1439).comb)+' '+(i/96*100).toFixed(1)+'%');$('time').style.setProperty('--track',`linear-gradient(90deg,${st.join(',')})`)}
-function labels(){sliders();const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
- $('where').textContent=`${S.name} · ${S.lat.toFixed(3)}, ${S.lon.toFixed(3)} · UTC${off<0?'−':'+'}${Math.floor(o/60)}${o%60?':'+String(o%60).padStart(2,'0'):''}`;
+function labels(){sliders();if(document.activeElement!==$('elev'))$('elev').value=Math.round(+S.elev||0);if(!S.view)S.view='path';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));$('ohbox').hidden=S.view!=='shadow';$('dome').setAttribute('aria-label',S.view==='shadow'?'Ombra di un oggetto':'Percorso del sole sulla bussola');const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
+ $('where').textContent=`${S.name} · ${S.lat.toFixed(3)}, ${S.lon.toFixed(3)} · ${Math.round(+S.elev||0)} m · UTC${off<0?'−':'+'}${Math.floor(o/60)}${o%60?':'+String(o%60).padStart(2,'0'):''}`;
  $('date').value=`${S.y}-${String(S.m).padStart(2,'0')}-${String(S.d).padStart(2,'0')}`;
  {const cur=S.live?'live':Object.keys(PRE).find(k=>PRE[k][0]===S.cloud&&PRE[k][1]===S.veil);document.querySelectorAll('#sky button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur))}
  wxUI();
 }
-function refreshDay(){if(S.live&&!window.claude&&(!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch();EV=events();MEV=moonEvents();{const t0=utc(S.y,S.m,S.d,720);MNEXT=[nextPhase(t0,0),nextPhase(t0,180)]}DAY=[];for(let t=0;t<=1440;t+=10)DAY.push({t,...at(t)});labels();chart();table();
+function refreshDay(){ELEV=Math.max(0,+S.elev||0);if(S.live&&!window.claude&&(!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch();EV=events();MEV=moonEvents();{const t0=utc(S.y,S.m,S.d,720);MNEXT=[nextPhase(t0,0),nextPhase(t0,180)]}DAY=[];for(let t=0;t<=1440;t+=10)DAY.push({t,...at(t)});labels();chart();table();
  now()}
 let pend;
 function refresh(all=true){if(!pend){pend=requestAnimationFrame(()=>{pend=0;refreshDay()})}if(all)save()}
@@ -455,17 +686,17 @@ const okTz=z=>{try{new Intl.DateTimeFormat('en',{timeZone:z});return true}catch(
 function guessTz(lo){try{const b=Intl.DateTimeFormat().resolvedOptions().timeZone,prev=S.tz;S.tz=b;const ok=Math.abs(tzOff(Date.UTC(S.y,0,15))-lo*4)<=150;S.tz=prev;if(ok)return b}catch(e){}return'solar'}
 function say(t){$('msg').textContent=t;$('msg').hidden=!t}
 const getJ=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
-function setPos(la,lo,name,tz){S.lat=la;S.lon=lo;S.name=name;S.tz=tz&&okTz(tz)?tz:guessTz(lo);refresh();
+function setPos(la,lo,name,tz,elev){S.lat=la;S.lon=lo;S.name=name;if(typeof elev==='number'&&isFinite(elev))S.elev=Math.round(elev);else if(!window.claude)getJ(`https://api.open-meteo.com/v1/elevation?latitude=${la}&longitude=${lo}`).then(j=>{const e=j&&j.elevation&&j.elevation[0];if(typeof e==='number'&&S.lat===la&&S.lon===lo){S.elev=Math.round(e);refresh()}}).catch(()=>{});S.tz=tz&&okTz(tz)?tz:guessTz(lo);refresh();
  // fuso esatto del punto scelto
  if(!tz&&!window.claude)getJ(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&timezone=auto&forecast_days=1`).then(j=>{if(S.lat===la&&S.lon===lo&&j.timezone&&okTz(j.timezone)){S.tz=j.timezone;refresh()}}).catch(()=>{})}
 let seq=0,deb,found=[];
 function clearRes(){found=[];$('res').hidden=true;$('res').textContent=''}
-function choose(r){seq++;clearTimeout(deb);$('q').value=r.name;$('q').blur();clearRes();say('');setPos(r.lat,r.lon,r.name,r.tz)}
+function choose(r){seq++;clearTimeout(deb);$('q').value=r.name;$('q').blur();clearRes();say('');setPos(r.lat,r.lon,r.name,r.tz,r.elev)}
 function show(list,src){found=list;const u=$('res');u.textContent='';list.forEach(r=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');b.type='button';b.textContent=r.name;s.textContent=r.sub;b.appendChild(s);b.onclick=()=>choose(r);li.appendChild(b);u.appendChild(li)});
  if(src){const li=document.createElement('li');li.className='src';li.textContent=src;u.appendChild(li)}u.hidden=!list.length}
 const coords=q=>{const m=q.match(/^\(?\s*(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)\s*\)?$/);return m&&Math.abs(m[1])<=90&&Math.abs(m[2])<=180?{lat:+m[1],lon:+m[2],name:'Punto scelto',sub:m[1]+', '+m[2]}:null};
-const local=q=>CITIES.filter(c=>c[0].toLowerCase().startsWith(q.toLowerCase())).map(c=>({name:c[0],sub:'',lat:c[1],lon:c[2],tz:c[3]}));
-async function places(q){const j=await getJ(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=it&format=json`);return(j.results||[]).map(r=>({name:String(r.name),sub:[r.admin1,r.country].filter(Boolean).join(', '),lat:+r.latitude,lon:+r.longitude,tz:r.timezone}))}
+const local=q=>CITIES.filter(c=>c[0].toLowerCase().startsWith(q.toLowerCase())).map(c=>({name:c[0],sub:'',lat:c[1],lon:c[2],tz:c[3],elev:c[4]}));
+async function places(q){const j=await getJ(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=it&format=json`);return(j.results||[]).map(r=>({name:String(r.name),sub:[r.admin1,r.country].filter(Boolean).join(', '),lat:+r.latitude,lon:+r.longitude,tz:r.timezone,elev:typeof r.elevation==='number'?r.elevation:undefined}))}
 // indirizzi: OpenStreetMap, interrogato solo premendo Invio
 async function addresses(q){const j=await getJ(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=it&q=${encodeURIComponent(q)}`);return j.map(r=>{const p=String(r.display_name).split(', ');return{name:p.slice(0,2).join(', '),sub:p.slice(2).join(', '),lat:+r.lat,lon:+r.lon}})}
 async function search(q,enter){const n=++seq,c=coords(q);if(c){if(enter)choose(c);else show([c]);return}
@@ -478,7 +709,7 @@ $('q').oninput=()=>{clearTimeout(deb);seq++;const q=$('q').value.trim();if(q.len
 $('sform').onsubmit=e=>{e.preventDefault();clearTimeout(deb);const q=$('q').value.trim();if(q)search(q,true)};
 $('q').onkeydown=e=>{if(e.key==='Escape'){clearRes();say('')}};
 // il GPS funziona solo aprendo la pagina fuori da claude.ai
-$('gps').onclick=()=>{if(window.claude||!navigator.geolocation){say(window.claude?'In questa pagina di claude.ai la posizione non si può rilevare: apri K-Sun dal tuo sito GitHub.':'Questo browser non permette di rilevare la posizione.');return}{say('Cerco la posizione…');clearRes();$('q').value='';navigator.geolocation.getCurrentPosition(p=>{say('');setPos(p.coords.latitude,p.coords.longitude,'La mia posizione')},()=>say('Posizione non disponibile. Su iPhone attiva Localizzazione in Impostazioni > Privacy e sicurezza e consentila al browser. Oppure cerca il luogo.'),{timeout:15000,maximumAge:3e5})}}
+$('gps').onclick=()=>{if(window.claude||!navigator.geolocation){say(window.claude?'In questa pagina di claude.ai la posizione non si può rilevare: apri K-Sun dal tuo sito GitHub.':'Questo browser non permette di rilevare la posizione.');return}{say('Cerco la posizione…');clearRes();$('q').value='';navigator.geolocation.getCurrentPosition(p=>{say('');setPos(p.coords.latitude,p.coords.longitude,'La mia posizione',undefined,(typeof p.coords.altitude==='number'&&isFinite(p.coords.altitude)&&p.coords.altitudeAccuracy&&p.coords.altitudeAccuracy<50)?p.coords.altitude:undefined)},()=>say('Posizione non disponibile. Su iPhone attiva Localizzazione in Impostazioni > Privacy e sicurezza e consentila al browser. Oppure cerca il luogo.'),{timeout:15000,maximumAge:3e5})}}
 const setDate=(y,m,d)=>{S.y=y;S.m=m;S.d=d};
 $('time').oninput=e=>{S.min=+e.target.value;now()};
 $('day').oninput=e=>{const d=new Date(Date.UTC(S.y,0,+e.target.value));setDate(S.y,d.getUTCMonth()+1,d.getUTCDate());refresh(false)};
@@ -513,7 +744,11 @@ if(!window.claude){let first=true;try{first=!localStorage.getItem('luce')}catch(
   if(first&&navigator.geolocation)$('gps').click()}
 let lastW=innerWidth;const onResize=()=>{if(innerWidth!==lastW){lastW=innerWidth;refresh(false)}};addEventListener('resize',onResize);addEventListener('orientationchange',()=>setTimeout(onResize,250));try{matchMedia('(orientation:landscape)').addEventListener('change',()=>setTimeout(onResize,250))}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.claude&&S.live&&(!WX||Date.now()-WX.got>18e5))wxFetch(true)});
-expInit();refreshDay();
+$('elev').oninput=e=>{const v=+e.target.value;if(isFinite(v)&&v>=-400&&v<=9000){S.elev=v;refresh()}};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;refresh()});
+['oh','ohu'].forEach(i=>$(i).oninput=()=>{try{localStorage.setItem('ksun-oh',JSON.stringify([$('oh').value,$('ohu').value]))}catch(e){}now()});
+try{const o=JSON.parse(localStorage.getItem('ksun-oh'));if(o){$('oh').value=o[0];$('ohu').value=o[1]}}catch(e){}
+expInit();libInit();refreshDay();
 
 
 // schermo intero
