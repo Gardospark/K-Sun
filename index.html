@@ -80,6 +80,7 @@ input[type=number]{font:16px var(--mono);color:var(--fg);background:var(--bg);bo
 .sky{border-top:1px solid var(--line);padding-top:12px}
 #bar{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));pointer-events:none}
 #bar button{pointer-events:auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;box-shadow:0 4px 18px #0009}
+@media(max-width:480px){#bar .bt{display:none}#bar button{padding:8px 14px}}
 #bar #xopen{background:var(--sun);border-color:var(--sun);color:var(--bg)}
 .lrow{list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;border:1px solid var(--line);border-radius:8px;padding:4px}
 .lmain{flex:1 1 0;display:flex;gap:10px;align-items:center;text-align:left;border:0!important;background:transparent!important;min-width:0}
@@ -87,6 +88,7 @@ input[type=number]{font:16px var(--mono);color:var(--fg);background:var(--bg);bo
 .lact{flex:1 1 100%;display:flex;gap:6px;flex-wrap:wrap}
 #llist,#csum,#clist{margin:0;padding:0;display:grid;gap:6px;list-style:none}
 #lform{border:1px solid var(--sun);border-radius:8px;padding:10px;display:grid;gap:8px}
+.vwrap{position:relative;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:4/3;max-height:42vh}.vwrap video{width:100%;height:100%;object-fit:cover;display:block}.vbox{position:absolute;left:35%;top:35%;width:30%;height:30%;border:2px solid var(--sun);box-shadow:0 0 0 999px #0005}.vsw{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}.vk{font:700 28px var(--mono)}
 #lcrumb{display:flex;flex-wrap:wrap;gap:4px}
 .crow small{display:block;color:var(--mut)}.crow label{display:flex;gap:8px;align-items:flex-start}
 textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 10px}
@@ -190,10 +192,10 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 06-12-C</p>
+<p class="note" id="ver">K-Sun versione 06-12-D</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
-<nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button><button type="button" id="copen" aria-haspopup="dialog">⌖ Taratura</button><button type="button" id="lopen" aria-haspopup="dialog">★ Libreria</button></nav>
+<nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button><button type="button" id="copen" aria-haspopup="dialog">⌖ Taratura</button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera">◉<span class="bt"> Camera</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria">★<span class="bt"> Libreria</span></button></nav>
 <dialog id="exp" class="dlg" aria-labelledby="exph"><div class="col" style="gap:10px"><div class="xhead"><h2 id="exph" style="margin:0">Esposizione</h2><button type="button" id="xclose" aria-label="Chiudi">✕</button></div>
  <div class="row" role="group" aria-label="Modalità"><button type="button" data-xm="foto">Foto</button><button type="button" data-xm="cine">Video / Cine</button></div>
  <details class="xpre"><summary>Camera e ottiche</summary><div class="col" style="gap:8px;margin-top:8px"><div class="row"><label for="xcam">Camera</label><select id="xcam" class="grow"></select></div><p class="note" id="xcaminfo" style="margin:0"></p><div class="row"><label for="xlens">Ottica</label><select id="xlens" class="grow"></select></div><p class="note" id="xlninfo" style="margin:0"></p></div></details>
@@ -227,6 +229,14 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
  <ul id="csum"></ul><ul id="clist"></ul>
  <div class="row"><button type="button" id="creset">Azzera taratura</button></div>
  <p class="note" style="margin:0">La taratura vale per questo tipo di luce, non per ogni luogo: usa più letture in condizioni diverse e controlla gli scarti. Sono correzioni statistiche, non misure.</p>
+</div></dialog>
+<dialog id="vid" class="dlg" aria-labelledby="vidh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="vidh" style="margin:0">Misura con fotocamera</h2><button type="button" id="vclose" aria-label="Chiudi">✕</button></div>
+ <p class="note" style="margin:0">Inquadra con il riquadro una superficie bianca o grigia neutra (un foglio, una gray card) illuminata dalla luce che vuoi misurare. Non puntare la camera direttamente verso il sole o la lampada.</p>
+ <div class="vwrap"><video id="vv" playsinline muted></video><div class="vbox"></div></div>
+ <div class="row"><span id="vsw" class="vsw"></span><output id="vk" class="vk">— K</output></div>
+ <div class="note" id="vmod" style="margin:0"></div><div class="note" id="vlock" style="margin:0"></div><div class="note" id="vmsg" style="margin:0;color:var(--set)" role="status"></div>
+ <div class="row"><button type="button" id="vfz">Blocca</button><button type="button" id="vuse" style="border-color:var(--sun);color:var(--sun)">Usa in taratura</button></div>
+ <p class="note" style="margin:0">Il telefono corregge i colori da solo: la misura è una stima, meno affidabile di un cromametro, e non misura i lux. Il video resta sul dispositivo e non viene salvato.</p>
 </div></dialog>
 <dialog id="lib" class="dlg" aria-labelledby="libh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="libh" style="margin:0">Libreria</h2><button type="button" id="lclose" aria-label="Chiudi">✕</button></div>
  <div id="lcrumb"></div>
@@ -481,6 +491,28 @@ function libInit(){
  L$('creset').onclick=()=>{if(L$('creset').dataset.s!=='1'){L$('creset').dataset.s='1';L$('creset').textContent='Confermi? Elimina tutte le letture con misura';setTimeout(()=>{L$('creset').dataset.s='';L$('creset').textContent='Azzera taratura'},4000);return}
   LIB.nodes=LIB.nodes.filter(n=>!(n.t==='r'&&(n.Km>0||n.Lm>0)));L$('creset').dataset.s='';L$('creset').textContent='Azzera taratura';calApply()};
  if(/^#k=/.test(location.hash)){const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}L$('lib').showModal();lrender();fImport(h)}}
+
+// Misura live con la fotocamera: temperatura colore stimata da una superficie neutra
+const V={st:null,t:0,m:null,k:null,frozen:false,cv:document.createElement('canvas')};
+const vlin=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)};
+function camK(r,g,b){const R=vlin(r),G=vlin(g),B=vlin(b),X=.4124*R+.3576*G+.1805*B,Y=.2126*R+.7152*G+.0722*B,Z=.0193*R+.1192*G+.9505*B,s=X+Y+Z;if(s<=0)return null;const n=(X/s-.332)/(Y/s-.1858);return -449*n*n*n+3525*n*n-6823.3*n+5520.33}
+function vStop(){clearInterval(V.t);V.t=0;if(V.st){V.st.getTracks().forEach(t=>t.stop());V.st=null}const v=L$('vv');if(v)v.srcObject=null}
+function vTick(){const v=L$('vv');if(!v.videoWidth||V.frozen)return;const w=v.videoWidth,h=v.videoHeight,s=Math.min(w,h)*.3,c=V.cv;c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(v,(w-s)/2,(h-s)/2,s,s,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,n=d.length/4;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}r/=n;g/=n;b/=n;
+ const l=(r+g+b)/3,k=camK(r,g,b);let msg='';
+ if(l>245)msg='Immagine satura: allontana la camera dalla luce o usa una superficie meno chiara.';else if(l<25)msg='Troppo buio per una misura utile.';else if(!k||k<1500||k>20000)msg='Valore fuori scala: inquadra una superficie bianca o grigia neutra.';
+ else{const m=1e6/k;V.m=V.m==null?m:V.m*.75+m*.25;V.k=1e6/V.m}
+ L$('vk').textContent=V.k&&!msg?f0(Math.round(V.k/10)*10)+' K':'— K';L$('vmsg').textContent=msg;L$('vsw').style.background=`rgb(${r|0},${g|0},${b|0})`;
+ const m=modelNow('comb');L$('vmod').textContent=m?`Il modello per la combinata dice ${fK(m.K)}.`:''}
+async function vStart(){vStop();V.m=V.k=null;V.frozen=false;L$('vfz').textContent='Blocca';L$('vk').textContent='— K';L$('vmsg').textContent='';
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){L$('vmsg').textContent='La fotocamera funziona solo dal sito K-Sun in https (non dall’artefatto su claude.ai né da un file locale).';return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:640}}});
+  if(!L$('vid').open){st.getTracks().forEach(t=>t.stop());return}
+  V.st=st;const tr=st.getVideoTracks()[0];let lock='';try{const cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.whiteBalanceMode&&cp.whiteBalanceMode.includes('manual')){await tr.applyConstraints({advanced:[{whiteBalanceMode:'manual'}]});lock='Bilanciamento del bianco bloccato.'}else lock='Questo telefono non permette di bloccare il bilanciamento del bianco: la misura è molto approssimata.'}catch(e){lock='Bilanciamento del bianco non bloccabile: la misura è molto approssimata.'}
+  L$('vlock').textContent=lock;const v=L$('vv');v.srcObject=st;await v.play().catch(()=>{});V.t=setInterval(vTick,200)}
+ catch(e){L$('vmsg').textContent=e&&e.name==='NotAllowedError'?'Permesso negato: abilita la fotocamera per questo sito nelle impostazioni del browser.':'Fotocamera non disponibile ('+(e&&e.name||'errore')+').'}}
+function vidInit(){const d=dlgInit('vid','vopen','vclose',()=>{setTimeout(vStart,0)});d.addEventListener('close',vStop);
+ L$('vfz').onclick=()=>{V.frozen=!V.frozen;L$('vfz').textContent=V.frozen?'Riprendi':'Blocca'};
+ L$('vuse').onclick=()=>{if(!V.k){L$('vmsg').textContent='Nessun valore da usare.';return}const k=Math.round(V.k/50)*50;d.close();L$('copen').click();L$('cval').value=k;L$('cmsg').textContent='Valore dalla fotocamera: controllalo, vale meno di un cromametro.'}}
 
 // Esposimetro: formula della luce incidente N²/t = E·S/C
 const XC=250;
@@ -747,7 +779,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.c
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;refresh()});
 ['oh','ohu'].forEach(i=>$(i).oninput=()=>{try{localStorage.setItem('ksun-oh',JSON.stringify([$('oh').value,$('ohu').value]))}catch(e){}now()});
 try{const o=JSON.parse(localStorage.getItem('ksun-oh'));if(o){$('oh').value=o[0];$('ohu').value=o[1]}}catch(e){}
-expInit();libInit();refreshDay();
+expInit();libInit();vidInit();refreshDay();
 
 
 // schermo intero
