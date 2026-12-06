@@ -106,10 +106,13 @@ dialog#exp{width:min(720px,calc(100% - 20px))}
 dialog#exp>.col{grid-template-columns:repeat(2,minmax(0,1fr))}
 dialog#exp .xhead,dialog#exp .xout,dialog#exp .note,dialog#exp [role=group],dialog#exp #xr-ang{grid-column:1/-1}
 }
+.hr{display:flex;align-items:center;gap:10px;min-width:0}
+#fs{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}
+#fs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <div class="wrap">
-<header><h1 style="text-transform:none">K-Sun</h1><div id="where"></div></header>
+<header><h1 style="text-transform:none">K-Sun</h1><div class="hr"><div id="where"></div><button type="button" id="fs" aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsp" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></header>
 <section class="panel col" style="gap:8px" aria-label="Posizione">
  <div class="find">
   <form id="sform" class="bar" role="search">
@@ -496,5 +499,14 @@ let lastW=innerWidth;const onResize=()=>{if(innerWidth!==lastW){lastW=innerWidth
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.claude&&S.live&&(!WX||Date.now()-WX.got>18e5))wxFetch(true)});
 expInit();refreshDay();
 
+
+// schermo intero
+{const el=document.documentElement,en=()=>document.fullscreenElement||document.webkitFullscreenElement,
+ req=el.requestFullscreen||el.webkitRequestFullscreen,ex=document.exitFullscreen||document.webkitExitFullscreen;
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ const sync=()=>{const on=!!en();$('fs').setAttribute('aria-label',on?'Esci da schermo intero':'Schermo intero');$('fsp').setAttribute('d',on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')};
+ document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
+ if(standalone)$('fs').hidden=true;
+ $('fs').onclick=async()=>{try{if(en())await ex.call(document);else{if(!req)throw 0;await req.call(el,{navigationUI:'hide'});try{await screen.orientation.lock('landscape')}catch(e){}}}catch(e){say('Questo browser non permette lo schermo intero qui. Su iPhone: Condividi → "Aggiungi alla schermata Home" e apri K-Sun da lì, senza barre.')}}}
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
