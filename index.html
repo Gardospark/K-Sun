@@ -157,7 +157,6 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
   <button id="gps" type="button" aria-label="Usa la posizione attuale" title="Posizione attuale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" class="f"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
  </div>
  <ul id="res" hidden></ul>
- <div class="row elv"><label for="elev">Altitudine</label><input type="number" id="elev" inputmode="decimal" step="1" min="-400" max="9000"><span>m s.l.m.</span><small id="elvn">aggiorna la trasparenza dell'aria</small></div>
  <div class="note" id="msg" role="status" style="margin:0" hidden></div>
 </section>
 <div class="hero">
@@ -191,7 +190,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 06-12-B</p>
+<p class="note" id="ver">K-Sun versione 06-12-C</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button><button type="button" id="copen" aria-haspopup="dialog">⌖ Taratura</button><button type="button" id="lopen" aria-haspopup="dialog">★ Libreria</button></nav>
@@ -671,7 +670,7 @@ function now(){const c=at(S.min);dome(c,EV);moonNow();expCalc();
 const doy=()=>Math.round((Date.UTC(S.y,S.m-1,S.d)-Date.UTC(S.y,0,0))/864e5);
 function sliders(){$('day').max=new Date(Date.UTC(S.y,1,29)).getUTCMonth()===1?366:365;$('day').value=doy();$('dayO').textContent=new Date(Date.UTC(S.y,S.m-1,S.d)).toLocaleDateString('it-IT',{day:'numeric',month:'long',timeZone:'UTC'});
  const st=[];for(let i=0;i<=96;i++)st.push(scala(at(i/96*1439).comb)+' '+(i/96*100).toFixed(1)+'%');$('time').style.setProperty('--track',`linear-gradient(90deg,${st.join(',')})`)}
-function labels(){sliders();if(document.activeElement!==$('elev'))$('elev').value=Math.round(+S.elev||0);if(!S.view)S.view='path';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));$('ohbox').hidden=S.view!=='shadow';$('dome').setAttribute('aria-label',S.view==='shadow'?'Ombra di un oggetto':'Percorso del sole sulla bussola');const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
+function labels(){sliders();if(!S.view)S.view='path';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));$('ohbox').hidden=S.view!=='shadow';$('dome').setAttribute('aria-label',S.view==='shadow'?'Ombra di un oggetto':'Percorso del sole sulla bussola');const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
  $('where').textContent=`${S.name} · ${S.lat.toFixed(3)}, ${S.lon.toFixed(3)} · ${Math.round(+S.elev||0)} m · UTC${off<0?'−':'+'}${Math.floor(o/60)}${o%60?':'+String(o%60).padStart(2,'0'):''}`;
  $('date').value=`${S.y}-${String(S.m).padStart(2,'0')}-${String(S.d).padStart(2,'0')}`;
  {const cur=S.live?'live':Object.keys(PRE).find(k=>PRE[k][0]===S.cloud&&PRE[k][1]===S.veil);document.querySelectorAll('#sky button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur))}
@@ -744,7 +743,7 @@ if(!window.claude){let first=true;try{first=!localStorage.getItem('luce')}catch(
   if(first&&navigator.geolocation)$('gps').click()}
 let lastW=innerWidth;const onResize=()=>{if(innerWidth!==lastW){lastW=innerWidth;refresh(false)}};addEventListener('resize',onResize);addEventListener('orientationchange',()=>setTimeout(onResize,250));try{matchMedia('(orientation:landscape)').addEventListener('change',()=>setTimeout(onResize,250))}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.claude&&S.live&&(!WX||Date.now()-WX.got>18e5))wxFetch(true)});
-$('elev').oninput=e=>{const v=+e.target.value;if(isFinite(v)&&v>=-400&&v<=9000){S.elev=v;refresh()}};
+
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;refresh()});
 ['oh','ohu'].forEach(i=>$(i).oninput=()=>{try{localStorage.setItem('ksun-oh',JSON.stringify([$('oh').value,$('ohu').value]))}catch(e){}now()});
 try{const o=JSON.parse(localStorage.getItem('ksun-oh'));if(o){$('oh').value=o[0];$('ohu').value=o[1]}}catch(e){}
