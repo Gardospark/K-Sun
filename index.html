@@ -116,6 +116,14 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 .eph>div{min-height:2.9em;min-width:0;overflow-wrap:anywhere}
 #eph{min-height:170px;align-content:start}#meph{min-height:140px;align-content:start}
 .xlock{touch-action:none}
+.hero{--rh:76px;grid-template-rows:none}
+.hero .reads{grid-auto-rows:var(--rh)!important;align-content:start}
+.hero .read{height:var(--rh);overflow:hidden}
+.hero .sun{height:calc(var(--rh)*4 + 18px);overflow:hidden}
+@media(max-width:600px){.hero{--rh:80px}}
+@media(min-width:640px) and (min-aspect-ratio:5/4){.hero{--rh:84px}}
+.hero .read small{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+.hero .read small+small{display:none!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <div class="wrap">
@@ -162,6 +170,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
+<p class="note" id="ver">K-Sun versione 06-12-A</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button>
@@ -376,7 +385,7 @@ let MEV,MNEXT;
 // K della luna: all'ora scelta se è sopra l'orizzonte, altrimenti al culmine del giorno
 function moonK(){const calc=min=>{const q=moonAt(min),w=skyAt(utc(S.y,S.m,S.d,min),false);return moonLight(q,w.haze,w.c,w.v)};
  const l=calc(S.min);if(l)return{l,now:true};const c=MEV.noon!==undefined?calc(MEV.noon):null;return{l:c,now:false,at:MEV.noon}}
-function moonBox(){const k=moonK(),l=k.l,v=l?Math.round(l.K/10)*10+'K':'—',sub=!l?'non sorge':(k.now?'':'al culmine · ')+'alt '+Math.max(l.alt,0).toFixed(0)+'° · al suolo '+Math.round(l.ground/10)*10+'K';
+function moonBox(){const k=moonK(),l=k.l,v=l?Math.round(l.K/10)*10+'K':'—',sub=!l?'non sorge':(k.now?'':'culmine ')+'alt '+Math.max(l.alt,0).toFixed(0)+'° · suolo '+Math.round(l.ground/10)*10+'K';
  return`<div class="read"><div class="sw" style="background:${l?rgb(l):'#222d35'};opacity:${k.now?1:.45}"></div><div class="b"><div class="n">Luna diretta</div><div class="k"${k.now?'':' style="color:var(--mut)"'}>${v}</div><small>${sub}</small></div></div>`}
 function moonNow(){const m=moonAt(S.min),ms=utc(S.y,S.m,S.d,S.min),w=skyAt(ms,false),l=moonLight(m,w.haze,w.c,w.v);
  moonDraw(m);$('mpct').textContent=Math.round(m.illum*100)+'%';$('mphase').setAttribute('aria-label',phaseName(m));
@@ -516,4 +525,4 @@ expInit();refreshDay();
  if(standalone)$('fs').hidden=true;
  $('fs').onclick=async()=>{try{if(en())await ex.call(document);else{if(!req)throw 0;await req.call(el,{navigationUI:'hide'});try{await screen.orientation.lock('landscape')}catch(e){}}}catch(e){say('Questo browser non permette lo schermo intero qui. Su iPhone: Condividi → "Aggiungi alla schermata Home" e apri K-Sun da lì, senza barre.')}}}
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(r=>{r.update();navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__rl){window.__rl=1;location.reload()}})}).catch(()=>{});</script></body></html>
