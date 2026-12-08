@@ -80,7 +80,8 @@ input[type=number]{font:16px var(--mono);color:var(--fg);background:var(--bg);bo
 .sky{border-top:1px solid var(--line);padding-top:12px}
 #bar{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));pointer-events:none}
 #bar button{pointer-events:auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;box-shadow:0 4px 18px #0009}
-@media(max-width:480px){#bar .bt{display:none}#bar button{padding:8px 14px}}
+@media(max-width:480px){#bar{gap:6px}#bar .bt{display:none}#bar button{padding:8px 11px}}
+@media(max-width:380px){#bar button{padding:8px 9px;font-size:13px}#bar{gap:5px}}
 #bar #xopen{background:var(--sun);border-color:var(--sun);color:var(--bg)}
 .lrow{list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;border:1px solid var(--line);border-radius:8px;padding:4px}
 .lmain{flex:1 1 0;display:flex;gap:10px;align-items:center;text-align:left;border:0!important;background:transparent!important;min-width:0}
@@ -105,6 +106,8 @@ dialog#ar button{background:#0d1216d9;color:#fff;border:1px solid #ffffff55;font
 .arctl{display:grid;gap:6px;padding:0 calc(14px + env(safe-area-inset-right,0px)) 10px calc(14px + env(safe-area-inset-left,0px));font-size:12px}.arbot.shut .arctl{display:none}
 .arr{display:grid;grid-template-columns:84px 1fr 54px;gap:8px;align-items:center}.arr output{font:12px var(--mono);text-align:right}.arfs{font:12px var(--mono);align-self:center}.arr.b{display:flex;gap:6px;flex-wrap:wrap}.arr.b button{min-height:34px;padding:4px 10px}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.arb{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px auto 0;min-height:32px;padding:4px 14px;border-radius:999px;font-size:12px;font-weight:600;background:#0d1216cc;white-space:nowrap}
+.gchips{display:flex;gap:6px;flex-wrap:wrap}.gcard,.gsum{border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:4px}.gsum{border-color:var(--sun)}.gh{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}.gbig{font:700 20px var(--mono)}.gbig small{display:block;font:12px/1.3 system-ui,-apple-system,sans-serif;color:var(--mut)}.gl{font-size:13px}#gres{display:grid;gap:8px}
+.gtabs{display:flex;gap:6px;margin-bottom:6px}.gscroll{max-height:42vh;overflow:auto;border:1px solid var(--line);border-radius:8px}.gtab{width:100%;border-collapse:collapse;font:12px var(--mono)}.gtab th,.gtab td{display:table-cell!important;padding:6px 8px!important;text-align:right;white-space:nowrap}.gtab th:nth-child(-n+2),.gtab td:nth-child(-n+2){text-align:left}.gtab tr[data-n]{cursor:pointer}.gtab tr.sel td{color:var(--sun);font-weight:700}.gtab .gf td{color:var(--mut);background:var(--bg);font-weight:600}
 #lcrumb{display:flex;flex-wrap:wrap;gap:4px}
 .crow small{display:block;color:var(--mut)}.crow label{display:flex;gap:8px;align-items:flex-start}
 textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 10px}
@@ -208,10 +211,10 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 08-12-H</p>
+<p class="note" id="ver">K-Sun versione 09-12-C</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
-<nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
+<nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gelatine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gelatine</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
 <dialog id="exp" class="dlg" aria-labelledby="exph"><div class="col" style="gap:10px"><div class="xhead"><h2 id="exph" style="margin:0">Esposizione</h2><button type="button" id="xclose" aria-label="Chiudi">✕</button></div>
  <div class="row" role="group" aria-label="Modalità"><button type="button" data-xm="foto">Foto</button><button type="button" data-xm="cine">Video / Cine</button></div>
  <details class="xpre"><summary>Camera e ottiche</summary><div class="col" style="gap:8px;margin-top:8px"><div class="row"><label for="xcam">Camera</label><select id="xcam" class="grow"></select></div><p class="note" id="xcaminfo" style="margin:0"></p><div class="row"><label for="xlens">Ottica</label><select id="xlens" class="grow"></select></div><p class="note" id="xlninfo" style="margin:0"></p></div></details>
@@ -238,6 +241,8 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
  <div class="row"><label for="cval">Kelvin misurati</label><input type="number" id="cval" class="grow" min="1000" max="40000" step="any" inputmode="decimal"></div>
  <div class="row"><label for="clux">Lux misurati</label><input type="number" id="clux" class="grow" min="0" step="any" inputmode="decimal" placeholder="facoltativo"></div>
  <div class="row"><label for="cnote">Nota</label><input type="text" id="cnote" class="grow" maxlength="80" placeholder="facoltativa"></div>
+ <div class="row"><button type="button" id="cphotob" class="grow">Leggi da foto del display</button><input type="file" id="cfile" accept="image/*" hidden></div>
+ <div id="cphoto" hidden><img id="cimg" alt="Foto del display" style="max-width:100%;max-height:200px;border-radius:8px;display:block;margin:0 auto 8px"><div class="note" id="cstat" style="margin:0 0 8px" role="status"></div><div id="ctok" style="display:grid;gap:6px"></div></div>
  <div class="row"><label for="cfold">Salva in</label><select id="cfold" class="grow"></select></div>
  <div class="row"><button type="button" id="cadd" style="border-color:var(--sun);color:var(--sun)">Aggiungi lettura</button></div>
  <div class="note" id="cmsg" style="margin:0" role="status"></div>
@@ -251,7 +256,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
  <div class="vwrap"><video id="vv" playsinline muted></video><div class="vbox"></div></div>
  <div class="row"><span id="vsw" class="vsw"></span><output id="vk" class="vk">— K</output></div>
  <div class="note" id="vmod" style="margin:0"></div><div class="note" id="vlock" style="margin:0"></div><div class="note" id="vmsg" style="margin:0;color:var(--set)" role="status"></div>
- <div class="row"><button type="button" id="vfz">Blocca</button><button type="button" id="vuse" style="border-color:var(--sun);color:var(--sun)">Usa in taratura</button></div>
+ <div class="row"><button type="button" id="vfz">Blocca</button><button type="button" id="vuse" style="border-color:var(--sun);color:var(--sun)">Usa in taratura</button><button type="button" id="vgel">Usa nelle gelatine</button></div>
  <p class="note" style="margin:0">Il telefono corregge i colori da solo: la misura è una stima, meno affidabile di un cromametro, e non misura i lux. Il video resta sul dispositivo e non viene salvato.</p>
 </div></dialog>
 <dialog id="fbd" class="dlg" aria-labelledby="fbh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="fbh" style="margin:0">Feedback</h2><button type="button" id="fbclose" aria-label="Chiudi">✕</button></div>
@@ -275,6 +280,17 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
    <div class="arr"><label for="arfov">Campo visivo</label><input type="range" id="arfov" min="1" max="8" step="0.1"><output id="arfo">63°</output></div>
    <div class="arr b"><button type="button" id="arfm" aria-label="Riduci scala del disegno">Scala −</button><output id="arfs" class="arfs">63°</output><button type="button" id="arfp" aria-label="Aumenta scala del disegno">Scala +</button><button type="button" id="arnow">Adesso</button><button type="button" id="aral">Allinea al sole</button><button type="button" id="arrst">Azzera</button></div>
    <div class="note" style="margin:0;font-size:11px">Il campo visivo zooma la fotocamera e il disegno insieme. “Scala” corregge solo il disegno se non combacia con l’immagine.</div></div></div></dialog>
+<dialog id="gel" class="dlg" aria-labelledby="gelh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="gelh" style="margin:0">Gelatine</h2><button type="button" id="gclose" aria-label="Chiudi">✕</button></div>
+ <p class="note" style="margin:0">Inserisci la CCT della tua luce: K-Sun calcola i mired necessari e propone le gelatine Lee e Rosco per arrivare alla luce del momento.</p>
+ <div class="row"><label for="gk">Luce di partenza (K)</label><input type="number" id="gk" class="grow" min="1500" max="20000" step="50" inputmode="numeric"></div>
+ <div class="gchips" id="gchips"><button type="button" id="glast" hidden></button><button type="button" data-k="2700">2700</button><button type="button" data-k="3200">3200</button><button type="button" data-k="4300">4300</button><button type="button" data-k="5600">5600</button><button type="button" data-k="6500">6500</button></div>
+ <div class="row"><label for="gt">Obiettivo</label><select id="gt" class="grow"></select></div>
+ <div class="row" id="gmanrow" hidden><label for="gm">CCT desiderata (K)</label><input type="number" id="gm" class="grow" min="1500" max="40000" step="50" inputmode="numeric"></div>
+ <div class="note" id="gnow" style="margin:0" role="status"></div>
+ <div id="gres"></div>
+ <details class="xpre"><summary>Libreria gelatine</summary><div id="glib" style="margin-top:8px"></div></details>
+ <p class="note" style="margin:0">Valori nominali dalle schede Lee (Conversion filters) e Rosco (Cinegel), riferiti a una sorgente a 3200 K: con altre luci il risultato cambia di poco. Verifica sempre sulla scheda del produttore e con una prova. I gel di colore correggono il rapporto blu-arancio, non il verde.</p>
+</div></dialog>
 <dialog id="lib" class="dlg" aria-labelledby="libh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="libh" style="margin:0">Libreria</h2><button type="button" id="lclose" aria-label="Chiudi">✕</button></div>
  <div id="lcrumb"></div>
  <div class="row"><button type="button" id="lnf">Nuova cartella</button><button type="button" id="lnp">Salva luogo</button><button type="button" id="lnr">Salva lettura</button><button type="button" id="lim">Importa</button></div>
@@ -421,6 +437,7 @@ function lensOf(X){if(X.lens==='custom')return{id:'custom',n:'Personalizzata',..
 
 // Libreria (cartelle, luoghi, letture), taratura e condivisione
 const ICN={f:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>',p:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.500-6-10a6 6 0 0 1 12 0c0 4.500-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>',r:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg>'};
+const lastSet=(K,lux)=>{try{localStorage.setItem('ksun-last',JSON.stringify({K:Math.round(K),lux:lux||0,t:Date.now()}))}catch(e){}},lastGet=()=>{try{const j=JSON.parse(localStorage.getItem('ksun-last'));return j&&j.K>=1000?j:null}catch(e){return null}};
 const LK='ksun-lib',SRCN={sun:'Sole diretto',sky:'Cielo',comb:'Combinata',moon:'Luna al suolo'};
 let LIB={nodes:[],cal:{on:true,scope:''}};
 try{const j=JSON.parse(localStorage.getItem(LK));if(j&&Array.isArray(j.nodes))LIB=Object.assign(LIB,j)}catch(e){}
@@ -523,7 +540,7 @@ function libInit(){
   if(!(K>=1000&&K<=40000)&&!(Lx>0)){msg.textContent='Inserisci i kelvin misurati (1000–40000) e/o i lux.';return}
   const note=L$('cnote').value.trim().slice(0,80);
   LIB.nodes.push({id:uid(),t:'r',name:(note||`${S.name} ${SRCN[s]} ${String(Math.floor(S.min/60)).padStart(2,'0')}:${String(S.min%60).padStart(2,'0')}`).slice(0,60),parent:L$('cfold').value,src:s,Km:K>=1000?Math.round(K):undefined,Lm:Lx>0?Lx:undefined,rawK:Math.round(m.K),rawL:+m.lux.toPrecision(4),cal:true,note,...snap()});
-  L$('cval').value='';L$('clux').value='';L$('cnote').value='';msg.textContent='Lettura aggiunta: il modello si è corretto.';calApply()};
+  if(K>=1000)lastSet(K,Lx);L$('cval').value='';L$('clux').value='';L$('cnote').value='';msg.textContent='Lettura aggiunta: il modello si è corretto.';calApply()};
  L$('con').onchange=e=>{LIB.cal.on=e.target.checked;calApply()};L$('cscope').onchange=e=>{LIB.cal.scope=e.target.value;calApply()};
  L$('clist').onchange=e=>{const id=e.target.dataset&&e.target.dataset.c,n=id&&nd(id);if(n){n.cal=e.target.checked;calApply()}};
  L$('creset').onclick=()=>{if(L$('creset').dataset.s!=='1'){L$('creset').dataset.s='1';L$('creset').textContent='Confermi? Elimina tutte le letture con misura';setTimeout(()=>{L$('creset').dataset.s='';L$('creset').textContent='Azzera taratura'},4000);return}
@@ -548,7 +565,7 @@ async function vStart(){vStop();V.m=V.k=null;V.frozen=false;L$('vfz').textConten
   V.st=st;const tr=st.getVideoTracks()[0];let lock='';try{const cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.whiteBalanceMode&&cp.whiteBalanceMode.includes('manual')){await tr.applyConstraints({advanced:[{whiteBalanceMode:'manual'}]});lock='Bilanciamento del bianco bloccato.'}else lock='Questo telefono non permette di bloccare il bilanciamento del bianco: la misura è molto approssimata.'}catch(e){lock='Bilanciamento del bianco non bloccabile: la misura è molto approssimata.'}
   L$('vlock').textContent=lock;const v=L$('vv');v.srcObject=st;await v.play().catch(()=>{});V.t=setInterval(vTick,200)}
  catch(e){L$('vmsg').textContent=e&&e.name==='NotAllowedError'?'Permesso negato: abilita la fotocamera per questo sito nelle impostazioni del browser.':'Fotocamera non disponibile ('+(e&&e.name||'errore')+').'}}
-function vidInit(){const d=dlgInit('vid','vopen','vclose',()=>{setTimeout(vStart,0)});d.addEventListener('close',vStop);
+function vidInit(){L$('vgel').onclick=()=>{if(!V.k){L$('vmsg').textContent='Nessun valore da usare.';return}lastSet(V.k);L$('vid').close();L$('gopen').click();L$('gk').value=Math.round(V.k/50)*50;gelCalc()};const d=dlgInit('vid','vopen','vclose',()=>{setTimeout(vStart,0)});d.addEventListener('close',vStop);
  L$('vfz').onclick=()=>{V.frozen=!V.frozen;L$('vfz').textContent=V.frozen?'Riprendi':'Blocca'};
  L$('vuse').onclick=()=>{if(!V.k){L$('vmsg').textContent='Nessun valore da usare.';return}const k=Math.round(V.k/50)*50;d.close();L$('copen').click();L$('cval').value=k;L$('cmsg').textContent='Valore dalla fotocamera: controllalo, vale meno di un cromametro.'}}
 
@@ -658,6 +675,68 @@ function arInit(){AR.ui=Object.assign({d:0,c:1},arUI());AR.dOpen=AR.ui.d?1:0;
  L$('aral').onclick=()=>{if(!AR.B||!AR.cur){AR.msg='Sensori non pronti.';return}const cam=arCam(),c=AR.cur;if(c.alt<-.833){AR.msg='Sole sotto l’orizzonte: riprova di giorno.';return}
   let e=c.az-(cam.az-AR.off);e=((e+540)%360)-180;AR.off=e;try{localStorage.setItem('ksun-aroff',e.toFixed(1))}catch(x){}AR.msg='Allineato al sole.';setTimeout(()=>{AR.msg=''},2500)};
  L$('arrst').onclick=()=>{AR.iosOff=undefined;AR.iosLock=false;AR.sx=AR.sy=AR.ns=0;AR.off=0;try{localStorage.setItem('ksun-aroff','0')}catch(x){}AR.msg='Correzione azzerata.';setTimeout(()=>{AR.msg=''},2500)}}
+
+// Gelatine Lee e Rosco: mired necessari e scelta consigliata
+// Dati nominali dalle schede pubblicate: Lee Filters (Conversion filters) e Rosco (Cinegel Quick Reference Guide).
+const GEL={Lee:[
+ ['200','Doppio CTB','B',-274,16.2],['201','Full CTB','B',-137,34.0],['281','3/4 CTB','B',-112,45.5],['202','1/2 CTB','B',-78,54.9],['203','1/4 CTB','B',-35,69.2],['218','1/8 CTB','B',-18,81.3],
+ ['204','Full CTO','O',159,55.4],['285','3/4 CTO','O',124,61.3],['205','1/2 CTO','O',109,70.8],['206','1/4 CTO','O',64,79.1],['223','1/8 CTO','O',26,85.2],
+ ['441','Full CT Straw','S',160,57.3],['442','1/2 CT Straw','S',81,71.2],['443','1/4 CT Straw','S',42,79.8],['444','1/8 CT Straw','S',20,83.1],
+ ['207','Full CTO + ND 0.3','O',159,32.5,1],['208','Full CTO + ND 0.6','O',159,15.6,1]],
+ Rosco:[
+ ['3220','Doppio Blue','B',-260,10],['3202','Full Blue','B',-131,36],['3203','3/4 Blue','B',-100,41],['3204','1/2 Blue','B',-68,52],['3206','1/3 Blue','B',-49,64],['3208','1/4 Blue','B',-30,74],['3216','1/8 Blue','B',-12,81],
+ ['3420','Doppio CTO','O',320,23],['3407','Full CTO','O',167,47],['3411','3/4 CTO','O',131,58],['3401','Sun 85','O',131,58],['3408','1/2 CTO','O',81,73],['3409','1/4 CTO','O',42,81],['3410','1/8 CTO','O',20,92],
+ ['3441','Full Straw','S',160,50],['3442','1/2 Straw','S',81,73],['3443','1/4 Straw','S',42,81],['3444','1/8 Straw','S',20,92],
+ ['3405','Sun 85 + ND 0.3','O',131,33,1],['3406','Sun 85 + ND 0.6','O',131,17,1]]};
+const GG={};for(const b in GEL)GEL[b]=GEL[b].map(a=>({b,n:a[0],nm:a[1],f:a[2],m:a[3],t:a[4],nd:a[5]||0}));
+const GT={sun:'Sole diretto',sky:'Cielo',comb:'Combinata',moon:'Luna al suolo',man:'Altra CCT'};
+const gM=k=>1e6/k,gF=(v,d=1)=>v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d}),gS=m=>(m>0?'+':m<0?'−':'')+Math.abs(Math.round(m));
+const gStop=t=>Math.log2(100/t);
+function tgtNow(src){if(src==='man'){const k=+L$('gm').value;return k>=1500&&k<=40000?{K:k}:null}
+ if(src==='moon'){const w=skyAt(utc(S.y,S.m,S.d,S.min),false),l=moonLight(moonAt(S.min),w.haze,w.c,w.v);return l?{K:l.ground}:null}
+ const o=at(S.min)[src];return o?{K:o.K}:null}
+function gCands(brand,delta){const out=[],fams=delta<0?['B']:['O','S'];
+ for(const f of fams){const L=GEL[brand].filter(g=>g.f===f&&!g.nd);
+  for(let i=0;i<L.length;i++){out.push({g:[L[i]],sum:L[i].m,T:L[i].t/100});for(let j=i;j<L.length;j++)out.push({g:[L[i],L[j]],sum:L[i].m+L[j].m,T:L[i].t/100*L[j].t/100})}}
+ out.forEach(c=>{c.res=Math.abs(delta-c.sum);c.st=-Math.log2(c.T);c.score=c.res+10*c.st+5*(c.g.length-1)});return out}
+function gName(c){const q=c.g.map(g=>g.n),nm=c.g.map(g=>g.nm);if(c.g.length===2&&q[0]===q[1])return`2 × ${q[0]} <small>(2 × ${nm[0]})</small>`;return q.join(' + ')+` <small>(${nm.join(' + ')})</small>`}
+function gCard(brand,ks,delta,c,tag){const kr=1e6/(gM(ks)+c.sum),d=kr-1e6/(gM(ks)+delta);return`<div class="gcard"><div class="gh"><b>${brand}</b><span>${tag}</span></div><div class="gbig">${gName(c)}</div><div class="gl">Somma ${gS(c.sum)} mired · luce risultante <b>${f0(Math.round(kr/10)*10)} K</b> (${Math.abs(d)<5?'in linea':gS(Math.round(d/10)*10)+' K dal bersaglio'})</div><div class="gl">Perdita ${gF(c.st)} stop (trasmissione ${gF(c.T*100,0)}%). Compensa aprendo di ${gF(c.st)} stop o alzando ISO/luce.</div></div>`}
+function gelCalc(){const ks=+L$('gk').value,src=L$('gt').value;L$('gmanrow').hidden=src!=='man';const out=L$('gres'),now=L$('gnow');
+ try{localStorage.setItem('ksun-gel',JSON.stringify({k:ks,t:src,m:+L$('gm').value}))}catch(e){}
+ if(!(ks>=1500&&ks<=20000)){now.textContent='Inserisci la CCT della luce di partenza (1500–20000 K).';out.textContent='';return}
+ const t=tgtNow(src);if(!t){now.textContent=src==='man'?'Inserisci la CCT desiderata.':`${GT[src]} non disponibile in questo momento (${S.name}, ${hm(S.min)}): cambia ora o obiettivo.`;out.textContent='';return}
+ now.textContent=src==='man'?`Obiettivo: ${f0(t.K)} K`:`${GT[src]} adesso: ${fK(t.K)} · ${S.name} · ${String(S.d).padStart(2,'0')}/${String(S.m).padStart(2,'0')} ${hm(S.min)}${CAL.on&&CAL.off[src]?' · con taratura':''}`;
+ const delta=gM(t.K)-gM(ks);let h=`<div class="gsum"><div class="gbig">${gS(delta)} mired</div><div>${gM(ks).toFixed(0)} mired (${f0(ks)} K) → ${gM(t.K).toFixed(0)} mired (${fK(t.K)}): ${Math.abs(delta)<6?'nessuna gelatina necessaria':delta<0?'serve un CTB (raffredda, alza i kelvin)':'serve un CTO (scalda, abbassa i kelvin)'}.</div></div>`;
+ if(Math.abs(delta)>=6)for(const b of Object.keys(GEL)){const c=gCands(b,delta);if(!c.length)continue;const best=c.slice().sort((x,y)=>x.score-y.score)[0],prec=c.slice().sort((x,y)=>x.res-y.res||x.st-y.st)[0];h+=gCard(b,ks,delta,best,'Consigliata');if(prec!==best&&prec.res+3<best.res)h+=gCard(b,ks,delta,prec,'Più precisa')}
+ out.innerHTML=h;gelLib()}
+let gTab='Lee',gSel=null;
+function gelLib(){const L=L$('glib'),ks=+L$('gk').value,t=tgtNow(L$('gt').value);let h='<div class="gtabs">'+Object.keys(GEL).map(b=>`<button type="button" data-b="${b}" aria-pressed="${b===gTab}">${b}</button>`).join('')+'</div><div class="gscroll"><table class="gtab"><tr><th>N°</th><th>Nome</th><th>Mired</th><th>T %</th><th>Stop</th></tr>';
+ const fn={B:'Blu (CTB)',O:'Arancio (CTO)',S:'Paglierino (CTS)'};let last='';
+ GEL[gTab].forEach(g=>{if(g.f!==last){last=g.f;h+=`<tr class="gf"><td colspan="5">${fn[g.f]}</td></tr>`}h+=`<tr data-n="${g.n}"${gSel===g.b+g.n?' class="sel"':''}><td>${g.n}</td><td>${g.nm}</td><td>${gS(g.m)}</td><td>${gF(g.t,g.t<10?1:0)}</td><td>${gF(gStop(g.t))}</td></tr>`});
+ h+='</table></div>';let tst='';if(gSel&&ks>=1500){const g=GEL[gSel.slice(0,gSel.search(/\d/))].find(x=>x.b+x.n===gSel);if(g){const kr=1e6/(gM(ks)+g.m);tst=`<div class="gl"><b>${g.b} ${g.n}</b> su ${f0(ks)} K → <b>${f0(Math.round(kr/10)*10)} K</b>${t?` (obiettivo ${fK(t.K)})`:''}, perdita ${gF(gStop(g.t))} stop.</div>`}}
+ L.innerHTML=h+tst}
+function gelLast(){const b=L$('glast'),j=lastGet();b.hidden=!j;if(j)b.textContent='Ultima lettura: '+f0(j.K)+' K'}
+function gelInit(){L$('glast').onclick=()=>{const j=lastGet();if(j){L$('gk').value=Math.round(j.K/50)*50;gelCalc()}};const d=dlgInit('gel','gopen','gclose',()=>{try{const j=JSON.parse(localStorage.getItem('ksun-gel'));if(j){if(j.k)L$('gk').value=j.k;if(j.t&&GT[j.t])L$('gt').value=j.t;if(j.m)L$('gm').value=j.m}}catch(e){}gelLast();gelCalc()});
+ L$('gt').innerHTML=Object.keys(GT).map(k=>`<option value="${k}">${GT[k]}</option>`).join('');L$('gt').value='comb';if(!L$('gk').value)L$('gk').value=3200;
+ L$('gk').oninput=gelCalc;L$('gm').oninput=gelCalc;L$('gt').onchange=gelCalc;
+ L$('gchips').querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{L$('gk').value=b.dataset.k;gelCalc()});
+ L$('glib').onclick=e=>{const b=e.target.closest('button[data-b]');if(b){gTab=b.dataset.b;gSel=null;gelLib();return}const r=e.target.closest('tr[data-n]');if(r){gSel=gTab+r.dataset.n;gelLib()}}}
+
+// Lettura dei valori da una foto del display di un termocolorimetro (OCR nel browser)
+const OCR_SRC='https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js';
+function ocrLoad(){return new Promise((res,rej)=>{if(window.Tesseract)return res();const s=document.createElement('script');s.src=OCR_SRC;s.onload=()=>window.Tesseract?res():rej(new Error('x'));s.onerror=()=>rej(new Error('x'));document.head.appendChild(s)})}
+function ocrNums(text){const out=[],seen=new Set();(String(text).match(/\d+(?:[.,]\d+)?/g)||[]).forEach(t=>{if(t.length>8)return;let v;if(/^\d{1,3}[.,]\d{3}$/.test(t))v=+t.replace(/[.,]/,'');else v=+t.replace(',','.');if(!isFinite(v)||v<=0||seen.has(v))return;seen.add(v);out.push(v)});return out.slice(0,10)}
+function ocrPrep(img,inv){const M=1600,k=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*k),h=Math.round(img.naturalHeight*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,w,h);const d=x.getImageData(0,0,w,h),p=d.data;let lo=255,hi=0;const g=new Uint8Array(w*h);for(let i=0,j=0;i<p.length;i+=4,j++){const v=.299*p[i]+.587*p[i+1]+.114*p[i+2];g[j]=v;if(v<lo)lo=v;if(v>hi)hi=v}const r=Math.max(1,hi-lo);for(let i=0,j=0;i<p.length;i+=4,j++){let v=(g[j]-lo)/r*255;if(inv)v=255-v;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0);return c}
+async function ocrRun(file){const st=L$('cstat'),tk=L$('ctok');tk.textContent='';L$('cphoto').hidden=false;
+ const url=URL.createObjectURL(file),img=L$('cimg');img.src=url;await new Promise(r=>{img.onload=r;img.onerror=r});
+ st.textContent='Carico il lettore di testo (circa 2 MB, solo la prima volta)…';
+ let worker;try{await ocrLoad();worker=await Tesseract.createWorker('eng');await worker.setParameters({tessedit_char_whitelist:'0123456789.,KkLlUuXxFfCcEe /',tessedit_pageseg_mode:'11'});
+  st.textContent='Leggo il display…';let txt='';for(const inv of[false,true]){const r=await worker.recognize(ocrPrep(img,inv));txt+='\n'+r.data.text}
+  const nums=ocrNums(txt);st.textContent=nums.length?'Numeri trovati: toccane uno per usarlo. Controlla sempre con la foto: i display a segmenti si leggono male.':'Nessun numero riconosciuto. Prova con più luce, il display dritto e ben inquadrato, oppure scrivi i valori a mano guardando la foto.';
+  nums.forEach(v=>{const row=document.createElement('div');row.className='row';const n=document.createElement('b');n.className='grow';n.textContent=String(v).replace('.',',');const a=document.createElement('button');a.type='button';a.textContent='Kelvin';a.onclick=()=>{L$('cval').value=v;L$('cmsg').textContent='Kelvin impostati da foto: controlla.'};const b=document.createElement('button');b.type='button';b.textContent='Lux';b.onclick=()=>{L$('clux').value=v;L$('cmsg').textContent='Lux impostati da foto: controlla.'};row.append(n,a,b);tk.appendChild(row)})}
+ catch(e){st.textContent='Lettura automatica non disponibile (serve la connessione la prima volta). Guarda la foto e scrivi i valori a mano.'}
+ finally{try{worker&&await worker.terminate()}catch(e){}}}
+function ocrInit(){L$('cphotob').onclick=()=>L$('cfile').click();L$('cfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)ocrRun(f)}}
 
 // Esposimetro: formula della luce incidente N²/t = E·S/C
 const XC=250;
@@ -926,7 +1005,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.c
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;refresh()});
 ['oh','ohu'].forEach(i=>$(i).oninput=()=>{try{localStorage.setItem('ksun-oh',JSON.stringify([$('oh').value,$('ohu').value]))}catch(e){}now()});
 try{const o=JSON.parse(localStorage.getItem('ksun-oh'));if(o){$('oh').value=o[0];$('ohu').value=o[1]}}catch(e){}
-expInit();libInit();vidInit();fbInit();arInit();refreshDay();
+expInit();libInit();vidInit();fbInit();arInit();gelInit();ocrInit();refreshDay();
 
 
 // schermo intero
