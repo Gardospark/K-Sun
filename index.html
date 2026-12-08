@@ -103,7 +103,7 @@ dialog#ar button{background:#0d1216d9;color:#fff;border:1px solid #ffffff55;font
 .artw{height:158px;overflow:auto;overscroll-behavior:contain}#artab th,#artab td{display:table-cell!important;padding:1px 0}#artab{width:100%;border-collapse:collapse;font-size:11px}#artab th{color:#9fb0bd;font-weight:500;text-align:right;padding:2px 0;border-bottom:1px solid #ffffff33}#artab td{text-align:right;padding:1px 0}#artab th:first-child,#artab td:first-child{text-align:left}#artab tr.now td{color:var(--sun);font-weight:700}
 .arbot{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000d 18px);padding-bottom:env(safe-area-inset-bottom,0px)}.arbot>button{padding:6px calc(14px + env(safe-area-inset-right,0px)) 6px calc(14px + env(safe-area-inset-left,0px))}
 .arctl{display:grid;gap:6px;padding:0 calc(14px + env(safe-area-inset-right,0px)) 10px calc(14px + env(safe-area-inset-left,0px));font-size:12px}.arbot.shut .arctl{display:none}
-.arr{display:grid;grid-template-columns:84px 1fr 54px;gap:8px;align-items:center}.arr output{font:12px var(--mono);text-align:right}.arr.b{display:flex;gap:6px;flex-wrap:wrap}.arr.b button{min-height:34px;padding:4px 10px}
+.arr{display:grid;grid-template-columns:84px 1fr 54px;gap:8px;align-items:center}.arr output{font:12px var(--mono);text-align:right}.arfs{font:12px var(--mono);align-self:center}.arr.b{display:flex;gap:6px;flex-wrap:wrap}.arr.b button{min-height:34px;padding:4px 10px}
 #lcrumb{display:flex;flex-wrap:wrap;gap:4px}
 .crow small{display:block;color:var(--mut)}.crow label{display:flex;gap:8px;align-items:flex-start}
 textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 10px}
@@ -207,7 +207,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 08-12-F</p>
+<p class="note" id="ver">K-Sun versione 08-12-G</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
@@ -266,14 +266,14 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 <dialog id="ar" aria-label="Sun path con la fotocamera"><video id="arv" playsinline muted></video><canvas id="arc"></canvas>
  <div class="artop"><div class="artl"><span id="artx">---°  +00°</span><span id="armsg"></span></div><button type="button" id="arclose" aria-label="Chiudi">✕</button></div>
  <div class="arpanel" id="arpanel"><button type="button" id="artgd" aria-expanded="true" aria-controls="arbody"><span id="arsum">Sole</span><svg class="ic ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-  <div class="arbody" id="arbody"><div id="arinfo"></div><div class="artw"><table id="artab"></table></div></div></div>
+  <div class="arbody" id="arbody"><div id="arinfo"></div></div></div>
  <div class="arbot" id="arbot"><button type="button" id="artgc" aria-expanded="true" aria-controls="arctl"><span id="arrd">--:--</span><span>Controlli</span><svg class="ic ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="arctl" id="arctl">
    <div class="arr"><label for="art">Ora</label><input type="range" id="art" min="0" max="1435" step="5"><output id="arhh">--:--</output></div>
    <div class="arr"><label for="arday">Giorno</label><input type="range" id="arday" min="1" max="365" step="1"><output id="ardd">--</output></div>
-   <div class="arr"><label for="arfov">Campo visivo</label><input type="range" id="arfov" min="35" max="90" step="1"><output id="arfo">63°</output></div>
-   <div class="arr b"><button type="button" id="arfm" aria-label="Riduci campo visivo">−</button><button type="button" id="arfp" aria-label="Aumenta campo visivo">+</button><button type="button" id="arnow">Adesso</button><button type="button" id="aral">Allinea al sole</button><button type="button" id="arrst">Azzera</button></div>
-   <div class="note" style="margin:0;font-size:11px">Il campo visivo regola solo il disegno, non lo zoom della fotocamera.</div></div></div></dialog>
+   <div class="arr"><label for="arfov">Campo visivo</label><input type="range" id="arfov" min="1" max="8" step="0.1"><output id="arfo">63°</output></div>
+   <div class="arr b"><button type="button" id="arfm" aria-label="Riduci scala del disegno">Scala −</button><output id="arfs" class="arfs">63°</output><button type="button" id="arfp" aria-label="Aumenta scala del disegno">Scala +</button><button type="button" id="arnow">Adesso</button><button type="button" id="aral">Allinea al sole</button><button type="button" id="arrst">Azzera</button></div>
+   <div class="note" style="margin:0;font-size:11px">Il campo visivo zooma la fotocamera e il disegno insieme. “Scala” corregge solo il disegno se non combacia con l’immagine.</div></div></div></dialog>
 <dialog id="lib" class="dlg" aria-labelledby="libh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="libh" style="margin:0">Libreria</h2><button type="button" id="lclose" aria-label="Chiudi">✕</button></div>
  <div id="lcrumb"></div>
  <div class="row"><button type="button" id="lnf">Nuova cartella</button><button type="button" id="lnp">Salva luogo</button><button type="button" id="lnr">Salva lettura</button><button type="button" id="lim">Importa</button></div>
@@ -566,18 +566,20 @@ function fbInit(){const d=dlgInit('fbd','fb','fbclose',()=>{L$('fbmsg').textCont
  L$('fbcopy').onclick=async()=>{if(!L$('fbm').value.trim()){L$('fbmsg').textContent='Scrivi prima il messaggio.';return}try{await navigator.clipboard.writeText(fbText());L$('fbmsg').textContent='Testo copiato: incollalo in una mail.'}catch(e){L$('fbmsg').textContent='Copia non permessa qui.'}}}
 
 // Sun path in realtà aumentata: fotocamera + sensori di orientamento
-const AR={st:null,raf:0,tgt:null,abs:false,fov:63,off:0,key:'',sol:[],moon:[],cur:null,mn:null,tick:0,w:0,h:0,f:1,B:null,msg:''};
-try{AR.fov=+localStorage.getItem('ksun-arfov')||63;AR.off=+localStorage.getItem('ksun-aroff')||0}catch(e){}
+const AR={zoom:1,zeff:1,st:null,raf:0,tgt:null,abs:false,fov:63,off:0,key:'',sol:[],moon:[],cur:null,mn:null,tick:0,w:0,h:0,f:1,B:null,msg:''};
+try{AR.zoom=Math.max(1,Math.min(8,+localStorage.getItem('ksun-arzoom')||1));AR.fov=+localStorage.getItem('ksun-arfov')||63;AR.off=+localStorage.getItem('ksun-aroff')||0}catch(e){}
 const arDot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],arMM=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j])),arMV=(M,v)=>M.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]);
 const arNorm=v=>{const n=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/n,v[1]/n,v[2]/n]};
 function arOri(e){if(e.alpha==null)return;if(e.type==='deviceorientationabsolute')AR.abs=true;else if(AR.abs)return;
- AR.tgt={a:e.alpha||0,b:e.beta||0,g:e.gamma||0};AR.hdg=typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0?e.webkitCompassHeading:null}
+ AR.tgt={a:e.alpha||0,b:e.beta||0,g:e.gamma||0};if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0){AR.hdg=e.webkitCompassHeading;AR.hdgNew=true}}
 function arBasisOf(a,b,g,th){a*=D2R;b*=D2R;g*=D2R;th*=D2R;const c=Math.cos,s=Math.sin;
  const Rz=[[c(a),-s(a),0],[s(a),c(a),0],[0,0,1]],Rx=[[1,0,0],[0,c(b),-s(b)],[0,s(b),c(b)]],Ry=[[c(g),0,s(g)],[0,1,0],[-s(g),0,c(g)]],R=arMM(arMM(Rz,Rx),Ry);
  return{r:arMV(R,[c(th),-s(th),0]),u:arMV(R,[s(th),c(th),0]),d:arMV(R,[0,0,-1])}}
-function arUpdBasis(){if(!AR.tgt)return;const th=(screen.orientation&&screen.orientation.angle)||window.orientation||0;let n=arBasisOf(AR.tgt.a,AR.tgt.b,AR.tgt.g,th);
- if(AR.hdg!==null&&!AR.abs&&Math.abs(AR.tgt.b-90)<40){const az=Math.atan2(n.d[0],n.d[1])/D2R;let er=((AR.hdg-az+540)%360)-180;AR.iosOff=AR.iosOff===undefined?er:AR.iosOff+er*.04}
- if(AR.iosOff!==undefined&&!AR.abs)n=arBasisOf(AR.tgt.a-AR.iosOff,AR.tgt.b,AR.tgt.g,th);
+function arUpdBasis(){if(!AR.tgt)return;const th=(screen.orientation&&screen.orientation.angle)||window.orientation||0,T=AR.tgt;let n=arBasisOf(T.a,T.b,T.g,th);
+ if(AR.hdg!==null&&AR.hdgNew&&!AR.abs&&!AR.iosLock&&Math.abs(T.b-90)<35&&Math.abs(T.g)<35){AR.hdgNew=false;const az=Math.atan2(n.d[0],n.d[1])/D2R,er=(AR.hdg-az)*D2R;AR.sx+=Math.sin(er);AR.sy+=Math.cos(er);AR.ns++;
+  if(AR.ns>=5)AR.iosOff=Math.atan2(AR.sx,AR.sy)/D2R;AR.msg=AR.iosLock?AR.msg:'Calibro la bussola: tieni il telefono dritto…';
+  if(AR.ns>=30){const R=Math.hypot(AR.sx,AR.sy)/AR.ns;if(R>.9||AR.ns>=150){AR.iosLock=true;AR.msg=R>.9?'Bussola calibrata.':'Bussola poco stabile: usa “Allinea al sole”.';setTimeout(()=>{if(/ussola/.test(AR.msg))AR.msg=''},3000)}}}
+ if(AR.iosOff!==undefined&&!AR.abs)n=arBasisOf(T.a-AR.iosOff,T.b,T.g,th);
  if(!AR.B){AR.B=n;return}const k=.25,m=(o,v)=>arNorm(o.map((x,i)=>x+(v[i]-x)*k));AR.B={r:m(AR.B.r,n.r),u:m(AR.B.u,n.u),d:m(AR.B.d,n.d)}}
 function arProj(az,alt){const B=AR.B,ca=Math.cos(alt*D2R),az2=(az-AR.off)*D2R,t=[Math.sin(az2)*ca,Math.cos(az2)*ca,Math.sin(alt*D2R)],z=arDot(t,B.d);if(z<=.05)return null;
  return[AR.w/2+AR.f*arDot(t,B.r)/z,AR.h/2-AR.f*arDot(t,B.u)/z]}
@@ -593,14 +595,13 @@ function arPanel(key){const c=AR.cur,e=typeof EV!=='undefined'?EV:{},t=v=>v===un
  const sum=`Sole ${arA(c.alt)} · ${arR(c.comb)}`;if(L$('arsum').textContent!==sum)L$('arsum').textContent=sum;
  const hh=Math.floor(S.min/60),tk=key+'|'+hh+'|'+Math.round(S.min/5)+'|'+AR.dOpen;if(tk===arTK)return;arTK=tk;
  L$('arinfo').innerHTML=`<div class="g2"><span>Alba</span><b>${t(e.rise)}</b><span>Tramonto</span><b>${t(e.set)}</b><span>Culmine</span><b>${t(e.noon)} · ${arA(e.max||0)}</b><span>Azimut</span><b>${Math.round(c.az)}°</b><span>Altezza</span><b>${arA(c.alt)}</b><span>Sole</span><b>${arR(c.sun)}</b><span>Cielo</span><b>${arR(c.sky)}</b><span>Combinata</span><b>${arR(c.comb)}</b><span>Lux</span><b>${c.comb?(c.comb.lux>=10?f0(c.comb.lux):c.comb.lux.toFixed(2).replace('.',',')):'—'}</b></div>`;
- let r='<tr><th>Ora</th><th>Alt</th><th>Sole</th><th>Cielo</th><th>Comb.</th></tr>';DAY.forEach(s=>{if(s.t%60||s.t>=1440||s.alt<-.8)return;r+=`<tr${s.t/60===hh?' class="now"':''}><td>${s.t/60}</td><td>${Math.round(s.alt)}°</td><td>${arR(s.sun)}</td><td>${arR(s.sky)}</td><td>${arR(s.comb)}</td></tr>`});
- L$('artab').innerHTML=r;
+
  const dt=new Date(Date.UTC(S.y,S.m-1,S.d)).toLocaleDateString('it-IT',{day:'numeric',month:'short',timeZone:'UTC'});L$('arhh').textContent=hm(S.min);L$('ardd').textContent=dt;L$('art').value=S.min;L$('arday').max=new Date(Date.UTC(S.y,1,29)).getUTCMonth()===1?366:365;L$('arday').value=doy();L$('arrd').textContent=hm(S.min)+' · '+dt}
 function arLine(ctx,pts,st,w,dash){ctx.beginPath();let on=false;for(const p of pts){const q=p&&arProj(p[0],p[1]);if(!q||Math.abs(q[0])>6e3||Math.abs(q[1])>6e3){on=false;continue}on?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);on=true}ctx.strokeStyle=st;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([])}
 function arPill(ctx,x,y,txt,col){ctx.font='600 13px ui-monospace,Menlo,monospace';const w=ctx.measureText(txt).width+10;ctx.fillStyle='rgba(8,12,16,.72)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y-11,w,22,6):ctx.rect(x-w/2,y-11,w,22);ctx.fill();ctx.fillStyle=col||'#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x,y+1)}
 function arDraw(){AR.raf=requestAnimationFrame(arDraw);const cv=L$('arc'),ctx=cv.getContext('2d'),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
- ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);AR.w=W;AR.h=H;{const v=L$('arv');let vw=v.videoWidth,vh=v.videoHeight;if(vw&&vh){if((vw>vh)!==(W>H)){const t=vw;vw=vh;vh=t}AR.f=Math.max(vw,vh)/2/Math.tan(AR.fov/2*D2R)*Math.max(W/vw,H/vh)}else AR.f=Math.max(W,H)/2/Math.tan(AR.fov/2*D2R)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);AR.w=W;AR.h=H;{const v=L$('arv');let vw=v.videoWidth,vh=v.videoHeight;if(vw&&vh){if((vw>vh)!==(W>H)){const t=vw;vw=vh;vh=t}AR.f=Math.max(vw,vh)/2/Math.tan(AR.fov/2*D2R)*Math.max(W/vw,H/vh)}else AR.f=Math.max(W,H)/2/Math.tan(AR.fov/2*D2R);AR.f*=AR.zeff}
  if(performance.now()-AR.tick>400||!AR.cur){AR.tick=performance.now();arData()}
  if(!AR.tgt){arTxt(AR.msg||'In attesa dei sensori…');return}
  arUpdBasis();if(!AR.cur)return;
@@ -626,31 +627,36 @@ function arDraw(){AR.raf=requestAnimationFrame(arDraw);const cv=L$('arc'),ctx=cv
  // mirino
  ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W/2-10,H/2);ctx.lineTo(W/2+10,H/2);ctx.moveTo(W/2,H/2-10);ctx.lineTo(W/2,H/2+10);ctx.stroke();
 }
-async function arStart(){arStop();AR.tgt=null;AR.B=null;AR.msg='';AR.key='';AR.iosOff=undefined;AR.hdg=null;arTK='';
+async function arStart(){arStop();AR.tgt=null;AR.B=null;AR.msg='';AR.key='';AR.iosOff=undefined;AR.hdg=null;AR.hdgNew=false;AR.iosLock=false;AR.sx=AR.sy=AR.ns=0;AR.trk=null;AR.hw=null;arTK='';
  // permesso sensori (iOS): va chiesto dentro il gesto dell'utente, per questo è la prima cosa
  let perm=null;try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')perm=DeviceOrientationEvent.requestPermission()}catch(e){}
  window.addEventListener('deviceorientationabsolute',arOri,true);window.addEventListener('deviceorientation',arOri,true);
  if(perm){try{if(await perm==='denied')AR.msg='Sensori di movimento negati: abilitali in Impostazioni > Safari.'}catch(e){AR.msg='Sensori di movimento non disponibili.'}}
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){AR.msg='La fotocamera funziona solo dal sito K-Sun in https (non dall’artefatto né da un file locale).'}
- else try{const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280}}});if(!L$('ar').open){st.getTracks().forEach(t=>t.stop());return}AR.st=st;const v=L$('arv');v.srcObject=st;await v.play().catch(()=>{})}
+ else try{const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280}}});if(!L$('ar').open){st.getTracks().forEach(t=>t.stop());return}AR.st=st;const v=L$('arv');v.srcObject=st;await v.play().catch(()=>{});AR.trk=st.getVideoTracks()[0];try{const cp=AR.trk.getCapabilities&&AR.trk.getCapabilities();if(cp&&cp.zoom&&cp.zoom.max>cp.zoom.min)AR.hw={min:cp.zoom.min,max:cp.zoom.max}}catch(e){}arZoom(AR.zoom)}
  catch(e){AR.msg=e&&e.name==='NotAllowedError'?'Permesso fotocamera negato: abilitalo per questo sito.':'Fotocamera non disponibile.'}
- setTimeout(()=>{if(!AR.tgt&&!AR.msg)AR.msg='Nessun dato dai sensori: serve un telefono con bussola e giroscopio.'},2500);
+ setTimeout(()=>{if(!AR.tgt&&!AR.msg)AR.msg='Nessun dato dai sensori: serve un telefono con bussola e giroscopio.';else if(AR.tgt&&!AR.abs&&AR.hdg===null&&!AR.msg)AR.msg='Bussola non disponibile: inquadra il sole e premi “Allinea al sole”.'},3000);
  cancelAnimationFrame(AR.raf);AR.raf=requestAnimationFrame(arDraw)}
 function arStop(){cancelAnimationFrame(AR.raf);window.removeEventListener('deviceorientationabsolute',arOri,true);window.removeEventListener('deviceorientation',arOri,true);if(AR.st){AR.st.getTracks().forEach(t=>t.stop());AR.st=null}const v=L$('arv');if(v)v.srcObject=null}
 function arUI(){let u={};try{u=JSON.parse(localStorage.getItem('ksun-arui'))||{}}catch(e){}return u}
 function arSetOpen(){const u=AR.ui;L$('arpanel').classList.toggle('shut',!u.d);L$('artgd').setAttribute('aria-expanded',!!u.d);L$('arbot').classList.toggle('shut',!u.c);L$('artgc').setAttribute('aria-expanded',!!u.c);AR.dOpen=u.d?1:0;arTK='';try{localStorage.setItem('ksun-arui',JSON.stringify(u))}catch(e){}}
-function arFov(v){AR.fov=Math.max(35,Math.min(90,v));L$('arfov').value=AR.fov;L$('arfo').textContent=Math.round(AR.fov)+'°';try{localStorage.setItem('ksun-arfov',AR.fov)}catch(x){}}
-function arInit(){AR.ui=Object.assign({d:1,c:1},arUI());AR.dOpen=AR.ui.d?1:0;
- const d=dlgInit('ar','aopen','arclose',()=>{arFov(AR.fov);arSetOpen();setTimeout(arStart,0)});d.addEventListener('close',arStop);d.addEventListener('cancel',arStop);
+function arShow(){const fov=2*Math.atan(Math.tan(AR.fov/2*D2R)/AR.zeff)/D2R;L$('arfo').textContent=Math.round(fov)+'°';L$('arfs').textContent=Math.round(AR.fov)+'°';L$('arfov').value=AR.zoom}
+function arZoom(z){AR.zoom=Math.max(1,Math.min(8,z));AR.zeff=AR.zoom;const v=L$('arv');
+ if(AR.hw&&AR.trk){const c=AR.hw;v.style.transform='';AR.trk.applyConstraints({advanced:[{zoom:Math.min(c.max,Math.max(c.min,AR.zoom*c.min))}]}).then(()=>{const s=AR.trk&&AR.trk.getSettings&&AR.trk.getSettings().zoom;if(s)AR.zeff=Math.max(1,s/c.min);arShow()}).catch(()=>{AR.hw=null;v.style.transform=`scale(${AR.zoom})`;AR.zeff=AR.zoom;arShow()})}
+ else v.style.transform=AR.zoom>1?`scale(${AR.zoom})`:'';
+ try{localStorage.setItem('ksun-arzoom',AR.zoom)}catch(x){}arShow()}
+function arFov(v){AR.fov=Math.max(35,Math.min(90,v));try{localStorage.setItem('ksun-arfov',AR.fov)}catch(x){}arShow()}
+function arInit(){AR.ui=Object.assign({d:0,c:1},arUI());AR.dOpen=AR.ui.d?1:0;
+ const d=dlgInit('ar','aopen','arclose',()=>{arZoom(AR.zoom);arFov(AR.fov);arSetOpen();setTimeout(arStart,0)});d.addEventListener('close',arStop);d.addEventListener('cancel',arStop);
  ['gesturestart','gesturechange','gestureend'].forEach(n=>d.addEventListener(n,e=>e.preventDefault()));d.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
  L$('artgd').onclick=()=>{AR.ui.d=AR.ui.d?0:1;arSetOpen()};L$('artgc').onclick=()=>{AR.ui.c=AR.ui.c?0:1;arSetOpen()};
  L$('art').oninput=e=>{S.min=+e.target.value;now()};
  L$('arday').oninput=e=>{const x=new Date(Date.UTC(S.y,0,+e.target.value));setDate(S.y,x.getUTCMonth()+1,x.getUTCDate());refresh(false);AR.key=''};
  L$('arnow').onclick=()=>{goLive();refresh();AR.key=''};
- L$('arfov').oninput=e=>arFov(+e.target.value);L$('arfm').onclick=()=>arFov(AR.fov-1);L$('arfp').onclick=()=>arFov(AR.fov+1);
+ L$('arfov').oninput=e=>arZoom(+e.target.value);L$('arfm').onclick=()=>arFov(AR.fov-1);L$('arfp').onclick=()=>arFov(AR.fov+1);
  L$('aral').onclick=()=>{if(!AR.B||!AR.cur){AR.msg='Sensori non pronti.';return}const cam=arCam(),c=AR.cur;if(c.alt<-.833){AR.msg='Sole sotto l’orizzonte: riprova di giorno.';return}
   let e=c.az-(cam.az-AR.off);e=((e+540)%360)-180;AR.off=e;try{localStorage.setItem('ksun-aroff',e.toFixed(1))}catch(x){}AR.msg='Allineato al sole.';setTimeout(()=>{AR.msg=''},2500)};
- L$('arrst').onclick=()=>{AR.off=0;try{localStorage.setItem('ksun-aroff','0')}catch(x){}AR.msg='Correzione azzerata.';setTimeout(()=>{AR.msg=''},2500)}}
+ L$('arrst').onclick=()=>{AR.iosOff=undefined;AR.iosLock=false;AR.sx=AR.sy=AR.ns=0;AR.off=0;try{localStorage.setItem('ksun-aroff','0')}catch(x){}AR.msg='Correzione azzerata.';setTimeout(()=>{AR.msg=''},2500)}}
 
 // Esposimetro: formula della luce incidente N²/t = E·S/C
 const XC=250;
