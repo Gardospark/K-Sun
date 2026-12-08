@@ -89,10 +89,17 @@ input[type=number]{font:16px var(--mono);color:var(--fg);background:var(--bg);bo
 #llist,#csum,#clist{margin:0;padding:0;display:grid;gap:6px;list-style:none}
 #lform{border:1px solid var(--sun);border-radius:8px;padding:10px;display:grid;gap:8px}
 .vwrap{position:relative;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:4/3;max-height:42vh}.vwrap video{width:100%;height:100%;object-fit:cover;display:block}.vbox{position:absolute;left:35%;top:35%;width:30%;height:30%;border:2px solid var(--sun);box-shadow:0 0 0 999px #0005}.vsw{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}.vk{font:700 28px var(--mono)}
+dialog#ar{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#000;color:#fff;overflow:hidden}
+dialog#ar::backdrop{background:#000}html:has(dialog#ar[open]){overflow:hidden}
+#arv,#arc{position:absolute;inset:0;width:100%;height:100%}#arv{object-fit:cover}
+.artop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) 8px calc(10px + env(safe-area-inset-left,0px));background:linear-gradient(#000a,transparent);font:12px var(--mono)}
+.arbot{position:absolute;left:0;right:0;bottom:0;display:grid;gap:8px;padding:10px calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));background:linear-gradient(transparent,#000c 30%);font-size:12px}
+.arbot button,.artop button{background:#0d1216cc;color:#fff;border:1px solid #ffffff55}
+.domew{position:relative}.arb{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px auto 0;min-height:32px;padding:4px 14px;border-radius:999px;font-size:12px;font-weight:600;background:#0d1216cc;white-space:nowrap}.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.arb .ic{width:20px;height:20px}
 #lcrumb{display:flex;flex-wrap:wrap;gap:4px}
 .crow small{display:block;color:var(--mut)}.crow label{display:flex;gap:8px;align-items:flex-start}
 textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 10px}
-#xopen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+#bar svg,#xopen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
 .wrap{padding-bottom:80px}
 dialog.dlg{box-sizing:border-box;width:min(460px,calc(100% - 20px));max-height:calc(100% - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;padding:0 14px 14px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px}
 dialog.dlg::backdrop{background:#000b}
@@ -120,8 +127,8 @@ dialog#exp>.col{grid-template-columns:repeat(2,minmax(0,1fr))}
 dialog#exp .xhead,dialog#exp .xout,dialog#exp .note,dialog#exp [role=group],dialog#exp #xr-ang{grid-column:1/-1}
 }
 .hr{display:flex;align-items:center;gap:10px;min-width:0}
-#fs{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}
-#fs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fb,#fs{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}
+#fb svg,#fs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html{scrollbar-gutter:stable;overflow-anchor:none}
 .hero{contain:layout}.hero .sun,.hero .read{contain:layout paint}
 .read .k{white-space:nowrap}.read small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.5em}
@@ -139,8 +146,8 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 .hero .read small+small{display:none!important}
 .vw{position:absolute;top:5px;left:5px;z-index:2;display:flex;gap:3px}
 .vw button{min-height:0;padding:3px 7px;font-size:11px;border-radius:999px;background:#0d1216cc}
-#shtxt{text-align:center;font:11px/1.4 var(--mono);color:var(--mut);margin-top:6px}#shtxt b{color:var(--fg);font-size:14px}
-.oh{position:absolute;left:5px;right:5px;bottom:4px;z-index:2;display:flex;gap:4px;align-items:center;font-size:11px;color:var(--mut)}
+#shtxt{height:52px;overflow:hidden;text-align:center;font:10px/1.5 var(--mono);color:var(--mut);margin-top:6px;white-space:nowrap}#shtxt b{color:var(--fg)}
+.oh{position:static;height:26px;justify-content:center;display:flex;gap:4px;align-items:center;font-size:11px;color:var(--mut)}
 .oh input{width:4.5em;min-height:0;padding:3px 5px;font:12px var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px}
 .oh select{min-height:0;padding:2px 3px;font-size:12px}
 .hero .sun{overflow:visible}
@@ -149,7 +156,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <div class="wrap">
-<header><h1 style="text-transform:none">K-Sun</h1><div class="hr"><div id="where"></div><button type="button" id="fs" aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsp" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></header>
+<header><h1 style="text-transform:none">K-Sun</h1><div class="hr"><div id="where"></div><button type="button" id="fb" aria-label="Feedback" title="Feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button type="button" id="fs" aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsp" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></header>
 <section class="panel col" style="gap:8px" aria-label="Posizione">
  <div class="find">
   <form id="sform" class="bar" role="search">
@@ -162,7 +169,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
  <div class="note" id="msg" role="status" style="margin:0" hidden></div>
 </section>
 <div class="hero">
- <section class="panel sun"><div class="vw" role="group" aria-label="Vista"><button type="button" data-v="path" aria-pressed="true">Sun path</button><button type="button" data-v="shadow" aria-pressed="false">Ombra</button></div><div class="oh" id="ohbox" hidden><label for="oh">Altezza</label><input type="number" id="oh" min="0.01" step="any" inputmode="decimal" value="1.8"><select id="ohu" aria-label="Unità"><option value="1">m</option><option value="0.01">cm</option></select></div><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg><div id="shtxt" hidden></div><div class="phase"><svg id="mphase" viewBox="-52 -52 104 104" role="img" aria-label="Fase lunare"></svg><span id="mpct"></span></div></section>
+ <section class="panel sun"><div class="vw" role="group" aria-label="Vista"><button type="button" data-v="path" aria-pressed="true">Sun path</button><button type="button" data-v="shadow" aria-pressed="false">Ombra</button></div><div class="domew"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Percorso del sole sulla bussola"></svg></div><div id="shtxt"></div><div class="oh" id="ohbox" style="visibility:hidden"><label for="oh">Altezza</label><input type="number" id="oh" min="0.01" step="any" inputmode="decimal" value="1.8"><select id="ohu" aria-label="Unità"><option value="1">m</option><option value="0.01">cm</option></select></div><button type="button" id="aopen" class="arb" aria-haspopup="dialog" aria-label="Sun path con la fotocamera" title="Sun path con la fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><path d="M7 16q5-8 10 0"/><circle cx="12" cy="9.5" r="1.6"/></svg><span>Live view</span></button><div class="phase"><svg id="mphase" viewBox="-52 -52 104 104" role="img" aria-label="Fase lunare"></svg><span id="mpct"></span></div></section>
  <div class="reads" id="reads"></div>
 </div>
   <section class="panel col" style="gap:10px"><h2 style="margin:0">Ora locale</h2>
@@ -192,10 +199,10 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 06-12-D</p>
+<p class="note" id="ver">K-Sun versione 08-12-E</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
-<nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button><button type="button" id="copen" aria-haspopup="dialog">⌖ Taratura</button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera">◉<span class="bt"> Camera</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria">★<span class="bt"> Libreria</span></button></nav>
+<nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
 <dialog id="exp" class="dlg" aria-labelledby="exph"><div class="col" style="gap:10px"><div class="xhead"><h2 id="exph" style="margin:0">Esposizione</h2><button type="button" id="xclose" aria-label="Chiudi">✕</button></div>
  <div class="row" role="group" aria-label="Modalità"><button type="button" data-xm="foto">Foto</button><button type="button" data-xm="cine">Video / Cine</button></div>
  <details class="xpre"><summary>Camera e ottiche</summary><div class="col" style="gap:8px;margin-top:8px"><div class="row"><label for="xcam">Camera</label><select id="xcam" class="grow"></select></div><p class="note" id="xcaminfo" style="margin:0"></p><div class="row"><label for="xlens">Ottica</label><select id="xlens" class="grow"></select></div><p class="note" id="xlninfo" style="margin:0"></p></div></details>
@@ -238,9 +245,24 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
  <div class="row"><button type="button" id="vfz">Blocca</button><button type="button" id="vuse" style="border-color:var(--sun);color:var(--sun)">Usa in taratura</button></div>
  <p class="note" style="margin:0">Il telefono corregge i colori da solo: la misura è una stima, meno affidabile di un cromametro, e non misura i lux. Il video resta sul dispositivo e non viene salvato.</p>
 </div></dialog>
+<dialog id="fbd" class="dlg" aria-labelledby="fbh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="fbh" style="margin:0">Feedback</h2><button type="button" id="fbclose" aria-label="Chiudi">✕</button></div>
+ <p class="note" style="margin:0">Dai un consiglio o segnala un errore. Prepariamo una mail già scritta: la invii tu dalla tua app di posta.</p>
+ <div class="row"><label for="fbt">Tipo</label><select id="fbt" class="grow"><option>Consiglio</option><option>Errore o bug</option><option>Dato sbagliato (K, lux, sole, luna)</option><option>Altro</option></select></div>
+ <textarea id="fbm" rows="6" maxlength="1500" placeholder="Cosa è successo o cosa vorresti? Se è un errore, scrivi cosa stavi facendo."></textarea>
+ <div class="row"><label for="fbc">Contatto</label><input type="text" id="fbc" class="grow" maxlength="80" placeholder="facoltativo, se vuoi una risposta"></div>
+ <label><input type="checkbox" id="fbi" checked> Allega info tecniche (versione, browser, schermo)</label>
+ <label><input type="checkbox" id="fbl"> Includi anche luogo, data e ora</label>
+ <div class="row"><button type="button" id="fbsend" style="border-color:var(--sun);color:var(--sun)">Invia per email</button><button type="button" id="fbcopy">Copia testo</button></div>
+ <div class="note" id="fbmsg" style="margin:0" role="status"></div>
+</div></dialog>
+<dialog id="ar" aria-label="Sun path con la fotocamera"><video id="arv" playsinline muted></video><canvas id="arc"></canvas>
+ <div class="artop"><span id="artx"></span><button type="button" id="arclose" aria-label="Chiudi">✕</button></div>
+ <div class="arbot"><div class="row"><label for="art">Ora <output id="arhh"></output></label><input type="range" id="art" min="0" max="1435" step="5" style="flex:1 1 140px"><button type="button" id="arnow">Adesso</button></div>
+ <div class="row"><button type="button" id="aral">Allinea al sole</button><button type="button" id="arrst">Azzera</button><label for="arfov" style="margin-left:auto">Campo visivo</label><input type="range" id="arfov" min="35" max="90" step="1" style="width:110px"></div>
+ <div class="note" style="margin:0">Se il percorso non coincide, inquadra il sole (con un filtro o di striscio, mai direttamente) e premi “Allinea”. Le ore mostrano la temperatura colore combinata.</div></div></dialog>
 <dialog id="lib" class="dlg" aria-labelledby="libh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="libh" style="margin:0">Libreria</h2><button type="button" id="lclose" aria-label="Chiudi">✕</button></div>
  <div id="lcrumb"></div>
- <div class="row"><button type="button" id="lnf">＋ Cartella</button><button type="button" id="lnp">★ Luogo attuale</button><button type="button" id="lnr">☀ Lettura attuale</button><button type="button" id="lim">Importa</button></div>
+ <div class="row"><button type="button" id="lnf">Nuova cartella</button><button type="button" id="lnp">Salva luogo</button><button type="button" id="lnr">Salva lettura</button><button type="button" id="lim">Importa</button></div>
  <div id="lform" hidden></div>
  <ul id="llist"></ul>
  <p class="note" style="margin:0">Salvato solo su questo dispositivo. Per la troupe: “⋯ → Condividi” crea un link, un file o un testo, senza server.</p>
@@ -383,6 +405,7 @@ function camOf(X){if(X.cam==='custom')return{id:'custom',n:'Personalizzata',...C
 function lensOf(X){if(X.lens==='custom')return{id:'custom',n:'Personalizzata',...CUSTOM.lens};return LENSES.find(c=>c.id===X.lens&&c.m===(X.mode==='cine'?'cine':'foto'))||null}
 
 // Libreria (cartelle, luoghi, letture), taratura e condivisione
+const ICN={f:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>',p:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.500-6-10a6 6 0 0 1 12 0c0 4.500-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>',r:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg>'};
 const LK='ksun-lib',SRCN={sun:'Sole diretto',sky:'Cielo',comb:'Combinata',moon:'Luna al suolo'};
 let LIB={nodes:[],cal:{on:true,scope:''}};
 try{const j=JSON.parse(localStorage.getItem(LK));if(j&&Array.isArray(j.nodes))LIB=Object.assign(LIB,j)}catch(e){}
@@ -429,7 +452,7 @@ function lsub(n){if(n.t==='f'){const c=desc(n.id).length-1;return c+(c===1?' ele
 function lrender(){lcrumb();const ul=L$('llist');ul.textContent='';const ks=kids(lcur);
  if(!ks.length){const li=document.createElement('li');li.className='note';li.textContent=lcur?'Cartella vuota.':'Ancora niente. Crea una cartella (per esempio un progetto), salva un luogo preferito o una lettura.';ul.appendChild(li)}
  ks.forEach(n=>{const li=document.createElement('li');li.className='lrow';const b=document.createElement('button');b.type='button';b.className='lmain';
-  const ic=document.createElement('span');ic.className='lic';ic.textContent=n.t==='f'?'📁':n.t==='p'?'★':'☀';const tx=document.createElement('span');tx.className='ltx';const nm=document.createElement('b');nm.textContent=n.name;const sm=document.createElement('small');sm.textContent=lsub(n);tx.append(nm,sm);b.append(ic,tx);
+  const ic=document.createElement('span');ic.className='lic';ic.innerHTML=ICN[n.t];const tx=document.createElement('span');tx.className='ltx';const nm=document.createElement('b');nm.textContent=n.name;const sm=document.createElement('small');sm.textContent=lsub(n);tx.append(nm,sm);b.append(ic,tx);
   b.onclick=()=>{if(n.t==='f'){lcur=n.id;menu='';lform(null);lrender()}else openNode(n)};
   const m=document.createElement('button');m.type='button';m.className='lmore';m.textContent='⋯';m.setAttribute('aria-label','Azioni per '+n.name);m.onclick=()=>{menu=menu===n.id?'':n.id;lrender()};li.append(b,m);
   if(menu===n.id){const r=document.createElement('div');r.className='lact';[['Rinomina',()=>fRename(n)],['Sposta',()=>fMove(n)],['Condividi',()=>fShare(n)],['Elimina',()=>fDel(n)]].forEach(([t,f])=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=f;r.appendChild(x)});li.appendChild(r)}
@@ -457,7 +480,7 @@ function clean(o){if(!o||o.k!=='ksun'||!Array.isArray(o.nodes)||o.nodes.length>4
   if(r.t==='r'){if(!SRCN[n.src]||!(n.y>1900&&n.y<2200&&n.m>=1&&n.m<=12&&n.d>=1&&n.d<=31&&n.min>=0&&n.min<=1440))continue;n.cal=r.cal!==false}out.push(n)}
  if(!out.length)throw 0;return out}
 function payload(n){const ids=new Set(desc(n.id)),nodes=LIB.nodes.filter(x=>ids.has(x.id)).map(x=>x.id===n.id?{...x,parent:''}:x);return{k:'ksun',v:1,nodes}}
-function asText(n){const ids=desc(n.id),L=[];(function w(x,d){const p='  '.repeat(d);if(x.t==='f'){L.push(p+'📁 '+x.name);kids(x.id).forEach(k=>w(k,d+1))}else if(x.t==='p')L.push(`${p}★ ${x.name} — ${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}, ${f0(x.elev||0)} m`);else L.push(`${p}☀ ${x.name} — ${SRCN[x.src]}, ${dt(x)}, ${x.place||''} (${x.lat.toFixed(4)}, ${x.lon.toFixed(4)}, ${f0(x.elev||0)} m)${x.Km?', misurato '+f0(x.Km)+' K':''}${x.Lm?', '+fL(x.Lm)+' lux':''}, modello ${f0(x.rawK||0)} K${x.note?' · '+x.note:''}`)})(n,0);return'K-Sun\n'+L.join('\n')}
+function asText(n){const ids=desc(n.id),L=[];(function w(x,d){const p='  '.repeat(d);if(x.t==='f'){L.push(p+'[cartella] '+x.name);kids(x.id).forEach(k=>w(k,d+1))}else if(x.t==='p')L.push(`${p}[luogo] ${x.name} — ${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}, ${f0(x.elev||0)} m`);else L.push(`${p}[lettura] ${x.name} — ${SRCN[x.src]}, ${dt(x)}, ${x.place||''} (${x.lat.toFixed(4)}, ${x.lon.toFixed(4)}, ${f0(x.elev||0)} m)${x.Km?', misurato '+f0(x.Km)+' K':''}${x.Lm?', '+fL(x.Lm)+' lux':''}, modello ${f0(x.rawK||0)} K${x.note?' · '+x.note:''}`)})(n,0);return'K-Sun\n'+L.join('\n')}
 async function fShare(n){lform('<b>Condividi “'+esc(n.name)+'”</b><div class="note">Preparo il link…</div>');const p=payload(n),code=await enc(p),base=location.href.split('#')[0],link=/^https?:/.test(location.protocol)?base+'#k='+code:'',txt=asText(n);
  lform(`<b>Condividi “${esc(n.name)}”</b>${link?`<textarea id="lf3" rows="3" readonly style="width:100%;font:11px var(--mono)">${esc(link)}</textarea>${link.length>2000?'<div class="note">Link molto lungo: alcune app lo tagliano. Meglio il file.</div>':''}`:'<div class="note">Il link è disponibile solo dal sito K-Sun (non da un file locale). Usa il file o il testo.</div>'}<div class="row">${link?'<button type="button" data-s="share">Condividi…</button><button type="button" data-s="copy">Copia link</button>':''}<button type="button" data-s="file">Scarica file</button><button type="button" data-s="txt">Copia testo</button><button type="button" data-x>Chiudi</button></div><div class="note" id="lmsg"></div><div class="note">Chi lo riceve lo apre in K-Sun e sceglie “Importa”. Non passa da nessun server.</div>`,f=>{const msg=t=>f.querySelector('#lmsg').textContent=t;
   const cp=async(t,ok)=>{try{await navigator.clipboard.writeText(t);msg(ok)}catch(e){const a=f.querySelector('#lf3');if(a&&t===link){a.select();msg('Seleziona e copia il testo qui sopra.')}else{msg('Copia non permessa qui. Usa il file.')}}};
@@ -513,6 +536,86 @@ async function vStart(){vStop();V.m=V.k=null;V.frozen=false;L$('vfz').textConten
 function vidInit(){const d=dlgInit('vid','vopen','vclose',()=>{setTimeout(vStart,0)});d.addEventListener('close',vStop);
  L$('vfz').onclick=()=>{V.frozen=!V.frozen;L$('vfz').textContent=V.frozen?'Riprendi':'Blocca'};
  L$('vuse').onclick=()=>{if(!V.k){L$('vmsg').textContent='Nessun valore da usare.';return}const k=Math.round(V.k/50)*50;d.close();L$('copen').click();L$('cval').value=k;L$('cmsg').textContent='Valore dalla fotocamera: controllalo, vale meno di un cromametro.'}}
+
+// Feedback: prepara una email già scritta (nessun server).
+// Per impostare il destinatario scrivi il tuo indirizzo tra gli apici qui sotto:
+const FB_TO='';
+function fbText(){const t=L$('fbt').value,m=L$('fbm').value.trim(),c=L$('fbc').value.trim(),L=[`Tipo: ${t}`,'',m||'(nessun testo)'];if(c)L.push('','Contatto: '+c);
+ if(L$('fbi').checked){const v=(L$('ver').textContent||'').replace('K-Sun ','');L.push('','--- Info tecniche ---',v,'Browser: '+navigator.userAgent.slice(0,140),`Schermo: ${innerWidth}x${innerHeight}`,'Lingua: '+navigator.language,`Vista: ${S.view||'path'} · taratura ${LIB.cal.on?'attiva':'spenta'} · esposizione: ${X.mode}`);
+  if(L$('fbl').checked)L.push(`Luogo: ${S.name} (${S.lat.toFixed(3)}, ${S.lon.toFixed(3)}, ${S.elev} m) · ${S.d}/${S.m}/${S.y} min ${S.min}`)}
+ return L.join('\n')}
+function fbInit(){const d=dlgInit('fbd','fb','fbclose',()=>{L$('fbmsg').textContent=FB_TO?'':'Destinatario non ancora impostato: usa “Copia testo”.'});
+ L$('fbi').onchange=()=>{L$('fbl').disabled=!L$('fbi').checked};
+ L$('fbsend').onclick=()=>{if(!L$('fbm').value.trim()){L$('fbmsg').textContent='Scrivi prima il messaggio.';return}
+  const sub=`[K-Sun feedback] ${L$('fbt').value}`,body=fbText().slice(0,1800);location.href=`mailto:${FB_TO}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+  L$('fbmsg').textContent='Si apre la tua app di posta: premi Invia lì. Se non si apre, usa “Copia testo”.'};
+ L$('fbcopy').onclick=async()=>{if(!L$('fbm').value.trim()){L$('fbmsg').textContent='Scrivi prima il messaggio.';return}try{await navigator.clipboard.writeText(fbText());L$('fbmsg').textContent='Testo copiato: incollalo in una mail.'}catch(e){L$('fbmsg').textContent='Copia non permessa qui.'}}}
+
+// Sun path in realtà aumentata: fotocamera + sensori di orientamento
+const AR={st:null,raf:0,tgt:null,abs:false,fov:63,off:0,key:'',sol:[],moon:[],cur:null,mn:null,tick:0,w:0,h:0,f:1,B:null,msg:''};
+try{AR.fov=+localStorage.getItem('ksun-arfov')||63;AR.off=+localStorage.getItem('ksun-aroff')||0}catch(e){}
+const arDot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],arMM=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j])),arMV=(M,v)=>M.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]);
+const arNorm=v=>{const n=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/n,v[1]/n,v[2]/n]};
+function arOri(e){if(e.alpha==null&&typeof e.webkitCompassHeading!=='number')return;if(e.type==='deviceorientationabsolute')AR.abs=true;else if(AR.abs)return;
+ let a=e.alpha||0;if(typeof e.webkitCompassHeading==='number')a=360-e.webkitCompassHeading;AR.tgt={a,b:e.beta||0,g:e.gamma||0}}
+function arBasisOf(a,b,g,th){a*=D2R;b*=D2R;g*=D2R;th*=D2R;const c=Math.cos,s=Math.sin;
+ const Rz=[[c(a),-s(a),0],[s(a),c(a),0],[0,0,1]],Rx=[[1,0,0],[0,c(b),-s(b)],[0,s(b),c(b)]],Ry=[[c(g),0,s(g)],[0,1,0],[-s(g),0,c(g)]],R=arMM(arMM(Rz,Rx),Ry);
+ return{r:arMV(R,[c(th),-s(th),0]),u:arMV(R,[s(th),c(th),0]),d:arMV(R,[0,0,-1])}}
+function arUpdBasis(){if(!AR.tgt)return;const th=(screen.orientation&&screen.orientation.angle)||window.orientation||0,n=arBasisOf(AR.tgt.a,AR.tgt.b,AR.tgt.g,th);
+ if(!AR.B){AR.B=n;return}const k=.35,m=(o,v)=>arNorm(o.map((x,i)=>x+(v[i]-x)*k));AR.B={r:m(AR.B.r,n.r),u:m(AR.B.u,n.u),d:m(AR.B.d,n.d)}}
+function arProj(az,alt){const B=AR.B,ca=Math.cos(alt*D2R),az2=(az-AR.off)*D2R,t=[Math.sin(az2)*ca,Math.cos(az2)*ca,Math.sin(alt*D2R)],z=arDot(t,B.d);if(z<=.05)return null;
+ return[AR.w/2+AR.f*arDot(t,B.r)/z,AR.h/2-AR.f*arDot(t,B.u)/z]}
+function arCam(){const d=AR.B.d;return{az:((Math.atan2(d[0],d[1])/D2R+AR.off)%360+360)%360,alt:Math.asin(Math.max(-1,Math.min(1,d[2])))/D2R}}
+function arData(){const k=[S.y,S.m,S.d,S.lat,S.lon,S.elev,S.cloud,S.veil,S.haze,S.live,CAL.on].join('|');
+ if(k!==AR.key){AR.key=k;const sol=[];for(const[m,d]of[[6,21],[12,21]]){const p=[];for(let t=0;t<=1440;t+=15){const q=solar(utc(S.y,m,d,t),S.lat,S.lon);p.push([q.az,q.alt])}sol.push(p)}AR.sol=sol;
+  const mp=[];for(let t=0;t<=1440;t+=20){const q=moonAt(t);mp.push([q.az,q.alt])}AR.moon=mp}
+ AR.cur=at(S.min);AR.mn=moonAt(S.min)}
+function arLine(ctx,pts,st,w,dash){ctx.beginPath();let on=false;for(const p of pts){const q=p&&arProj(p[0],p[1]);if(!q||Math.abs(q[0])>6e3||Math.abs(q[1])>6e3){on=false;continue}on?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);on=true}ctx.strokeStyle=st;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([])}
+function arPill(ctx,x,y,txt,col){ctx.font='600 13px ui-monospace,Menlo,monospace';const w=ctx.measureText(txt).width+10;ctx.fillStyle='rgba(8,12,16,.72)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y-11,w,22,6):ctx.rect(x-w/2,y-11,w,22);ctx.fill();ctx.fillStyle=col||'#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x,y+1)}
+function arDraw(){AR.raf=requestAnimationFrame(arDraw);const cv=L$('arc'),ctx=cv.getContext('2d'),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);AR.w=W;AR.h=H;AR.f=Math.max(W,H)/2/Math.tan(AR.fov/2*D2R);
+ if(!AR.tgt){L$('artx').textContent=AR.msg||'In attesa dei sensori di orientamento…';return}
+ arUpdBasis();if(performance.now()-AR.tick>400){AR.tick=performance.now();arData()}if(!AR.cur)return;
+ const cam=arCam();L$('artx').textContent=`Direzione ${Math.round(cam.az)}° · inclinazione ${Math.round(cam.alt)}°${AR.msg?' · '+AR.msg:''}`;
+ // orizzonte e punti cardinali
+ const hz=[];for(let a=0;a<=360;a+=3)hz.push([a,0]);arLine(ctx,hz,'rgba(255,255,255,.55)',1.5);
+ [['N',0],['E',90],['S',180],['O',270]].forEach(([n,a])=>{const q=arProj(a,0);if(q)arPill(ctx,q[0],q[1]+16,n,'#ffc531')});
+ for(let a=30;a<360;a+=30){if(a%90===0)continue;const q=arProj(a,0);if(q)arPill(ctx,q[0],q[1]+14,a+'°','#cfd8de')}
+ // archi dei solstizi
+ arLine(ctx,AR.sol[0],'rgba(255,255,255,.4)',2,[6,6]);arLine(ctx,AR.sol[1],'rgba(255,255,255,.4)',2,[6,6]);
+ // percorso del giorno, colorato dalla temperatura colore
+ for(let i=1;i<DAY.length;i++){const a=DAY[i-1],b=DAY[i];if(a.alt<0&&b.alt<0)continue;const p=arProj(a.az,Math.max(a.alt,0)),q=arProj(b.az,Math.max(b.alt,0));if(!p||!q||Math.abs(q[0])>6e3||Math.abs(q[1])>6e3||Math.abs(p[0])>6e3||Math.abs(p[1])>6e3)continue;
+  ctx.lineCap='round';ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.strokeStyle=scala(b.comb||a.comb);ctx.lineWidth=6;ctx.stroke()}
+ // ore con kelvin
+ DAY.forEach(s=>{if(s.t%60||s.t>=1440||s.alt<0)return;const q=arProj(s.az,s.alt);if(!q)return;ctx.fillStyle='#0d1216';ctx.beginPath();ctx.arc(q[0],q[1],4,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+  arPill(ctx,q[0],q[1]-20,`${s.t/60}h ${s.comb?Math.round(s.comb.K/50)*50+'K':''}`,'#fff')});
+ // luna
+ arLine(ctx,AR.moon.filter(p=>p[1]>=0),'rgba(185,198,228,.8)',3,[2,7]);
+ if(AR.mn&&AR.mn.alt>-.8){const q=arProj(AR.mn.az,Math.max(AR.mn.alt,0));if(q){ctx.fillStyle='#dfe5f2';ctx.strokeStyle='#0d1216';ctx.lineWidth=3;ctx.beginPath();ctx.arc(q[0],q[1],11,0,7);ctx.stroke();ctx.fill();arPill(ctx,q[0],q[1]+24,'Luna '+AR.mn.alt.toFixed(0)+'°','#dfe5f2')}}
+ // sole adesso
+ const c=AR.cur;if(c.alt>-.833){const q=arProj(c.az,Math.max(c.alt,0));if(q){ctx.fillStyle='rgba(255,197,49,.25)';ctx.beginPath();ctx.arc(q[0],q[1],22,0,7);ctx.fill();ctx.fillStyle=rgb(c.sun||c.comb);ctx.strokeStyle='#ffc531';ctx.lineWidth=3;ctx.beginPath();ctx.arc(q[0],q[1],12,0,7);ctx.fill();ctx.stroke();
+  arPill(ctx,q[0],q[1]+30,`${hm(S.min)} ${c.alt.toFixed(0)}° ${c.comb?Math.round(c.comb.K/50)*50+'K':''}`,'#ffc531')}}
+ // mirino
+ ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W/2-10,H/2);ctx.lineTo(W/2+10,H/2);ctx.moveTo(W/2,H/2-10);ctx.lineTo(W/2,H/2+10);ctx.stroke();
+ L$('arhh').textContent=hm(S.min);L$('art').value=S.min}
+async function arStart(){arStop();AR.tgt=null;AR.B=null;AR.msg='';AR.key='';
+ // permesso sensori (iOS): va chiesto dentro il gesto dell'utente, per questo è la prima cosa
+ let perm=null;try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')perm=DeviceOrientationEvent.requestPermission()}catch(e){}
+ window.addEventListener('deviceorientationabsolute',arOri,true);window.addEventListener('deviceorientation',arOri,true);
+ if(perm){try{if(await perm==='denied')AR.msg='Sensori di movimento negati: abilitali in Impostazioni > Safari.'}catch(e){AR.msg='Sensori di movimento non disponibili.'}}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){AR.msg='La fotocamera funziona solo dal sito K-Sun in https (non dall’artefatto né da un file locale).'}
+ else try{const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280}}});if(!L$('ar').open){st.getTracks().forEach(t=>t.stop());return}AR.st=st;const v=L$('arv');v.srcObject=st;await v.play().catch(()=>{})}
+ catch(e){AR.msg=e&&e.name==='NotAllowedError'?'Permesso fotocamera negato: abilitalo per questo sito.':'Fotocamera non disponibile.'}
+ setTimeout(()=>{if(!AR.tgt&&!AR.msg)AR.msg='Nessun dato dai sensori: serve un telefono con bussola e giroscopio.'},2500);
+ cancelAnimationFrame(AR.raf);AR.raf=requestAnimationFrame(arDraw)}
+function arStop(){cancelAnimationFrame(AR.raf);window.removeEventListener('deviceorientationabsolute',arOri,true);window.removeEventListener('deviceorientation',arOri,true);if(AR.st){AR.st.getTracks().forEach(t=>t.stop());AR.st=null}const v=L$('arv');if(v)v.srcObject=null}
+function arInit(){const d=dlgInit('ar','aopen','arclose',()=>{L$('arfov').value=AR.fov;setTimeout(arStart,0)});d.addEventListener('close',arStop);d.addEventListener('cancel',arStop);
+ L$('art').oninput=e=>{S.min=+e.target.value;S.live=false;now()};L$('arnow').onclick=()=>{goLive();refresh()};
+ L$('arfov').oninput=e=>{AR.fov=+e.target.value;try{localStorage.setItem('ksun-arfov',AR.fov)}catch(x){}};
+ L$('aral').onclick=()=>{if(!AR.B||!AR.cur){AR.msg='Sensori non pronti.';return}const cam=arCam(),c=AR.cur;if(c.alt<-.833){AR.msg='Il sole è sotto l’orizzonte: usa la luna o riprova di giorno.';return}
+  let e=c.az-(cam.az-AR.off);e=((e+540)%360)-180;AR.off=e;try{localStorage.setItem('ksun-aroff',e.toFixed(1))}catch(x){}AR.msg='Allineato al sole.'};
+ L$('arrst').onclick=()=>{AR.off=0;try{localStorage.setItem('ksun-aroff','0')}catch(x){}AR.msg='Correzione bussola azzerata.'}}
 
 // Esposimetro: formula della luce incidente N²/t = E·S/C
 const XC=250;
@@ -658,8 +761,10 @@ function shadowView(cur,ev){let txt='';const hgt=Math.max(.001,(+$('oh').value||
   txt=(clipped?'oltre ':'')+fmt(Lm)+' · '+Math.round((cur.az+180)%360)+'°'}
  else txt=cur.alt>-.833?'ombra lunghissima':'sole sotto l\'orizzonte';
  // ombra minima del giorno
- $('shtxt').innerHTML=`<b>${txt}</b>`+(ev.max>.5?`<br>minima ${fmt(hgt/Math.tan(ev.max*D2R))} alle ${hm(Math.floor(ev.noon))}`:'');$('dome').innerHTML=h;return}
-function dome(cur,ev){$('shtxt').hidden=S.view!=='shadow';if(S.view==='shadow')return shadowView(cur,ev);let h='<circle cx="200" cy="200" r="170" fill="#111a21" stroke="#3a4852"/>';
+ $('shtxt').innerHTML=`<b class="big">${txt}</b>`+(ev.max>.5?`<br>min. ${fmt(hgt/Math.tan(ev.max*D2R))} alle ${hm(Math.floor(ev.noon))}`:'');$('dome').innerHTML=h;return}
+function dome(cur,ev){if(S.view==='shadow')return shadowView(cur,ev);
+ {const t=v=>v===undefined?'—':hm(Math.floor(v)),sg=a=>(a<0?'−':'')+Math.abs(a).toFixed(1).replace('.',',')+'°',mo=moonAt(S.min);
+  $('shtxt').innerHTML=`Alba <b>${t(ev.rise)}</b> Tram. <b>${t(ev.set)}</b><br>Sole <b>${sg(cur.alt)}</b> Luna <b>${sg(mo.alt)}</b>`}let h='<circle cx="200" cy="200" r="170" fill="#111a21" stroke="#3a4852"/>';
  [30,60].forEach(a=>h+=`<circle cx="200" cy="200" r="${170*(90-a)/90}" fill="none" stroke="#26323b"/>`+'');
  for(let a=0;a<360;a+=30)h+=L([200,200],P(0,a),'stroke="#222d35"');
  [["N",0],["E",90],["S",180],["O",270]].forEach(([n,a])=>{const p=P(0,a,186);h+=T(p[0],p[1]+4,n,'style="fill:#e8eef2;font-weight:600;font-size:14px"')});
@@ -702,7 +807,7 @@ function now(){const c=at(S.min);dome(c,EV);moonNow();expCalc();
 const doy=()=>Math.round((Date.UTC(S.y,S.m-1,S.d)-Date.UTC(S.y,0,0))/864e5);
 function sliders(){$('day').max=new Date(Date.UTC(S.y,1,29)).getUTCMonth()===1?366:365;$('day').value=doy();$('dayO').textContent=new Date(Date.UTC(S.y,S.m-1,S.d)).toLocaleDateString('it-IT',{day:'numeric',month:'long',timeZone:'UTC'});
  const st=[];for(let i=0;i<=96;i++)st.push(scala(at(i/96*1439).comb)+' '+(i/96*100).toFixed(1)+'%');$('time').style.setProperty('--track',`linear-gradient(90deg,${st.join(',')})`)}
-function labels(){sliders();if(!S.view)S.view='path';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));$('ohbox').hidden=S.view!=='shadow';$('dome').setAttribute('aria-label',S.view==='shadow'?'Ombra di un oggetto':'Percorso del sole sulla bussola');const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
+function labels(){sliders();if(!S.view)S.view='path';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));$('ohbox').style.visibility=S.view==='shadow'?'visible':'hidden';$('dome').setAttribute('aria-label',S.view==='shadow'?'Ombra di un oggetto':'Percorso del sole sulla bussola');const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
  $('where').textContent=`${S.name} · ${S.lat.toFixed(3)}, ${S.lon.toFixed(3)} · ${Math.round(+S.elev||0)} m · UTC${off<0?'−':'+'}${Math.floor(o/60)}${o%60?':'+String(o%60).padStart(2,'0'):''}`;
  $('date').value=`${S.y}-${String(S.m).padStart(2,'0')}-${String(S.d).padStart(2,'0')}`;
  {const cur=S.live?'live':Object.keys(PRE).find(k=>PRE[k][0]===S.cloud&&PRE[k][1]===S.veil);document.querySelectorAll('#sky button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur))}
@@ -779,7 +884,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.c
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;refresh()});
 ['oh','ohu'].forEach(i=>$(i).oninput=()=>{try{localStorage.setItem('ksun-oh',JSON.stringify([$('oh').value,$('ohu').value]))}catch(e){}now()});
 try{const o=JSON.parse(localStorage.getItem('ksun-oh'));if(o){$('oh').value=o[0];$('ohu').value=o[1]}}catch(e){}
-expInit();libInit();vidInit();refreshDay();
+expInit();libInit();vidInit();fbInit();arInit();refreshDay();
 
 
 // schermo intero
