@@ -212,7 +212,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 09-12-G</p>
+<p class="note" id="ver">K-Sun versione 09-12-H</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg>Esposizione</button><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gelatine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gelatine</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
@@ -254,6 +254,13 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
  <div class="row"><button type="button" id="creset">Azzera taratura</button><button type="button" id="cphotob" class="cph" aria-label="Leggi da foto del display" title="Leggi da foto del display"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" id="cfile" accept="image/*" hidden></div>
  <p class="note" style="margin:0">La taratura vale per questo tipo di luce, non per ogni luogo: usa più letture in condizioni diverse e controlla gli scarti. Sono correzioni statistiche, non misure.</p>
 
+</div></dialog>
+<dialog id="perm" class="dlg" aria-labelledby="permh"><div class="col" style="gap:10px"><h2 id="permh" style="margin:0">Permessi</h2>
+ <p class="note" style="margin:0">Per funzionare al meglio K-Sun usa la tua posizione (luogo, quota e meteo di adesso), la fotocamera (misura, Live view, lettura del display) e i sensori di movimento (Live view). Le coordinate vanno solo al servizio meteo Open-Meteo, per scaricare il meteo del tuo luogo.</p>
+ <ul id="permlist" style="list-style:none;padding:0;margin:0;display:grid;gap:6px"><li class="row"><span class="grow">Posizione</span><b id="pm-geo">—</b></li><li class="row"><span class="grow">Fotocamera</span><b id="pm-cam">—</b></li><li class="row"><span class="grow">Sensori di movimento</span><b id="pm-mot">—</b></li></ul>
+ <div class="note" id="permmsg" style="margin:0" role="status"></div>
+ <div class="row"><button type="button" id="permok" style="border-color:var(--sun);color:var(--sun)">Consenti e aggiorna</button><button type="button" id="permno">Non ora</button></div>
+ <p class="note" style="margin:0">Se un permesso è già concesso, il telefono non lo richiede di nuovo. Per cambiarlo: Impostazioni del telefono, poi il browser o l’app K-Sun.</p>
 </div></dialog>
 <dialog id="vid" class="dlg" aria-labelledby="vidh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="vidh" style="margin:0">Misura con fotocamera</h2><button type="button" id="vclose" aria-label="Chiudi">✕</button></div>
  <p class="note" style="margin:0">Inquadra con il riquadro una superficie bianca o grigia neutra (un foglio, una gray card) illuminata dalla luce che vuoi misurare. Non puntare la camera direttamente verso il sole o la lampada.</p>
@@ -1009,9 +1016,21 @@ const pick=e=>{const r=$('chart').getBoundingClientRect(),x=(e.clientX-r.left)*C
 $('chart').onpointerdown=pick;$('chart').onpointermove=e=>{if(e.buttons)pick(e)};
 const row=e=>{const r=e.target.closest('tr');if(r){S.min=+r.dataset.t;now()}};$('tb').onclick=row;$('tb').onkeydown=e=>{if(e.key==='Enter')row(e)};
 goLive();S.min-=S.min%5;
-// aperta nel browser: parte su adesso con meteo reale; al primo avvio chiede la posizione
-if(!window.claude){let first=true;try{first=!localStorage.getItem('luce')}catch(e){}
-  if(first&&navigator.geolocation)$('gps').click()}
+// aperta nel browser: a ogni avvio chiede i permessi e aggiorna posizione e meteo
+if(!window.claude){
+ const pst=(id,t)=>{$(id).textContent=t},qry=async(n,id)=>{try{const r=await navigator.permissions.query({name:n});const f=()=>pst(id,r.state==='granted'?'consentita':r.state==='denied'?'negata':'da chiedere');f();r.onchange=f;return r.state}catch(e){pst(id,'da chiedere');return''}};
+ const upd=()=>{goLive();wxFetch(true)};
+ async function permRun(){const P=$('perm'),msg=$('permmsg');msg.textContent='Chiedo i permessi…';
+  // sensori: su iPhone la richiesta deve partire subito dal tocco
+  try{const q=[];['DeviceOrientationEvent','DeviceMotionEvent'].forEach(n=>{const C=window[n];if(C&&typeof C.requestPermission==='function')q.push(C.requestPermission())});if(q.length){const r=await Promise.all(q);pst('pm-mot',r.every(x=>x==='granted')?'consentiti':'negati')}else pst('pm-mot','non richiesti')}catch(e){pst('pm-mot','negati')}
+  if(navigator.geolocation){$('gps').click();pst('pm-geo','in corso…')}else pst('pm-geo','non disponibile');
+  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;const s=await navigator.mediaDevices.getUserMedia({video:true,audio:false});s.getTracks().forEach(t=>t.stop());pst('pm-cam','consentita')}catch(e){pst('pm-cam',e&&e.name==='NotAllowedError'?'negata':'non disponibile')}
+  qry('geolocation','pm-geo');upd();msg.textContent='Fatto: posizione e meteo aggiornati. Puoi cambiare i permessi dalle impostazioni del telefono.';setTimeout(()=>{if(P.open)P.close()},1200)}
+ $('permok').onclick=permRun;$('permno').onclick=()=>{$('perm').close();if(navigator.geolocation)$('gps').click();upd()};
+ (async()=>{await qry('geolocation','pm-geo');
+  // se la posizione è già consentita la aggiorno subito, senza aspettare il tocco
+  try{const r=await navigator.permissions.query({name:'geolocation'});if(r.state==='granted'&&navigator.geolocation)$('gps').click()}catch(e){}
+  try{$('perm').showModal()}catch(e){}})()}
 let lastW=innerWidth;const onResize=()=>{if(innerWidth!==lastW){lastW=innerWidth;refresh(false)}};addEventListener('resize',onResize);addEventListener('orientationchange',()=>setTimeout(onResize,250));try{matchMedia('(orientation:landscape)').addEventListener('change',()=>setTimeout(onResize,250))}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.claude&&S.live&&(!WX||Date.now()-WX.got>18e5))wxFetch(true)});
 
