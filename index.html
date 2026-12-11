@@ -212,7 +212,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 11-12-B</p>
+<p class="note" id="ver">K-Sun versione 11-12-C</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Esposizione</span></button><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gelatine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gelatine</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="Mappa 3D delle ombre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> Mappa 3D</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
@@ -263,12 +263,12 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
  <p class="note" style="margin:0">Se un permesso è già concesso, il telefono non lo richiede di nuovo. Per cambiarlo: Impostazioni del telefono, poi il browser o l’app K-Sun.</p>
 </div></dialog>
 <dialog id="map" class="dlg" aria-labelledby="maph"><div class="col" style="gap:10px"><div class="xhead"><h2 id="maph" style="margin:0">Mappa 3D delle ombre</h2><button type="button" id="mclose" aria-label="Chiudi">✕</button></div>
- <canvas id="mcv" role="img" aria-label="Mappa 3D con rilievo, edifici, ombre e archi di sole e luna" style="width:100%;display:block;border-radius:10px;background:#0a0e12;cursor:grab"></canvas>
- <div class="note" style="margin:0">Trascina per ruotare e inclinare. Le linee tratteggiate celesti sono la luna, quelle colorate il sole, con la temperatura colore ora per ora.</div>
+ <div id="mwrap" style="position:relative;width:100%;border-radius:10px;overflow:hidden;background:#0a0e12"><canvas id="mgl" style="position:absolute;left:0;top:0;width:100%;height:100%"></canvas><canvas id="mcv" role="img" aria-label="Mappa 3D con rilievo, edifici, ombre e archi di sole e luna" style="position:absolute;left:0;top:0;width:100%;height:100%;cursor:grab"></canvas></div>
+ <div class="note" style="margin:0">Un dito: ruota e inclina. Due dita: zoom e spostamento (o i tasti più e meno). Le linee tratteggiate celesti sono la luna, quelle colorate il sole, con la temperatura colore ora per ora.</div>
  <div class="row"><b id="mtl" style="font:700 16px var(--mono);width:52px">--:--</b><input type="range" id="mtime" class="grow" min="0" max="1435" step="5" aria-label="Ora"><button type="button" id="mnow">Adesso</button></div>
  <div class="row"><label for="mrad">Raggio</label><select id="mrad"><option value="250">250 m</option><option value="400" selected>400 m</option><option value="600">600 m</option><option value="1000">1000 m</option></select><label for="mzex">Rilievo</label><select id="mzex"><option value="1">×1</option><option value="2">×2</option><option value="3">×3</option></select></div>
  <div class="row"><span id="mpos" class="grow" style="font:12px var(--mono);color:var(--dim,#93a1ad)"></span><button type="button" id="mgps">Usa la mia posizione</button><button type="button" id="mreload">Ricarica</button></div>
- <div class="row"><label for="msty">Stile</label><select id="msty" class="grow"><option value="cont">Curve di livello</option><option value="solid">Solido</option></select><button type="button" id="mnord">Nord in alto</button></div>
+ <div class="row"><label for="msty">Stile</label><select id="msty" class="grow"><option value="cont">Curve di livello</option><option value="solid">Solido</option></select><button type="button" id="mzout" aria-label="Allontana">−</button><button type="button" id="mzin" aria-label="Avvicina">+</button><button type="button" id="mnord">Nord in alto</button></div>
  <div class="note" id="mst" style="margin:0" role="status"></div>
  <p class="note" style="margin:0">Terreno: tile Terrarium (AWS). Edifici: © collaboratori di OpenStreetMap; dove manca l’altezza si usa 9 m. Le ombre sono calcolate dal modello del sole, senza alberi.</p>
 </div></dialog>
@@ -769,7 +769,7 @@ function ocShot(){const v=L$('cvv');if(!v.videoWidth)return;const c=document.cre
 function ocrInit(){L$('cphotob').onclick=ocOpen;L$('cshot').onclick=ocShot;L$('cretake').onclick=ocOpen;L$('cstop').onclick=ocClose;L$('cgal').onclick=()=>L$('cfile').click();L$('cfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f){L$('cvv').hidden=true;L$('cshot').hidden=true;L$('cretake').hidden=false;ocrRun(f)}};L$('cal').addEventListener('close',ocClose)}
 
 // Mappa 3D delle ombre: terreno a curve di livello, edifici OpenStreetMap, ombre del sole e archi di sole e luna con le CCT
-const M3={R:400,N:100,style:'cont',zex:1,yaw:-35,tilt:52,D:null,key:'',sh:null,shk:'',busy:0,raf:0,drag:null,arc:null,arck:''};
+const M3={R:400,N:100,style:'cont',zex:1,yaw:-35,tilt:52,dist:1760,px:0,py:0,D:null,key:'',sh:null,shk:'',busy:0,raf:0,drag:null,arc:null,arck:''};
 const m3km=()=>[111320*Math.cos(S.lat*Math.PI/180),110574];
 function m3Tile(z,x,y){return new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);res(g.getImageData(0,0,256,256).data)}catch(e){rej(e)}};im.onerror=()=>rej(new Error('tile'));im.src=`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`})}
 async function m3Terr(R,N){const z=14,n=2**z,[kx,ky]=m3km(),V=N+1,X=lon=>(lon+180)/360*n*256,Y=lat=>{const r=lat*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n*256};
@@ -821,10 +821,10 @@ function m3Arcs(){const key=[S.y,S.m,S.d,S.lat.toFixed(3),S.lon.toFixed(3)].join
  const sun=DAY.filter(s=>s.alt>=0&&s.comb).map(s=>({t:s.t,az:s.az,alt:s.alt,K:s.comb.K})),moon=[];
  for(let t=0;t<=1440;t+=20){const q=moonAt(t);if(q.alt<0)continue;const w=skyAt(utc(S.y,S.m,S.d,t),false),l=moonLight(q,w.haze,w.c,w.v);moon.push({t,az:q.az,alt:q.alt,K:l&&l.K?l.K:0})}
  M3.arck=key;return M3.arc={sun,moon}}
-function m3Draw(){const D=M3.D,cv=L$('mcv');if(!D||!cv)return;const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=Math.round(W*.95);if(!W)return;cv.style.height=H+'px';if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+function m3Draw2D(){const D=M3.D,cv=L$('mcv');if(!D||!cv)return;const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0a0e12';g.fillRect(0,0,W,H);
  const s0=at(S.min),az=s0.az,alt=s0.alt,shk=[S.y,S.m,S.d,S.min,M3.R,S.lat.toFixed(3),S.lon.toFixed(3),D.demo].join();if(M3.shk!==shk||!M3.sh){M3.sh=m3Shadow(az,alt);M3.shk=shk}const SH=M3.sh;
- const R=D.R,Rr=R*1.12,th=M3.yaw*Math.PI/180,ct=Math.cos(th),st=Math.sin(th),ph=M3.tilt*Math.PI/180,sp=Math.sin(ph),cp=Math.cos(ph),s=W*.45/(Rr*1.22),cx0=W/2,cy0=H*.6,zx=M3.zex;
+ const R=D.R,Rr=R*1.12,th=M3.yaw*Math.PI/180,ct=Math.cos(th),st=Math.sin(th),ph=M3.tilt*Math.PI/180,sp=Math.sin(ph),cp=Math.cos(ph),s=W*.45/(Rr*1.22)*(R*4.4/M3.dist),cx0=W/2,cy0=H*.6,zx=M3.zex;
  const P=(x,y,z)=>{const xr=x*ct-y*st,yr=x*st+y*ct;return[cx0+xr*s,cy0-(yr*sp+z*cp)*s]};
  // anello bussola
  g.lineWidth=2;g.strokeStyle='#6f9aa6';g.beginPath();for(let a=0;a<=360;a+=4){const q=P(Math.sin(a*Math.PI/180)*Rr,Math.cos(a*Math.PI/180)*Rr,0);a?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke();
@@ -867,14 +867,122 @@ async function m3Load(force){const R=M3.R,N=M3.N,key=[S.lat.toFixed(3),S.lon.toF
   try{T=await m3Terr(R,N);ts='terreno AWS Terrarium (circa 10 m)'}catch(x){try{T=await m3TerrOM(R,N);ts='terreno Open-Meteo (circa 90 m, meno dettagliato)'}catch(y){ts='terreno NON disponibile ('+(y&&y.message||'rete')+')'}}
   try{B=await m3Blds(R);bs=B.length+' edifici OpenStreetMap'}catch(x){bs='edifici NON disponibili ('+(x&&x.message||'rete')+')'}
   if(my!==M3.busy)return;if(!T)T=new Float32Array((N+1)*(N+1));D=m3Build(T,B,false,R,N);M3.src='Dati: '+ts+'; '+bs+'.'+((!ts.startsWith('terreno A')&&!ts.startsWith('terreno O'))||bs.includes('NON')?' Controlla la connessione e premi Ricarica.':'')}
- M3.D=D;M3.key=key;M3.sh=null;m3Draw()}
+ if(M3.key!==key){M3.dist=R*4.4;M3.px=M3.py=0}M3.D=D;M3.key=key;M3.sh=null;m3Draw()}
 M3.pos=()=>{const e=L$('mpos');if(e)e.textContent=`${S.name} · ${S.lat.toFixed(4)}, ${S.lon.toFixed(4)}`};
 function map3dInit(){const d=dlgInit('map','mopen','mclose',()=>{L$('mtime').value=S.min;L$('mrad').value=M3.R;M3.err='';m3Load(false);setTimeout(m3Redraw,60)});
- const cv=L$('mcv');cv.style.touchAction='none';
- cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);M3.drag=[e.clientX,e.clientY]};cv.onpointermove=e=>{if(!M3.drag)return;M3.yaw=(M3.yaw+(e.clientX-M3.drag[0])*.45)%360;M3.tilt=Math.max(22,Math.min(86,M3.tilt-(e.clientY-M3.drag[1])*.3));M3.drag=[e.clientX,e.clientY];m3Redraw()};cv.onpointerup=cv.onpointercancel=()=>{M3.drag=null};
+ const cv=L$('mcv');cv.style.touchAction='none';m3Gest(cv);L$('mzin').onclick=()=>M3.zoom(.65);L$('mzout').onclick=()=>M3.zoom(1.5);
  L$('mtime').oninput=e=>{S.min=+e.target.value;now();m3Redraw()};L$('mnow').onclick=()=>{L$('now').click();L$('mtime').value=S.min;m3Redraw()};
- L$('mrad').onchange=e=>{M3.R=+e.target.value;m3Load(true)};L$('mzex').onchange=e=>{M3.zex=+e.target.value;m3Redraw()};L$('msty').onchange=e=>{M3.style=e.target.value;m3Redraw()};L$('mreload').onclick=()=>m3Load(true);L$('mgps').onclick=()=>{if(window.claude||!navigator.geolocation){L$('mst').textContent='La posizione si rileva solo aprendo K-Sun dal tuo sito.';return}L$('mst').textContent='Cerco la posizione…';navigator.geolocation.getCurrentPosition(p=>{setPos(p.coords.latitude,p.coords.longitude,'La mia posizione');setTimeout(()=>m3Load(true),150)},()=>{L$('mst').textContent='Posizione non disponibile: consentila nelle impostazioni del browser.'},{timeout:15000,maximumAge:6e4,enableHighAccuracy:true})};L$('mnord').onclick=()=>{M3.yaw=0;M3.tilt=52;m3Redraw()};
+ L$('mrad').onchange=e=>{M3.R=+e.target.value;m3Load(true)};L$('mzex').onchange=e=>{M3.zex=+e.target.value;m3Redraw()};L$('msty').onchange=e=>{M3.style=e.target.value;m3Redraw()};L$('mreload').onclick=()=>m3Load(true);L$('mgps').onclick=()=>{if(window.claude||!navigator.geolocation){L$('mst').textContent='La posizione si rileva solo aprendo K-Sun dal tuo sito.';return}L$('mst').textContent='Cerco la posizione…';navigator.geolocation.getCurrentPosition(p=>{setPos(p.coords.latitude,p.coords.longitude,'La mia posizione');setTimeout(()=>m3Load(true),150)},()=>{L$('mst').textContent='Posizione non disponibile: consentila nelle impostazioni del browser.'},{timeout:15000,maximumAge:6e4,enableHighAccuracy:true})};L$('mnord').onclick=()=>{M3.yaw=0;M3.tilt=52;M3.px=M3.py=0;M3.dist=M3.R*4.4;m3Redraw()};
  addEventListener('resize',()=>{if(d.open)m3Redraw()})}
+
+// Mappa 3D in WebGL: terreno e edifici sulla GPU, curve di livello nello shader, ombre da texture; anello, archi e etichette in overlay 2D
+const GL3={gl:null,ok:false,tried:false,D:null,tex:null,L:{}};
+const m3VS=`attribute vec4 a_p;attribute vec3 a_n;uniform mat4 u_vp;uniform float u_zex;varying vec3 v_w;varying vec3 v_n;varying float v_hz;
+void main(){float z=a_p.z*u_zex+a_p.w;v_w=vec3(a_p.xy,z);v_n=a_n;v_hz=a_p.z;gl_Position=u_vp*vec4(a_p.xy,z,1.0);}`;
+const m3FS=`#ifdef GL_OES_standard_derivatives
+#extension GL_OES_standard_derivatives : enable
+#endif
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform int u_mode;uniform vec3 u_sun;uniform float u_up;uniform sampler2D u_sh;uniform float u_R;uniform float u_ci;uniform float u_cs;uniform float u_solid;
+varying vec3 v_w;varying vec3 v_n;varying float v_hz;
+void main(){
+ if(u_mode==2){gl_FragColor=vec4(0.62,0.71,0.77,1.0);return;}
+ vec3 n=normalize(v_n);float lit=max(dot(n,u_sun),0.0)*u_up;
+ if(u_mode==0){
+  if(length(v_w.xy)>u_R)discard;
+  float sh=texture2D(u_sh,clamp((v_w.xy+u_R)/(2.0*u_R),0.0,1.0)).r;
+  vec3 col;
+  if(u_solid>0.5){float v=u_up>0.5?(0.2+0.62*lit):0.1;col=vec3(0.82,0.88,0.98)*v;if(sh>0.5)col=col*0.42+vec3(0.02,0.05,0.12);}
+  else{vec3 litc=vec3(0.06,0.10,0.13),shc=vec3(0.09,0.16,0.29),nc=vec3(0.035,0.05,0.065);col=u_up>0.5?mix(litc,shc,sh):nc;
+   #ifdef GL_OES_standard_derivatives
+   float x=v_hz/u_ci,d=max(fwidth(x),1e-4),l=(1.0-smoothstep(0.0,1.3,abs(fract(x-0.5)-0.5)/d))*smoothstep(0.0004,0.002,d);
+   float x5=x/5.0,d5=max(fwidth(x5),1e-4),l5=(1.0-smoothstep(0.0,1.3,abs(fract(x5-0.5)-0.5)/d5))*smoothstep(0.0004,0.002,d5);
+   float fade=1.0-smoothstep(0.35,0.8,d);float f5=1.0-smoothstep(0.35,0.8,d5);
+   col=mix(col,vec3(0.55,0.6,0.64),l*0.7*fade);col=mix(col,vec3(0.75,0.8,0.84),l5*0.95*f5);
+   #endif
+  }
+  gl_FragColor=vec4(col,1.0);return;}
+ vec2 off=n.xy*u_cs*0.9;float sh=texture2D(u_sh,clamp((v_w.xy+off+u_R)/(2.0*u_R),0.0,1.0)).r;
+ vec3 base=vec3(0.085,0.11,0.14);vec3 col=base+vec3(0.2,0.25,0.31)*lit*(1.0-0.85*sh);
+ if(n.z>0.5&&sh>0.5)col=vec3(0.07,0.11,0.17);
+ gl_FragColor=vec4(col,1.0);}`;
+function m3GLInit(){GL3.tried=true;const cv=L$('mgl');let gl=null;try{gl=cv.getContext('webgl',{antialias:true,alpha:false})||cv.getContext('experimental-webgl')}catch(e){}if(!gl)return;
+ gl.getExtension('OES_standard_derivatives');const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){GL3.err=gl.getShaderInfoLog(o);return null}return o};
+ const v=sh(gl.VERTEX_SHADER,m3VS),f=sh(gl.FRAGMENT_SHADER,m3FS);if(!v||!f)return;const p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){GL3.err=gl.getProgramInfoLog(p);return}
+ gl.useProgram(p);const L=GL3.L;['a_p','a_n'].forEach(n=>L[n]=gl.getAttribLocation(p,n));['u_vp','u_zex','u_mode','u_sun','u_up','u_sh','u_R','u_ci','u_cs','u_solid'].forEach(n=>L[n]=gl.getUniformLocation(p,n));
+ gl.enableVertexAttribArray(L.a_p);gl.enableVertexAttribArray(L.a_n);GL3.tex=gl.createTexture();GL3.gl=gl;GL3.prog=p;GL3.ok=true}
+// matrici (colonna per colonna)
+const m3mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o};
+const m3persp=(f,a,n,fa)=>{const t=1/Math.tan(f/2),o=new Float32Array(16);o[0]=t/a;o[5]=t;o[10]=(fa+n)/(n-fa);o[11]=-1;o[14]=2*fa*n/(n-fa);return o};
+function m3look(e,c,u){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]],l=Math.hypot(...z);z=z.map(v=>v/l);let x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]];l=Math.hypot(...x);x=x.map(v=>v/l);const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+ return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1])}
+function m3Ear(p){const n=p.length,out=[];if(n<3)return out;if(n>150){for(let i=1;i<n-1;i++)out.push(0,i,i+1);return out}
+ const idx=[...Array(n).keys()],cr=(A,B,C)=>(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]),inT=(q,A,B,C)=>cr(A,B,q)>=0&&cr(B,C,q)>=0&&cr(C,A,q)>=0;let g=0;
+ while(idx.length>3&&g++<n*n){let ear=false;for(let a=0;a<idx.length;a++){const i0=idx[(a+idx.length-1)%idx.length],i1=idx[a],i2=idx[(a+1)%idx.length],A=p[i0],B=p[i1],C=p[i2];if(cr(A,B,C)<=1e-9)continue;let ok=true;for(const j of idx){if(j===i0||j===i1||j===i2)continue;if(inT(p[j],A,B,C)){ok=false;break}}if(ok){out.push(i0,i1,i2);idx.splice(a,1);ear=true;break}}if(!ear)break}
+ if(idx.length===3)out.push(idx[0],idx[1],idx[2]);else if(idx.length>3)for(let i=1;i<idx.length-1;i++)out.push(idx[0],idx[i],idx[i+1]);return out}
+function m3Upload(){const gl=GL3.gl,D=M3.D;if(!gl||!D)return;GL3.D=D;const V=D.V,N=D.N,R=D.R,cs=D.cs,tv=new Float32Array(V*V*7);
+ for(let j=0;j<V;j++)for(let i=0;i<V;i++){const i0=Math.max(0,i-1),i1=Math.min(N,i+1),j0=Math.max(0,j-1),j1=Math.min(N,j+1),dx=(D.T[j*V+i1]-D.T[j*V+i0])/((i1-i0)*cs),dy=(D.T[j1*V+i]-D.T[j0*V+i])/((j1-j0)*cs),l=Math.hypot(dx,dy,1),o=(j*V+i)*7;tv[o]=-R+i*cs;tv[o+1]=-R+j*cs;tv[o+2]=D.T[j*V+i];tv[o+3]=0;tv[o+4]=-dx/l;tv[o+5]=-dy/l;tv[o+6]=1/l}
+ const ix=new Uint16Array(N*N*6);let q=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*V+i;ix[q++]=a;ix[q++]=a+1;ix[q++]=a+V+1;ix[q++]=a;ix[q++]=a+V+1;ix[q++]=a+V}
+ const tri=[],ln=[],pv=(a,x,y,zb,h,nx,ny,nz)=>a.push(x,y,zb,h,nx,ny,nz);
+ for(const b of D.B){const p=b.ccw?b.p:b.p.slice().reverse(),n=p.length,z0=b.z0,h=b.h;
+  for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n],ex=c[0]-a[0],ey=c[1]-a[1],l=Math.hypot(ex,ey)||1,nx=ey/l,ny=-ex/l;
+   pv(tri,a[0],a[1],z0,0,nx,ny,0);pv(tri,c[0],c[1],z0,0,nx,ny,0);pv(tri,c[0],c[1],z0,h,nx,ny,0);pv(tri,a[0],a[1],z0,0,nx,ny,0);pv(tri,c[0],c[1],z0,h,nx,ny,0);pv(tri,a[0],a[1],z0,h,nx,ny,0);
+   pv(ln,a[0],a[1],z0,0,0,0,1);pv(ln,a[0],a[1],z0,h,0,0,1);pv(ln,a[0],a[1],z0,h,0,0,1);pv(ln,c[0],c[1],z0,h,0,0,1)}
+  const t=m3Ear(p);for(const k of t)pv(tri,p[k][0],p[k][1],z0,h,0,0,1)}
+ const mk=(t,d)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};
+ for(const k of['bt','bi','bb','bl'])if(GL3[k])gl.deleteBuffer(GL3[k]);
+ GL3.bt=mk(gl.ARRAY_BUFFER,tv);GL3.bi=mk(gl.ELEMENT_ARRAY_BUFFER,ix);GL3.nT=ix.length;GL3.bb=mk(gl.ARRAY_BUFFER,new Float32Array(tri));GL3.nB=tri.length/7;GL3.bl=mk(gl.ARRAY_BUFFER,new Float32Array(ln));GL3.nL=ln.length/7;GL3.shk=''}
+function m3Cam(W,H){const D=M3.D,p=M3.tilt*Math.PI/180,y=M3.yaw*Math.PI/180,d=M3.dist,T=[M3.px,M3.py,D.zc*M3.zex*.6],e=[T[0]+d*Math.cos(p)*Math.sin(y),T[1]-d*Math.cos(p)*Math.cos(y),T[2]+d*Math.sin(p)];return{vp:m3mul(m3persp(35*Math.PI/180,W/H,Math.max(.8,d*.02),d*14),m3look(e,T,[0,0,1])),e,T}}
+function m3Status(az,alt,s0){const D=M3.D,B=D.B,nest=B.filter(b=>b.est).length;L$('mst').textContent=(D.demo?'DATI DIMOSTRATIVI. ':'')+(M3.src?M3.src+' ':'')+`Sole ${alt.toFixed(1)}° · azimut ${Math.round(az)}° · ${B.length} edifici${nest?` (${nest} con altezza stimata di 9 m)`:''} · curve ogni ${String(D.ci).replace('.',',')} m`+(alt<=0.2?' · Sole sotto l’orizzonte: tutto in ombra.':'');L$('mtl').textContent=hm(S.min)}
+function m3Draw(){const D=M3.D,wrap=L$('mwrap');if(!D||!wrap)return;const W=wrap.clientWidth;if(!W)return;wrap.style.height=Math.round(W*1.0)+'px';if(!GL3.tried)m3GLInit();
+ if(!GL3.ok){L$('mgl').style.display='none';m3Draw2D();return}
+ const gl=GL3.gl,L=GL3.L,H=wrap.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1),gc=L$('mgl'),oc=L$('mcv');
+ for(const c of[gc,oc])if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+ if(GL3.D!==D)m3Upload();
+ const s0=at(S.min),az=s0.az,alt=s0.alt,shk=[S.y,S.m,S.d,S.min,M3.R,S.lat.toFixed(3),S.lon.toFixed(3),D.demo].join();
+ if(M3.shk!==shk||!M3.sh){M3.sh=m3Shadow(az,alt);M3.shk=shk;const u=new Uint8Array(D.N*D.N);for(let i=0;i<u.length;i++)u[i]=M3.sh[i]?255:0;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,GL3.tex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,D.N,D.N,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,u);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+ const C=m3Cam(W,H);gl.viewport(0,0,gc.width,gc.height);gl.clearColor(.039,.055,.07,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.useProgram(GL3.prog);
+ const ar=az*Math.PI/180,al=alt*Math.PI/180;gl.uniformMatrix4fv(L.u_vp,false,C.vp);gl.uniform1f(L.u_zex,M3.zex);gl.uniform3f(L.u_sun,Math.sin(ar)*Math.cos(al),Math.cos(ar)*Math.cos(al),Math.sin(al));gl.uniform1f(L.u_up,alt>.2?1:0);gl.uniform1i(L.u_sh,0);gl.uniform1f(L.u_R,D.R);gl.uniform1f(L.u_ci,D.ci);gl.uniform1f(L.u_cs,D.cs);gl.uniform1f(L.u_solid,M3.style==='solid'?1:0);
+ const at7=()=>{gl.vertexAttribPointer(L.a_p,4,gl.FLOAT,false,28,0);gl.vertexAttribPointer(L.a_n,3,gl.FLOAT,false,28,16)};
+ gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
+ gl.uniform1i(L.u_mode,0);gl.bindBuffer(gl.ARRAY_BUFFER,GL3.bt);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,GL3.bi);at7();gl.drawElements(gl.TRIANGLES,GL3.nT,gl.UNSIGNED_SHORT,0);
+ if(GL3.nB){gl.uniform1i(L.u_mode,1);gl.bindBuffer(gl.ARRAY_BUFFER,GL3.bb);at7();gl.drawArrays(gl.TRIANGLES,0,GL3.nB)}
+ gl.disable(gl.POLYGON_OFFSET_FILL);
+ if(GL3.nL){gl.uniform1i(L.u_mode,2);gl.bindBuffer(gl.ARRAY_BUFFER,GL3.bl);at7();gl.drawArrays(gl.LINES,0,GL3.nL)}
+ // overlay 2D
+ const g=oc.getContext('2d'),m=C.vp;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ const pj=(x,y,z)=>{const w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<=.05)return null;return[((m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5+.5)*W,(1-((m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5+.5))*H]};
+ const seg=pts=>{g.beginPath();let on=false;for(const q of pts){if(!q){on=false;continue}on?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);on=true}g.stroke()};
+ const R=D.R,Rr=R*1.12,rad=a=>a*Math.PI/180;
+ g.lineWidth=2;g.strokeStyle='#6f9aa6';{const pts=[];for(let a=0;a<=360;a+=3)pts.push(pj(Math.sin(rad(a))*Rr,Math.cos(rad(a))*Rr,0));seg(pts)}
+ g.lineWidth=1;g.strokeStyle='#8fb0ba';g.beginPath();for(let a=0;a<360;a+=2.5){const l=a%30===0?.1:a%10===0?.06:.03,ca=Math.sin(rad(a)),sa=Math.cos(rad(a)),p=pj(ca*Rr*1.03,sa*Rr*1.03,0),q=pj(ca*Rr*(1.03+l),sa*Rr*(1.03+l),0);if(p&&q){g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1])}}g.stroke();
+ g.font='700 15px ui-monospace,Menlo,monospace';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#e9eef2';[['N',0],['E',90],['S',180],['O',270]].forEach(([n,a])=>{const q=pj(Math.sin(rad(a))*Rr*1.2,Math.cos(rad(a))*Rr*1.2,0);if(q)g.fillText(n,q[0],q[1])});
+ const A=m3Arcs(),Ra=R,Q=r=>pj(Math.sin(rad(r.az))*Math.cos(rad(r.alt))*Ra,Math.cos(rad(r.az))*Math.cos(rad(r.alt))*Ra,Math.sin(rad(r.alt))*Ra);
+ const pill=(x,y,t,c)=>{g.font='600 11px ui-monospace,Menlo,monospace';const w=g.measureText(t).width+8;g.fillStyle='rgba(8,12,16,.78)';g.beginPath();g.roundRect?g.roundRect(x-w/2,y-9,w,18,5):g.rect(x-w/2,y-9,w,18);g.fill();g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+.5)};
+ g.lineCap='round';g.setLineDash([5,6]);g.lineWidth=2.5;g.strokeStyle='rgba(185,198,228,.85)';seg(A.moon.map(Q));g.setLineDash([]);
+ for(let i=1;i<A.sun.length;i++){const a=Q(A.sun[i-1]),b=Q(A.sun[i]);if(!a||!b)continue;g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=8;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.strokeStyle=scala({K:A.sun[i].K});g.lineWidth=5;g.stroke()}
+ A.moon.forEach(r=>{if(r.t%180||!r.K)return;const q=Q(r);if(!q)return;g.fillStyle='#dfe5f2';g.beginPath();g.arc(q[0],q[1],3,0,7);g.fill();pill(q[0],q[1]-30,`${r.t/60}h ${Math.round(r.K/50)*50}K`,'#dfe5f2')});
+ A.sun.forEach(r=>{if(r.t%60)return;const q=Q(r);if(!q)return;g.fillStyle='#0d1216';g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(q[0],q[1],4,0,7);g.fill();g.stroke();if(r.t%120)return;pill(q[0],q[1]+((r.t/120)%2?17:-17),`${r.t/60}h ${Math.round(r.K/50)*50}K`,'#fff')});
+ const c0=pj(0,0,D.zc*M3.zex);
+ const mk=(r,col,lab,sun)=>{const q=Q(r);if(!q)return;if(c0){g.setLineDash([4,5]);g.lineWidth=1.5;g.strokeStyle='rgba(255,255,255,.8)';g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(c0[0],c0[1]);g.stroke();g.setLineDash([])}if(sun){g.fillStyle='rgba(255,197,49,.28)';g.beginPath();g.arc(q[0],q[1],20,0,7);g.fill()}g.fillStyle=col;g.strokeStyle='#0d1216';g.lineWidth=3;g.beginPath();g.arc(q[0],q[1],sun?11:9,0,7);g.stroke();g.fill();pill(q[0],q[1]+(sun?26:22),lab,col)};
+ const mn=moonAt(S.min);if(mn.alt>0)mk(mn,'#dfe5f2','Luna '+mn.alt.toFixed(0)+'°',false);
+ if(alt>-.8)mk({az,alt:Math.max(alt,0)},'#ffc531',`${hm(S.min)} ${alt.toFixed(0)}°${s0.comb?' '+Math.round(s0.comb.K/50)*50+'K':''}`,true);
+ if(c0){g.fillStyle='#fff';g.strokeStyle='#0d1216';g.lineWidth=3;g.beginPath();g.arc(c0[0],c0[1],6,0,7);g.stroke();g.fill()}
+ m3Status(az,alt,s0)}
+function m3Gest(cv){const P=new Map();let pd=0;const clampD=()=>{M3.dist=Math.max(25,Math.min(M3.R*8,M3.dist))},clampP=()=>{const r=Math.hypot(M3.px,M3.py);if(r>M3.R){M3.px*=M3.R/r;M3.py*=M3.R/r}};
+ const pan=(dx,dy)=>{const H=L$('mwrap').clientHeight,mpp=2*M3.dist*Math.tan(17.5*Math.PI/180)/H,y=M3.yaw*Math.PI/180,sp=Math.max(.3,Math.sin(M3.tilt*Math.PI/180));M3.px+=-dx*mpp*Math.cos(y)+dy*mpp/sp*-Math.sin(y);M3.py+=-dx*mpp*Math.sin(y)+dy*mpp/sp*Math.cos(y);clampP()};
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);pd=0;if(P.size===2){const a=[...P.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}};
+ cv.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
+  if(P.size===1){M3.yaw=(M3.yaw-(n[0]-o[0])*.4)%360;M3.tilt=Math.max(12,Math.min(88,M3.tilt+(n[1]-o[1])*.3));P.set(e.pointerId,n)}
+  else if(P.size===2){const ids=[...P.keys()],oldA=P.get(ids[0]),oldB=P.get(ids[1]);P.set(e.pointerId,n);const a=P.get(ids[0]),b=P.get(ids[1]),d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd>0&&d>0){M3.dist*=pd/d;clampD()}pd=d;pan((a[0]+b[0]-oldA[0]-oldB[0])/2,(a[1]+b[1]-oldA[1]-oldB[1])/2)}
+  m3Redraw()};
+ cv.onpointerup=cv.onpointercancel=e=>{P.delete(e.pointerId);pd=0};
+ cv.onwheel=e=>{e.preventDefault();M3.dist*=Math.exp(e.deltaY*.0012);clampD();m3Redraw()};
+ M3.zoom=f=>{M3.dist*=f;clampD();m3Redraw()}}
 
 // Esposimetro: formula della luce incidente N²/t = E·S/C
 const XC=250;
