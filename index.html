@@ -212,7 +212,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 11-12-A</p>
+<p class="note" id="ver">K-Sun versione 11-12-B</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Esposizione</span></button><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gelatine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gelatine</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="Mappa 3D delle ombre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> Mappa 3D</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
@@ -267,6 +267,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
  <div class="note" style="margin:0">Trascina per ruotare e inclinare. Le linee tratteggiate celesti sono la luna, quelle colorate il sole, con la temperatura colore ora per ora.</div>
  <div class="row"><b id="mtl" style="font:700 16px var(--mono);width:52px">--:--</b><input type="range" id="mtime" class="grow" min="0" max="1435" step="5" aria-label="Ora"><button type="button" id="mnow">Adesso</button></div>
  <div class="row"><label for="mrad">Raggio</label><select id="mrad"><option value="250">250 m</option><option value="400" selected>400 m</option><option value="600">600 m</option><option value="1000">1000 m</option></select><label for="mzex">Rilievo</label><select id="mzex"><option value="1">×1</option><option value="2">×2</option><option value="3">×3</option></select></div>
+ <div class="row"><span id="mpos" class="grow" style="font:12px var(--mono);color:var(--dim,#93a1ad)"></span><button type="button" id="mgps">Usa la mia posizione</button><button type="button" id="mreload">Ricarica</button></div>
  <div class="row"><label for="msty">Stile</label><select id="msty" class="grow"><option value="cont">Curve di livello</option><option value="solid">Solido</option></select><button type="button" id="mnord">Nord in alto</button></div>
  <div class="note" id="mst" style="margin:0" role="status"></div>
  <p class="note" style="margin:0">Terreno: tile Terrarium (AWS). Edifici: © collaboratori di OpenStreetMap; dove manca l’altezza si usa 9 m. Le ombre sono calcolate dal modello del sole, senza alberi.</p>
@@ -778,12 +779,19 @@ async function m3Terr(R,N){const z=14,n=2**z,[kx,ky]=m3km(),V=N+1,X=lon=>(lon+18
  const H=new Float32Array(V*V),cs=2*R/N;
  for(let j=0;j<V;j++)for(let i=0;i<V;i++){const gx=X(S.lon+(-R+i*cs)/kx)-.5,gy=Y(S.lat+(-R+j*cs)/ky)-.5,fx=Math.floor(gx),fy=Math.floor(gy),ax=gx-fx,ay=gy-fy;H[j*V+i]=px(fx,fy)*(1-ax)*(1-ay)+px(fx+1,fy)*ax*(1-ay)+px(fx,fy+1)*(1-ax)*ay+px(fx+1,fy+1)*ax*ay}
  return H}
-async function m3Blds(R){const[kx,ky]=m3km(),dla=R*1.05/ky,dlo=R*1.05/kx,q=`[out:json][timeout:25];way["building"](${S.lat-dla},${S.lon-dlo},${S.lat+dla},${S.lon+dlo});out geom tags;`,ac=new AbortController(),t=setTimeout(()=>ac.abort(),28000);
- try{const r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q),{signal:ac.signal});if(!r.ok)throw 0;const j=await r.json(),out=[];
-  for(const e of j.elements||[]){if(e.type!=='way'||!e.geometry||e.geometry.length<4)continue;let p=e.geometry.map(g=>[(g.lon-S.lon)*kx,(g.lat-S.lat)*ky]);const a=p[0],b=p[p.length-1];if(a[0]===b[0]&&a[1]===b[1])p.pop();if(p.length<3)continue;
-   const tg=e.tags||{},hh=parseFloat(tg.height),lv=parseFloat(tg['building:levels']);let h=9,est=true;if(isFinite(hh)&&hh>0){h=hh;est=false}else if(isFinite(lv)&&lv>0){h=lv*3.2+1;est=false}
-   let cx=0,cy=0;p.forEach(v=>{cx+=v[0];cy+=v[1]});cx/=p.length;cy/=p.length;if(Math.hypot(cx,cy)>R*1.05)continue;out.push({p,h:Math.min(h,400),est,cx,cy})}
-  out.sort((a,b)=>Math.hypot(a.cx,a.cy)-Math.hypot(b.cx,b.cy));return out.slice(0,1500)}finally{clearTimeout(t)}}
+const M3_OP=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+async function m3Blds(R){const[kx,ky]=m3km(),dla=R*1.05/ky,dlo=R*1.05/kx,bb=`${S.lat-dla},${S.lon-dlo},${S.lat+dla},${S.lon+dlo}`,q=`[out:json][timeout:25];(way["building"](${bb});relation["building"](${bb}););out geom tags;`;let j=null,err;
+ for(const u of M3_OP){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),22000);try{const r=await fetch(u+'?data='+encodeURIComponent(q),{signal:ac.signal});if(!r.ok)throw new Error('http '+r.status);j=await r.json();if(!j||!Array.isArray(j.elements))throw new Error('formato');break}catch(e){err=e;j=null}finally{clearTimeout(t)}}
+ if(!j)throw err||new Error('rete');
+ const out=[],add=(geo,tg)=>{if(!geo||geo.length<4)return;let p=geo.map(g=>[(g.lon-S.lon)*kx,(g.lat-S.lat)*ky]);const a=p[0],b=p[p.length-1];if(a[0]===b[0]&&a[1]===b[1])p.pop();if(p.length<3)return;
+  const hh=parseFloat(tg.height),lv=parseFloat(tg['building:levels']);let h=9,est=true;if(isFinite(hh)&&hh>0){h=hh;est=false}else if(isFinite(lv)&&lv>0){h=lv*3.2+1;est=false}
+  let cx=0,cy=0;p.forEach(v=>{cx+=v[0];cy+=v[1]});cx/=p.length;cy/=p.length;if(Math.hypot(cx,cy)>R*1.05)return;out.push({p,h:Math.min(h,400),est,cx,cy})};
+ for(const e of j.elements){const tg=e.tags||{};if(e.type==='way')add(e.geometry,tg);else if(e.type==='relation')for(const m of e.members||[])if(m.type==='way'&&m.role==='outer')add(m.geometry,tg)}
+ out.sort((a,b)=>Math.hypot(a.cx,a.cy)-Math.hypot(b.cx,b.cy));return out.slice(0,1500)}
+async function m3TerrOM(R,N){const[kx,ky]=m3km(),V=N+1,G=14,pts=[];for(let j=0;j<G;j++)for(let i=0;i<G;i++)pts.push([S.lat+(-R+2*R*j/(G-1))/ky,S.lon+(-R+2*R*i/(G-1))/kx]);
+ const el=[];for(let k=0;k<pts.length;k+=100){const c=pts.slice(k,k+100),r=await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${c.map(p=>p[0].toFixed(5)).join(',')}&longitude=${c.map(p=>p[1].toFixed(5)).join(',')}`);if(!r.ok)throw new Error('http '+r.status);const jj=await r.json();if(!jj.elevation||jj.elevation.length!==c.length)throw new Error('formato');el.push(...jj.elevation)}
+ const H=new Float32Array(V*V);for(let j=0;j<V;j++)for(let i=0;i<V;i++){const u=i/N*(G-1),v=j/N*(G-1),i0=Math.min(G-2,Math.floor(u)),j0=Math.min(G-2,Math.floor(v)),fx=u-i0,fy=v-j0,e=(a,b)=>el[b*G+a];H[j*V+i]=e(i0,j0)*(1-fx)*(1-fy)+e(i0+1,j0)*fx*(1-fy)+e(i0,j0+1)*(1-fx)*fy+e(i0+1,j0+1)*fx*fy}
+ return H}
 function m3Demo(R,N){const V=N+1,cs=2*R/N,H=new Float32Array(V*V);for(let j=0;j<V;j++)for(let i=0;i<V;i++){const x=-R+i*cs,y=-R+j*cs,g=(cx,cy,s,a)=>a*Math.exp(-((x-cx)**2+(y-cy)**2)/(2*s*s));H[j*V+i]=40+g(-R*.35,R*.4,R*.32,55)+g(R*.45,-R*.1,R*.28,38)+g(0,-R*.5,R*.2,16)+4*Math.sin(x/70)*Math.cos(y/90)}
  const B=[],rect=(cx,cy,w,d,a,h)=>{const c=Math.cos(a),s=Math.sin(a),p=[[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>[cx+u*c-v*s,cy+u*s+v*c]);B.push({p,h,est:false,cx,cy})};
  [[-60,40,22,14,.2,28],[10,50,16,16,0,18],[70,20,26,12,-.3,34],[-30,-40,18,24,.1,22],[40,-50,14,14,0,12],[-110,-10,12,26,.4,16],[110,-60,20,12,.2,26],[-20,110,24,12,0,30],[60,110,12,12,0,10],[-90,-100,16,16,.6,14],[0,0,10,10,0,42],[130,70,14,20,-.2,20]].forEach(a=>rect(...a.map((v,i)=>i<2||i===5?v*R/400:v)));
@@ -849,20 +857,23 @@ function m3Draw(){const D=M3.D,cv=L$('mcv');if(!D||!cv)return;const dpr=Math.min
  const mn=moonAt(S.min);if(mn.alt>0)mk(mn,'#dfe5f2','Luna '+mn.alt.toFixed(0)+'°',false);
  if(alt>-.8)mk({az,alt:Math.max(alt,0)},'#ffc531',`${hm(S.min)} ${alt.toFixed(0)}°${s0.comb?' '+Math.round(s0.comb.K/50)*50+'K':''}`,true);
  g.fillStyle='#fff';g.strokeStyle='#0d1216';g.lineWidth=3;g.beginPath();g.arc(c0[0],c0[1],6,0,7);g.stroke();g.fill();
- const nest=B.filter(b=>b.est).length;L$('mst').textContent=(D.demo?'DATI DIMOSTRATIVI. ':'')+`Sole ${alt.toFixed(1)}° · azimut ${Math.round(az)}° · ${nb} edifici${nest?` (${nest} con altezza stimata di 9 m)`:''} · curve ogni ${String(D.ci).replace('.',',')} m`+(alt<=0.2?' · Sole sotto l’orizzonte: tutto in ombra.':'');L$('mtl').textContent=hm(S.min)}
+ const nest=B.filter(b=>b.est).length;L$('mst').textContent=(D.demo?'DATI DIMOSTRATIVI. ':'')+(M3.src?M3.src+' ':'')+`Sole ${alt.toFixed(1)}° · azimut ${Math.round(az)}° · ${nb} edifici${nest?` (${nest} con altezza stimata di 9 m)`:''} · curve ogni ${String(D.ci).replace('.',',')} m`+(alt<=0.2?' · Sole sotto l’orizzonte: tutto in ombra.':'');L$('mtl').textContent=hm(S.min)}
 function shadowRoof(D,b,az,alt){const N=D.N,cs=D.cs,R=D.R;if(alt<=.2)return true;const dx=Math.sin(az*Math.PI/180),dy=Math.cos(az*Math.PI/180),ta=Math.tan(alt*Math.PI/180);for(let t=cs;t<R*2.2;t+=cs*.9){const rh=b.top+t*ta,i=Math.floor((b.cx+dx*t+R)/cs),j=Math.floor((b.cy+dy*t+R)/cs);if(i<0||j<0||i>=N||j>=N)break;if(D.surf[j*N+i]>rh+.05)return true}return false}
 const m3Redraw=()=>{if(M3.raf)return;M3.raf=requestAnimationFrame(()=>{M3.raf=0;m3Draw()})};
-async function m3Load(force){const R=M3.R,N=M3.N,key=[S.lat.toFixed(3),S.lon.toFixed(3),R].join(),st=L$('mst');if(!force&&M3.D&&M3.key===key){m3Redraw();return}
- const my=++M3.busy;let D;
- if(window.claude){const d=m3Demo(R,N);D=m3Build(d.H,d.B,true,R,N)}
- else{st.textContent='Scarico terreno ed edifici…';let T=null,B=[],e='';try{T=await m3Terr(R,N)}catch(x){e='terreno'}try{B=await m3Blds(R)}catch(x){e+=(e?' e ':'')+'edifici'}if(my!==M3.busy)return;
-  if(!T){T=new Float32Array((N+1)*(N+1))}D=m3Build(T,B,false,R,N);M3.err=e}
- M3.D=D;M3.key=key;M3.sh=null;m3Draw();if(M3.err&&!window.claude)st.textContent='Non riesco a scaricare '+M3.err+' (serve la connessione). Mostro quello che c’è. '+st.textContent}
+async function m3Load(force){const R=M3.R,N=M3.N,key=[S.lat.toFixed(3),S.lon.toFixed(3),R].join(),st=L$('mst');M3.pos();if(!force&&M3.D&&M3.key===key){m3Redraw();return}
+ const my=++M3.busy;let D;M3.src='';
+ if(window.claude){const d=m3Demo(R,N);D=m3Build(d.H,d.B,true,R,N);M3.src='Anteprima con dati dimostrativi: terreno ed edifici reali si vedono aprendo K-Sun dal tuo sito (GitHub Pages).'}
+ else{st.textContent='Scarico terreno ed edifici reali…';let T=null,B=[],ts='',bs='';
+  try{T=await m3Terr(R,N);ts='terreno AWS Terrarium (circa 10 m)'}catch(x){try{T=await m3TerrOM(R,N);ts='terreno Open-Meteo (circa 90 m, meno dettagliato)'}catch(y){ts='terreno NON disponibile ('+(y&&y.message||'rete')+')'}}
+  try{B=await m3Blds(R);bs=B.length+' edifici OpenStreetMap'}catch(x){bs='edifici NON disponibili ('+(x&&x.message||'rete')+')'}
+  if(my!==M3.busy)return;if(!T)T=new Float32Array((N+1)*(N+1));D=m3Build(T,B,false,R,N);M3.src='Dati: '+ts+'; '+bs+'.'+((!ts.startsWith('terreno A')&&!ts.startsWith('terreno O'))||bs.includes('NON')?' Controlla la connessione e premi Ricarica.':'')}
+ M3.D=D;M3.key=key;M3.sh=null;m3Draw()}
+M3.pos=()=>{const e=L$('mpos');if(e)e.textContent=`${S.name} · ${S.lat.toFixed(4)}, ${S.lon.toFixed(4)}`};
 function map3dInit(){const d=dlgInit('map','mopen','mclose',()=>{L$('mtime').value=S.min;L$('mrad').value=M3.R;M3.err='';m3Load(false);setTimeout(m3Redraw,60)});
  const cv=L$('mcv');cv.style.touchAction='none';
  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);M3.drag=[e.clientX,e.clientY]};cv.onpointermove=e=>{if(!M3.drag)return;M3.yaw=(M3.yaw+(e.clientX-M3.drag[0])*.45)%360;M3.tilt=Math.max(22,Math.min(86,M3.tilt-(e.clientY-M3.drag[1])*.3));M3.drag=[e.clientX,e.clientY];m3Redraw()};cv.onpointerup=cv.onpointercancel=()=>{M3.drag=null};
  L$('mtime').oninput=e=>{S.min=+e.target.value;now();m3Redraw()};L$('mnow').onclick=()=>{L$('now').click();L$('mtime').value=S.min;m3Redraw()};
- L$('mrad').onchange=e=>{M3.R=+e.target.value;m3Load(true)};L$('mzex').onchange=e=>{M3.zex=+e.target.value;m3Redraw()};L$('msty').onchange=e=>{M3.style=e.target.value;m3Redraw()};L$('mnord').onclick=()=>{M3.yaw=0;M3.tilt=52;m3Redraw()};
+ L$('mrad').onchange=e=>{M3.R=+e.target.value;m3Load(true)};L$('mzex').onchange=e=>{M3.zex=+e.target.value;m3Redraw()};L$('msty').onchange=e=>{M3.style=e.target.value;m3Redraw()};L$('mreload').onclick=()=>m3Load(true);L$('mgps').onclick=()=>{if(window.claude||!navigator.geolocation){L$('mst').textContent='La posizione si rileva solo aprendo K-Sun dal tuo sito.';return}L$('mst').textContent='Cerco la posizione…';navigator.geolocation.getCurrentPosition(p=>{setPos(p.coords.latitude,p.coords.longitude,'La mia posizione');setTimeout(()=>m3Load(true),150)},()=>{L$('mst').textContent='Posizione non disponibile: consentila nelle impostazioni del browser.'},{timeout:15000,maximumAge:6e4,enableHighAccuracy:true})};L$('mnord').onclick=()=>{M3.yaw=0;M3.tilt=52;m3Redraw()};
  addEventListener('resize',()=>{if(d.open)m3Redraw()})}
 
 // Esposimetro: formula della luce incidente N²/t = E·S/C
