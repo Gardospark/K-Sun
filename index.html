@@ -224,7 +224,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 12-12-B</p>
+<p class="note" id="ver">K-Sun versione 12-12-C</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Esposizione</span></button><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gelatine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gelatine</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="Mappa 3D delle ombre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> Mappa 3D</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
@@ -277,7 +277,7 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 <dialog id="map" class="dlg" aria-labelledby="maph"><div id="mwrap"><canvas id="mgl"></canvas><canvas id="mcv" role="img" aria-label="Mappa 3D con rilievo, edifici, ombre e archi di sole e luna"></canvas></div>
  <div class="mtop"><b id="maph">Mappa ombre</b><span id="mpos"></span><button type="button" id="mset" aria-label="Impostazioni"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button><button type="button" id="mclose" aria-label="Chiudi"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="mzm"><button type="button" id="mzin" aria-label="Avvicina">+</button><button type="button" id="mzout" aria-label="Allontana">−</button><button type="button" id="mnord" aria-label="Nord in alto"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l5 16-5-4-5 4z"/></svg></button><button type="button" id="mgps" aria-label="Usa la mia posizione"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
- <div class="mbot"><div id="mset-p" hidden><label for="mrad">Raggio</label><select id="mrad"><option value="250">250 m</option><option value="400" selected>400 m</option><option value="600">600 m</option><option value="1000">1000 m</option></select><label for="mzex">Rilievo</label><select id="mzex"><option value="1">×1</option><option value="2">×2</option><option value="3">×3</option></select><label for="msty">Stile</label><select id="msty"><option value="cont">Curve</option><option value="solid">Solido</option></select><button type="button" id="mreload">Ricarica</button></div>
+ <div class="mbot"><div id="mset-p" hidden><label for="mrad">Raggio</label><select id="mrad"><option value="250">250 m</option><option value="400" selected>400 m</option><option value="600">600 m</option><option value="1000">1000 m</option></select><label for="mzex">Rilievo</label><select id="mzex"><option value="1">×1</option><option value="2">×2</option><option value="3">×3</option></select><label for="msty">Stile</label><select id="msty"><option value="solid" selected>Solido</option><option value="cont">Curve</option></select><button type="button" id="mreload">Ricarica</button></div>
   <div class="mtm"><b id="mtl">--:--</b><input type="range" id="mtime" min="0" max="1435" step="5" aria-label="Ora"><button type="button" id="mnow">Adesso</button></div>
   <div id="mst" role="status"></div></div>
 </dialog>
@@ -778,7 +778,7 @@ function ocShot(){const v=L$('cvv');if(!v.videoWidth)return;const c=document.cre
 function ocrInit(){L$('cphotob').onclick=ocOpen;L$('cshot').onclick=ocShot;L$('cretake').onclick=ocOpen;L$('cstop').onclick=ocClose;L$('cgal').onclick=()=>L$('cfile').click();L$('cfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f){L$('cvv').hidden=true;L$('cshot').hidden=true;L$('cretake').hidden=false;ocrRun(f)}};L$('cal').addEventListener('close',ocClose)}
 
 // Mappa 3D delle ombre: terreno a curve di livello, edifici OpenStreetMap, ombre del sole e archi di sole e luna con le CCT
-const M3={R:400,N:128,style:'cont',zex:1,yaw:-35,tilt:52,dist:1760,px:0,py:0,D:null,key:'',sh:null,shk:'',busy:0,raf:0,drag:null,arc:null,arck:''};
+const M3={R:400,N:128,style:'solid',zex:1,yaw:-35,tilt:52,dist:1760,px:0,py:0,D:null,key:'',sh:null,shk:'',busy:0,raf:0,drag:null,arc:null,arck:''};
 const m3km=()=>[111320*Math.cos(S.lat*Math.PI/180),110574];
 function m3Tile(z,x,y){return new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);res(g.getImageData(0,0,256,256).data)}catch(e){rej(e)}};im.onerror=()=>rej(new Error('tile'));im.src=`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`})}
 async function m3Terr(R,N){const z=14,n=2**z,[kx,ky]=m3km(),V=N+1,X=lon=>(lon+180)/360*n*256,Y=lat=>{const r=lat*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n*256};
@@ -791,13 +791,14 @@ async function m3Terr(R,N){const z=14,n=2**z,[kx,ky]=m3km(),V=N+1,X=lon=>(lon+18
 const M3_OP=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 function m3Race(q){return new Promise((res,rej)=>{let fails=0,done=false;const acs=[];M3_OP.forEach((u,i)=>setTimeout(()=>{if(done)return;const ac=new AbortController();acs.push(ac);const t=setTimeout(()=>ac.abort(),20000);
  fetch(u+'?data='+encodeURIComponent(q),{signal:ac.signal}).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(j=>{if(!j||!Array.isArray(j.elements))throw new Error('formato');clearTimeout(t);if(!done){done=true;acs.forEach(x=>x!==ac&&x.abort());res(j)}}).catch(e=>{clearTimeout(t);if(!done&&++fails===M3_OP.length)rej(e)})},i*1500))})}
-async function m3Blds(R){const[kx,ky]=m3km(),dla=R*1.05/ky,dlo=R*1.05/kx,bb=`${S.lat-dla},${S.lon-dlo},${S.lat+dla},${S.lon+dlo}`,q=`[out:json][timeout:25];(way["building"](${bb});relation["building"](${bb}););out geom tags;`;const j=await m3Race(q);
+async function m3Blds(R){const[kx,ky]=m3km(),dla=R*1.05/ky,dlo=R*1.05/kx,bb=`${S.lat-dla},${S.lon-dlo},${S.lat+dla},${S.lon+dlo}`,q=`[out:json][timeout:25];(way["building"](${bb});relation["building"](${bb});way["natural"="water"](${bb});relation["natural"="water"](${bb});way["waterway"="riverbank"](${bb});way["landuse"="reservoir"](${bb});relation["landuse"="reservoir"](${bb}););out geom tags;`;const j=await m3Race(q);
  
- const out=[],add=(geo,tg)=>{if(!geo||geo.length<4)return;let p=geo.map(g=>[(g.lon-S.lon)*kx,(g.lat-S.lat)*ky]);const a=p[0],b=p[p.length-1];if(a[0]===b[0]&&a[1]===b[1])p.pop();if(p.length<3)return;
+ const out=[],water=[],isW=tg=>tg.natural==='water'||tg.waterway==='riverbank'||tg.landuse==='reservoir',addW=(geo,inner)=>{if(!geo||geo.length<3)return;water.push({p:geo.map(g=>[(g.lon-S.lon)*kx,(g.lat-S.lat)*ky]),inner})},add=(geo,tg)=>{if(!geo||geo.length<4)return;let p=geo.map(g=>[(g.lon-S.lon)*kx,(g.lat-S.lat)*ky]);const a=p[0],b=p[p.length-1];if(a[0]===b[0]&&a[1]===b[1])p.pop();if(p.length<3)return;
   const hh=parseFloat(tg.height),lv=parseFloat(tg['building:levels']);let h=9,est=true;if(isFinite(hh)&&hh>0){h=hh;est=false}else if(isFinite(lv)&&lv>0){h=lv*3.2+1;est=false}
   let cx=0,cy=0;p.forEach(v=>{cx+=v[0];cy+=v[1]});cx/=p.length;cy/=p.length;if(Math.hypot(cx,cy)>R*1.05)return;out.push({p,h:Math.min(h,400),est,cx,cy})};
- for(const e of j.elements){const tg=e.tags||{};if(e.type==='way')add(e.geometry,tg);else if(e.type==='relation')for(const m of e.members||[])if(m.type==='way'&&m.role==='outer')add(m.geometry,tg)}
- out.sort((a,b)=>Math.hypot(a.cx,a.cy)-Math.hypot(b.cx,b.cy));return out.slice(0,1500)}
+ for(const e of j.elements){const tg=e.tags||{};if(isW(tg)&&!tg.building){if(e.type==='way')addW(e.geometry,false);else if(e.type==='relation')for(const m of e.members||[])if(m.type==='way'&&(m.role==='outer'||m.role==='inner'))addW(m.geometry,m.role==='inner');continue}
+  if(e.type==='way')add(e.geometry,tg);else if(e.type==='relation')for(const m of e.members||[])if(m.type==='way'&&m.role==='outer')add(m.geometry,tg)}
+ out.sort((a,b)=>Math.hypot(a.cx,a.cy)-Math.hypot(b.cx,b.cy));const res=out.slice(0,1500);res.water=water;return res}
 async function m3TerrOM(R,N){const[kx,ky]=m3km(),V=N+1,G=14,pts=[];for(let j=0;j<G;j++)for(let i=0;i<G;i++)pts.push([S.lat+(-R+2*R*j/(G-1))/ky,S.lon+(-R+2*R*i/(G-1))/kx]);
  const el=[];for(let k=0;k<pts.length;k+=100){const c=pts.slice(k,k+100),r=await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${c.map(p=>p[0].toFixed(5)).join(',')}&longitude=${c.map(p=>p[1].toFixed(5)).join(',')}`);if(!r.ok)throw new Error('http '+r.status);const jj=await r.json();if(!jj.elevation||jj.elevation.length!==c.length)throw new Error('formato');el.push(...jj.elevation)}
  const H=new Float32Array(V*V);for(let j=0;j<V;j++)for(let i=0;i<V;i++){const u=i/N*(G-1),v=j/N*(G-1),i0=Math.min(G-2,Math.floor(u)),j0=Math.min(G-2,Math.floor(v)),fx=u-i0,fy=v-j0,e=(a,b)=>el[b*G+a];H[j*V+i]=e(i0,j0)*(1-fx)*(1-fy)+e(i0+1,j0)*fx*(1-fy)+e(i0,j0+1)*(1-fx)*fy+e(i0+1,j0+1)*fx*fy}
@@ -805,7 +806,7 @@ async function m3TerrOM(R,N){const[kx,ky]=m3km(),V=N+1,G=14,pts=[];for(let j=0;j
 function m3Demo(R,N){const V=N+1,cs=2*R/N,H=new Float32Array(V*V);for(let j=0;j<V;j++)for(let i=0;i<V;i++){const x=-R+i*cs,y=-R+j*cs,g=(cx,cy,s,a)=>a*Math.exp(-((x-cx)**2+(y-cy)**2)/(2*s*s));H[j*V+i]=40+g(-R*.35,R*.4,R*.32,55)+g(R*.45,-R*.1,R*.28,38)+g(0,-R*.5,R*.2,16)+4*Math.sin(x/70)*Math.cos(y/90)}
  const B=[],rect=(cx,cy,w,d,a,h)=>{const c=Math.cos(a),s=Math.sin(a),p=[[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>[cx+u*c-v*s,cy+u*s+v*c]);B.push({p,h,est:false,cx,cy})};
  [[-60,40,22,14,.2,28],[10,50,16,16,0,18],[70,20,26,12,-.3,34],[-30,-40,18,24,.1,22],[40,-50,14,14,0,12],[-110,-10,12,26,.4,16],[110,-60,20,12,.2,26],[-20,110,24,12,0,30],[60,110,12,12,0,10],[-90,-100,16,16,.6,14],[0,0,10,10,0,42],[130,70,14,20,-.2,20]].forEach(a=>rect(...a.map((v,i)=>i<2||i===5?v*R/400:v)));
- return{H,B}}
+ const lk=[];for(let a=0;a<28;a++){const t=a/28*6.2832;lk.push([ -R*.55+Math.cos(t)*R*.2*(1+.2*Math.sin(3*t)), -R*.5+Math.sin(t)*R*.12])}B.water=[{p:lk.map(([x,y])=>[x,y]),inner:false}];return{H,B}}
 const m3In=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
 function m3Build(Tabs,B,demo,R,N){const V=N+1,cs=2*R/N;let zmin=1e9,zmax=-1e9;for(const v of Tabs){if(v<zmin)zmin=v;if(v>zmax)zmax=v}
  const T=new Float32Array(V*V);for(let i=0;i<T.length;i++)T[i]=Tabs[i]-zmin;const rel=zmax-zmin,tc=new Float32Array(N*N),surf=new Float32Array(N*N),bm=new Int16Array(N*N);
@@ -822,7 +823,7 @@ function m3Build(Tabs,B,demo,R,N){const V=N+1,cs=2*R/N;let zmin=1e9,zmax=-1e9;fo
    ed(a,b,x,y,x+cs,y);ed(b,c,x+cs,y,x+cs,y+cs);ed(c,d,x+cs,y+cs,x,y+cs);ed(d,a,x,y+cs,x,y);
    if(P.length===2)sg.push(P[0][0],P[0][1],P[1][0],P[1][1],L);else if(P.length===4){sg.push(P[0][0],P[0][1],P[1][0],P[1][1],L,P[2][0],P[2][1],P[3][0],P[3][1],L)}}}
  si[N*N]=sg.length/5;
- return{R,N,V,cs,T,tc,surf,bm,B,demo,rel,zmin,ci,vc:Int32Array.from(vc),cx,cy,gx,gy,si,sg:Float32Array.from(sg),zc:surf[(N>>1)*N+(N>>1)]}}
+ return{R,N,V,cs,T,tc,surf,bm,B,water:B.water||[],demo,rel,zmin,ci,vc:Int32Array.from(vc),cx,cy,gx,gy,si,sg:Float32Array.from(sg),zc:surf[(N>>1)*N+(N>>1)]}}
 function m3Shadow(az,alt,terOnly){const D=M3.D,N=D.N,R=D.R,cs=D.cs,sh=new Uint8Array(N*N),SF=terOnly?D.tc:D.surf;if(alt<=0.2){sh.fill(1);return sh}
  const dx=Math.sin(az*Math.PI/180),dy=Math.cos(az*Math.PI/180),ta=Math.tan(alt*Math.PI/180);let zm=0;for(const v of SF)if(v>zm)zm=v;
  for(const k of D.vc){const x=D.cx[k],y=D.cy[k],h=SF[k];for(let t=cs;t<R*2.2;t+=cs*.9){const rh=h+t*ta;if(rh>zm)break;const px=x+dx*t,py=y+dy*t,i=Math.floor((px+R)/cs),j=Math.floor((py+R)/cs);if(i<0||j<0||i>=N||j>=N)break;if(SF[j*N+i]>rh+.05){sh[k]=1;break}}}
@@ -903,6 +904,9 @@ function map3dInit(){const ms=L$('mset');if(ms)ms.onclick=()=>{const p=L$('mset-
  L$('mrad').onchange=e=>{M3.R=+e.target.value;m3Load(true)};L$('mzex').onchange=e=>{M3.zex=+e.target.value;m3Redraw()};L$('msty').onchange=e=>{M3.style=e.target.value;m3Redraw()};L$('mreload').onclick=()=>m3Load(true);L$('mgps').onclick=()=>{if(window.claude||!navigator.geolocation){L$('mst').textContent='La posizione si rileva solo aprendo K-Sun dal tuo sito.';return}L$('mst').textContent='Cerco la posizione…';navigator.geolocation.getCurrentPosition(p=>{setPos(p.coords.latitude,p.coords.longitude,'La mia posizione');setTimeout(()=>m3Load(true),150)},()=>{L$('mst').textContent='Posizione non disponibile: consentila nelle impostazioni del browser.'},{timeout:15000,maximumAge:6e4,enableHighAccuracy:true})};L$('mnord').onclick=()=>{M3.yaw=0;M3.tilt=52;M3.px=M3.py=0;M3.dist=M3.R*4.4;m3Redraw()};
  addEventListener('resize',()=>{if(d.open)m3Redraw()})}
 
+function m3WaterCanvas(){const D=M3.D,R=D.R,S=1024,c=M3.wc||(M3.wc=document.createElement('canvas'));c.width=c.height=S;const g=c.getContext('2d'),k=S/(2*R);g.fillStyle='#000';g.fillRect(0,0,S,S);
+ for(const pass of[false,true]){g.fillStyle=pass?'#000':'#fff';for(const w of D.water){if(w.inner!==pass)continue;g.beginPath();w.p.forEach((q,i)=>i?g.lineTo((q[0]+R)*k,(q[1]+R)*k):g.moveTo((q[0]+R)*k,(q[1]+R)*k));g.closePath();g.fill()}}return c}
+
 // Mappa 3D in WebGL: terreno e edifici sulla GPU, curve di livello nello shader, ombre da texture; anello, archi e etichette in overlay 2D
 const GL3={gl:null,ok:false,tried:false,D:null,tex:null,L:{}};
 const m3VS=`attribute vec4 a_p;attribute vec3 a_n;uniform mat4 u_vp;uniform float u_zex;varying vec3 v_w;varying vec3 v_n;varying float v_hz;
@@ -915,7 +919,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform int u_mode;uniform vec3 u_sun;uniform float u_up;uniform sampler2D u_sh;uniform float u_R;uniform float u_ci;uniform float u_cs;uniform float u_solid;uniform vec3 u_T;uniform float u_f0;uniform float u_f1;
+uniform int u_mode;uniform vec3 u_sun;uniform float u_up;uniform sampler2D u_sh;uniform sampler2D u_w;uniform float u_rel;uniform float u_R;uniform float u_ci;uniform float u_cs;uniform float u_solid;uniform vec3 u_T;uniform float u_f0;uniform float u_f1;
 varying vec3 v_w;varying vec3 v_n;varying float v_hz;
 const vec3 BG=vec3(0.915,0.905,0.875);
 vec4 outc(vec3 c){float coc=smoothstep(u_f0,u_f1,length(v_w-u_T));return vec4(c,coc);}
@@ -926,7 +930,7 @@ void main(){
   float rr=length(v_w.xy);if(rr>u_R)discard;
   float sh=smoothstep(0.42,0.58,texture2D(u_sh,clamp((v_w.xy+u_R)/(2.0*u_R),0.0,1.0)).r);
   vec3 col;
-  if(u_solid>0.5){col=mix(vec3(0.66,0.68,0.72),vec3(0.96,0.95,0.92),lit);if(sh>0.5)col=col*0.3+vec3(0.04,0.06,0.11);}
+  if(u_solid>0.5){float hh=clamp(v_hz/max(u_rel,1.0),0.0,1.0);vec3 base=mix(vec3(0.80,0.84,0.73),vec3(0.93,0.89,0.80),hh);float slope=1.0-n.z;col=base*clamp(1.0+1.1*(lit-u_sun.z*u_up),0.5,1.3)*(1.0-0.2*slope);if(u_up<0.5)col=base*0.25;else if(sh>0.5)col=col*0.34+vec3(0.03,0.05,0.10);}
   else{vec3 litc=vec3(0.915,0.905,0.875),shc=vec3(0.17,0.21,0.31);col=u_up>0.5?mix(litc,shc,sh):shc*0.8;
    #ifdef GL_OES_standard_derivatives
    float x=v_hz/u_ci,d=max(fwidth(x),1e-4),l=(1.0-smoothstep(0.0,1.3,abs(fract(x-0.5)-0.5)/d))*smoothstep(0.0004,0.002,d);
@@ -936,7 +940,8 @@ void main(){
    col=mix(col,lc,l*0.8*fade);col=mix(col,ic,l5*0.95*f5);
    #endif
   }
-  col=mix(col,u_up>0.5?BG:vec3(0.136,0.168,0.248),smoothstep(u_R*0.82,u_R,rr));
+  {float wm=smoothstep(0.42,0.58,texture2D(u_w,clamp((v_w.xy+u_R)/(2.0*u_R),0.0,1.0)).r);vec3 wc=u_up>0.5?mix(vec3(0.05,0.17,0.36),vec3(0.03,0.08,0.18),sh):vec3(0.03,0.07,0.16);col=mix(col,wc,wm);}
+  col=mix(col,u_up>0.5?(u_solid>0.5?vec3(0.865,0.865,0.765):BG):vec3(0.136,0.168,0.248),smoothstep(u_R*0.82,u_R,rr));
   gl_FragColor=outc(col);return;}
  vec2 off=n.xy*u_cs*0.25;float sh=smoothstep(0.42,0.58,texture2D(u_sh,clamp((v_w.xy+off+u_R)/(2.0*u_R),0.0,1.0)).r);
  vec3 col;
@@ -951,7 +956,7 @@ void main(){vec4 c=texture2D(u_s,uv);float r=smoothstep(0.38,0.85,length((uv-0.5
 function m3GLInit(){GL3.tried=true;const cv=L$('mgl');let gl=null;try{gl=cv.getContext('webgl',{antialias:true,alpha:false})||cv.getContext('experimental-webgl')}catch(e){}if(!gl)return;
  gl.getExtension('OES_standard_derivatives');const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){GL3.err=gl.getShaderInfoLog(o);return null}return o};
  const v=sh(gl.VERTEX_SHADER,m3VS),f=sh(gl.FRAGMENT_SHADER,m3FS);if(!v||!f)return;const p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){GL3.err=gl.getProgramInfoLog(p);return}
- gl.useProgram(p);const L=GL3.L;['a_p','a_n'].forEach(n=>L[n]=gl.getAttribLocation(p,n));['u_vp','u_zex','u_mode','u_sun','u_up','u_sh','u_R','u_ci','u_cs','u_solid','u_T','u_f0','u_f1'].forEach(n=>L[n]=gl.getUniformLocation(p,n));
+ gl.useProgram(p);const L=GL3.L;['a_p','a_n'].forEach(n=>L[n]=gl.getAttribLocation(p,n));['u_vp','u_zex','u_mode','u_sun','u_up','u_sh','u_R','u_ci','u_cs','u_solid','u_T','u_f0','u_f1','u_w','u_rel'].forEach(n=>L[n]=gl.getUniformLocation(p,n));
  gl.enableVertexAttribArray(L.a_p);gl.enableVertexAttribArray(L.a_n);GL3.tex=gl.createTexture();GL3.gl=gl;GL3.prog=p;
  const pv=sh(gl.VERTEX_SHADER,m3PVS),pf=sh(gl.FRAGMENT_SHADER,m3PFS);if(!pv||!pf)return;const q=gl.createProgram();gl.attachShader(q,pv);gl.attachShader(q,pf);gl.linkProgram(q);if(!gl.getProgramParameter(q,gl.LINK_STATUS)){GL3.err=gl.getProgramInfoLog(q);return}
  GL3.pp=q;GL3.PL={a:gl.getAttribLocation(q,'a'),s:gl.getUniformLocation(q,'u_s'),px:gl.getUniformLocation(q,'u_px'),r:gl.getUniformLocation(q,'u_maxr'),asp:gl.getUniformLocation(q,'u_asp')};GL3.tri=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,GL3.tri);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);GL3.fb=gl.createFramebuffer();GL3.ok=true}
@@ -967,7 +972,7 @@ function m3Ear(p){const n=p.length,out=[];if(n<3)return out;if(n>150){for(let i=
  const idx=[...Array(n).keys()],cr=(A,B,C)=>(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]),inT=(q,A,B,C)=>cr(A,B,q)>=0&&cr(B,C,q)>=0&&cr(C,A,q)>=0;let g=0;
  while(idx.length>3&&g++<n*n){let ear=false;for(let a=0;a<idx.length;a++){const i0=idx[(a+idx.length-1)%idx.length],i1=idx[a],i2=idx[(a+1)%idx.length],A=p[i0],B=p[i1],C=p[i2];if(cr(A,B,C)<=1e-9)continue;let ok=true;for(const j of idx){if(j===i0||j===i1||j===i2)continue;if(inT(p[j],A,B,C)){ok=false;break}}if(ok){out.push(i0,i1,i2);idx.splice(a,1);ear=true;break}}if(!ear)break}
  if(idx.length===3)out.push(idx[0],idx[1],idx[2]);else if(idx.length>3)for(let i=1;i<idx.length-1;i++)out.push(idx[0],idx[i],idx[i+1]);return out}
-function m3Upload(){const gl=GL3.gl,D=M3.D;if(gl&&!GL3.tried)return;if(!gl||!D)return;GL3.D=D;const V=D.V,N=D.N,R=D.R,cs=D.cs,tv=new Float32Array(V*V*7);
+function m3Upload(){const gl=GL3.gl,D=M3.D;if(gl&&!GL3.tried)return;if(!gl||!D)return;GL3.D=D;{const wc=m3WaterCanvas();gl.activeTexture(gl.TEXTURE2);if(!GL3.wt)GL3.wt=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,GL3.wt);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,wc);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.activeTexture(gl.TEXTURE0)}const V=D.V,N=D.N,R=D.R,cs=D.cs,tv=new Float32Array(V*V*7);
  for(let j=0;j<V;j++)for(let i=0;i<V;i++){const i0=Math.max(0,i-1),i1=Math.min(N,i+1),j0=Math.max(0,j-1),j1=Math.min(N,j+1),dx=(D.T[j*V+i1]-D.T[j*V+i0])/((i1-i0)*cs),dy=(D.T[j1*V+i]-D.T[j0*V+i])/((j1-j0)*cs),l=Math.hypot(dx,dy,1),o=(j*V+i)*7;tv[o]=-R+i*cs;tv[o+1]=-R+j*cs;tv[o+2]=D.T[j*V+i];tv[o+3]=0;tv[o+4]=-dx/l;tv[o+5]=-dy/l;tv[o+6]=1/l}
  const ix=new Uint16Array(N*N*6);let q=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*V+i;ix[q++]=a;ix[q++]=a+1;ix[q++]=a+V+1;ix[q++]=a;ix[q++]=a+V+1;ix[q++]=a+V}
  const tri=[],ln=[],pv=(a,x,y,zb,h,nx,ny,nz)=>a.push(x,y,zb,h,nx,ny,nz);
@@ -988,7 +993,7 @@ function m3Draw(){const D=M3.D,wrap=L$('mwrap');if(!D||!wrap)return;const W=wrap
  if(GL3.D!==D)m3Upload();
  const s0=at(S.min),az=s0.az,alt=s0.alt,shk=[S.y,S.m,S.d,S.min,M3.R,S.lat.toFixed(3),S.lon.toFixed(3),D.demo].join();
  if(M3.shk!==shk||!M3.sh){M3.sh=1;M3.shk=shk;const cvs=m3ShadowCanvas(az,alt);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,GL3.tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cvs);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
- const C=m3Cam(W,H),fw=Math.max(2,Math.round(W*Math.min(1.5,dpr))),fh=Math.max(2,Math.round(H*Math.min(1.5,dpr)));m3FBO(fw,fh);gl.bindFramebuffer(gl.FRAMEBUFFER,GL3.fb);gl.viewport(0,0,fw,fh);(alt>0.2?gl.clearColor(.915,.905,.875,1):gl.clearColor(.136,.168,.248,1));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.useProgram(GL3.prog);gl.enableVertexAttribArray(L.a_p);gl.enableVertexAttribArray(L.a_n);const f0=Math.min(D.R*.75,M3.dist*.7);gl.uniform3f(L.u_T,C.T[0],C.T[1],C.T[2]);gl.uniform1f(L.u_f0,f0);gl.uniform1f(L.u_f1,f0*2);
+ const C=m3Cam(W,H),fw=Math.max(2,Math.round(W*Math.min(1.5,dpr))),fh=Math.max(2,Math.round(H*Math.min(1.5,dpr)));m3FBO(fw,fh);gl.bindFramebuffer(gl.FRAMEBUFFER,GL3.fb);gl.viewport(0,0,fw,fh);(alt>0.2?(M3.style==='solid'?gl.clearColor(.865,.865,.765,1):gl.clearColor(.915,.905,.875,1)):gl.clearColor(.136,.168,.248,1));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.useProgram(GL3.prog);gl.enableVertexAttribArray(L.a_p);gl.enableVertexAttribArray(L.a_n);const f0=Math.min(D.R*.75,M3.dist*.7);gl.uniform3f(L.u_T,C.T[0],C.T[1],C.T[2]);gl.uniform1f(L.u_f0,f0);gl.uniform1f(L.u_f1,f0*2);gl.uniform1i(L.u_w,2);gl.uniform1f(L.u_rel,Math.max(1,D.rel*M3.zex));
  const ar=az*Math.PI/180,al=alt*Math.PI/180;gl.uniformMatrix4fv(L.u_vp,false,C.vp);gl.uniform1f(L.u_zex,M3.zex);gl.uniform3f(L.u_sun,Math.sin(ar)*Math.cos(al),Math.cos(ar)*Math.cos(al),Math.sin(al));gl.uniform1f(L.u_up,alt>.2?1:0);gl.uniform1i(L.u_sh,0);gl.uniform1f(L.u_R,D.R);gl.uniform1f(L.u_ci,D.ci);gl.uniform1f(L.u_cs,D.cs);gl.uniform1f(L.u_solid,M3.style==='solid'?1:0);
  const at7=()=>{gl.vertexAttribPointer(L.a_p,4,gl.FLOAT,false,28,0);gl.vertexAttribPointer(L.a_n,3,gl.FLOAT,false,28,16)};
  gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
