@@ -257,7 +257,7 @@ section[aria-label=Posizione]{background:none;border:0;padding:0}#shtxt{margin-t
 </section>
 <section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 13-12-A</p>
+<p class="note" id="ver">K-Sun versione 13-12-B</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <nav id="bar" aria-label="Strumenti"><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Esposiz.</span></button><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gelatine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gelatine</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="Mappa 3D delle ombre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> Mappa 3D</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
@@ -1006,7 +1006,7 @@ void main(){
    #endif
   }
   {float wm=smoothstep(0.42,0.58,texture2D(u_w,clamp((v_w.xy+u_R)/(2.0*u_R),0.0,1.0)).r);vec3 wc=u_up>0.5?mix(vec3(0.05,0.17,0.36),vec3(0.03,0.08,0.18),sh):vec3(0.03,0.07,0.16);col=mix(col,wc,wm);}
-  col=mix(col,u_up>0.5?(u_solid>0.5?vec3(0.865,0.865,0.765):BG):vec3(0.136,0.168,0.248),smoothstep(u_R*0.82,u_R,rr));
+  col=mix(col,u_up>0.5?(u_solid>0.5?vec3(0.865,0.865,0.765):BG):vec3(0.136,0.168,0.248),smoothstep(u_R*0.94,u_R,rr));
   gl_FragColor=outc(col);return;}
  vec2 off=n.xy*u_cs*0.25;float sh=smoothstep(0.42,0.58,texture2D(u_sh,clamp((v_w.xy+off+u_R)/(2.0*u_R),0.0,1.0)).r);
  vec3 col;
@@ -1014,17 +1014,17 @@ void main(){
  else col=mix(vec3(0.34,0.36,0.43),vec3(0.95,0.94,0.9),lit*(1.0-0.92*sh));
  gl_FragColor=outc(col);}`;
 const m3PVS=`attribute vec2 a;varying vec2 uv;void main(){uv=a*0.5+0.5;gl_Position=vec4(a,0.0,1.0);}`;
-const m3PFS=`precision mediump float;uniform sampler2D u_s;uniform vec2 u_px;uniform float u_maxr;uniform float u_asp;varying vec2 uv;
-void main(){vec4 c=texture2D(u_s,uv);float r=smoothstep(0.38,0.85,length((uv-0.5)*vec2(u_asp,1.0)))*u_maxr;if(r<0.7){gl_FragColor=vec4(c.rgb,1.0);return;}
- vec3 acc=c.rgb;float ws=1.0;for(int i=0;i<16;i++){float fi=float(i);float an=fi*2.39996;float rr=sqrt((fi+0.5)/16.0)*r;vec2 o=vec2(cos(an),sin(an))*rr*u_px;acc+=texture2D(u_s,uv+o).rgb;ws+=1.0;}
- gl_FragColor=vec4(acc/ws,1.0);}`;
+const m3PFS=`precision mediump float;uniform sampler2D u_s;uniform vec2 u_px;uniform float u_maxr;uniform float u_asp;uniform vec3 u_bg;varying vec2 uv;
+void main(){float d=length((uv-0.5)*vec2(u_asp,1.0));float k=smoothstep(0.28,0.8,d);float r=k*u_maxr;vec3 acc=texture2D(u_s,uv).rgb;float ws=1.0;
+ if(r>0.6){for(int i=0;i<24;i++){float fi=float(i);float an=fi*2.39996;float rr=sqrt((fi+0.5)/24.0)*r;acc+=texture2D(u_s,uv+vec2(cos(an),sin(an))*rr*u_px).rgb;ws+=1.0;}}
+ vec3 c=acc/ws;c=mix(c,u_bg,smoothstep(0.5,0.95,d)*0.6);gl_FragColor=vec4(c,1.0);}`;
 function m3GLInit(){GL3.tried=true;const cv=L$('mgl');let gl=null;try{gl=cv.getContext('webgl',{antialias:true,alpha:false})||cv.getContext('experimental-webgl')}catch(e){}if(!gl)return;
  gl.getExtension('OES_standard_derivatives');const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){GL3.err=gl.getShaderInfoLog(o);return null}return o};
  const v=sh(gl.VERTEX_SHADER,m3VS),f=sh(gl.FRAGMENT_SHADER,m3FS);if(!v||!f)return;const p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){GL3.err=gl.getProgramInfoLog(p);return}
  gl.useProgram(p);const L=GL3.L;['a_p','a_n'].forEach(n=>L[n]=gl.getAttribLocation(p,n));['u_vp','u_zex','u_mode','u_sun','u_up','u_sh','u_R','u_ci','u_cs','u_solid','u_T','u_f0','u_f1','u_w','u_rel'].forEach(n=>L[n]=gl.getUniformLocation(p,n));
  gl.enableVertexAttribArray(L.a_p);gl.enableVertexAttribArray(L.a_n);GL3.tex=gl.createTexture();GL3.gl=gl;GL3.prog=p;
  const pv=sh(gl.VERTEX_SHADER,m3PVS),pf=sh(gl.FRAGMENT_SHADER,m3PFS);if(!pv||!pf)return;const q=gl.createProgram();gl.attachShader(q,pv);gl.attachShader(q,pf);gl.linkProgram(q);if(!gl.getProgramParameter(q,gl.LINK_STATUS)){GL3.err=gl.getProgramInfoLog(q);return}
- GL3.pp=q;GL3.PL={a:gl.getAttribLocation(q,'a'),s:gl.getUniformLocation(q,'u_s'),px:gl.getUniformLocation(q,'u_px'),r:gl.getUniformLocation(q,'u_maxr'),asp:gl.getUniformLocation(q,'u_asp')};GL3.tri=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,GL3.tri);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);GL3.fb=gl.createFramebuffer();GL3.ok=true}
+ GL3.pp=q;GL3.PL={a:gl.getAttribLocation(q,'a'),s:gl.getUniformLocation(q,'u_s'),px:gl.getUniformLocation(q,'u_px'),r:gl.getUniformLocation(q,'u_maxr'),asp:gl.getUniformLocation(q,'u_asp'),bg:gl.getUniformLocation(q,'u_bg')};GL3.tri=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,GL3.tri);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);GL3.fb=gl.createFramebuffer();GL3.ok=true}
 function m3FBO(w,h){const gl=GL3.gl;if(GL3.fw===w&&GL3.fh===h)return;GL3.fw=w;GL3.fh=h;if(GL3.ft)gl.deleteTexture(GL3.ft);if(GL3.fr)gl.deleteRenderbuffer(GL3.fr);
  GL3.ft=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,GL3.ft);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
  GL3.fr=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,GL3.fr);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,GL3.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,GL3.ft,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,GL3.fr);gl.activeTexture(gl.TEXTURE0)}
@@ -1066,7 +1066,7 @@ function m3Draw(){const D=M3.D,wrap=L$('mwrap');if(!D||!wrap)return;const W=wrap
  if(GL3.nB){gl.uniform1i(L.u_mode,1);gl.bindBuffer(gl.ARRAY_BUFFER,GL3.bb);at7();gl.drawArrays(gl.TRIANGLES,0,GL3.nB)}
  gl.disable(gl.POLYGON_OFFSET_FILL);
  if(GL3.nL){gl.uniform1i(L.u_mode,2);gl.bindBuffer(gl.ARRAY_BUFFER,GL3.bl);at7();gl.drawArrays(gl.LINES,0,GL3.nL)}
- gl.disable(gl.DEPTH_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,gc.width,gc.height);gl.useProgram(GL3.pp);gl.disableVertexAttribArray(L.a_n);gl.enableVertexAttribArray(GL3.PL.a);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,GL3.ft);gl.uniform1i(GL3.PL.s,1);gl.uniform2f(GL3.PL.px,1/fw,1/fh);gl.uniform1f(GL3.PL.asp,fw/fh);gl.uniform1f(GL3.PL.r,(9*Math.min(1.5,dpr)*0.45));gl.bindBuffer(gl.ARRAY_BUFFER,GL3.tri);gl.vertexAttribPointer(GL3.PL.a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(GL3.PL.a);gl.activeTexture(gl.TEXTURE0);
+ gl.disable(gl.DEPTH_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,gc.width,gc.height);gl.useProgram(GL3.pp);gl.disableVertexAttribArray(L.a_n);gl.enableVertexAttribArray(GL3.PL.a);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,GL3.ft);gl.uniform1i(GL3.PL.s,1);gl.uniform2f(GL3.PL.px,1/fw,1/fh);gl.uniform1f(GL3.PL.asp,fw/fh);gl.uniform1f(GL3.PL.r,14*Math.min(1.5,dpr));{const bgc=alt>0.2?(M3.style==='solid'?[.865,.865,.765]:[.915,.905,.875]):[.136,.168,.248];gl.uniform3f(GL3.PL.bg,bgc[0],bgc[1],bgc[2])}gl.bindBuffer(gl.ARRAY_BUFFER,GL3.tri);gl.vertexAttribPointer(GL3.PL.a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(GL3.PL.a);gl.activeTexture(gl.TEXTURE0);
  // overlay 2D
  const g=oc.getContext('2d'),m=C.vp;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
  const pj=(x,y,z)=>{const w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<=.05)return null;return[((m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5+.5)*W,(1-((m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5+.5))*H]};
