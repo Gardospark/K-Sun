@@ -225,10 +225,20 @@ section[aria-label="Ora e data"]{grid-column:2;grid-row:5}
 #map #mres{position:absolute;z-index:3;left:10px;right:10px;top:calc(56px + env(safe-area-inset-top,0px));margin:0;padding:4px;list-style:none;background:#fffffff2;border-radius:14px;box-shadow:0 8px 28px #0004;max-height:46vh;overflow:auto}#map #mres[hidden]{display:none}
 #map #mres button{width:100%;min-height:44px;border:0;border-radius:10px;background:transparent;text-align:left;justify-content:flex-start;font:600 14px system-ui;display:flex;flex-direction:column;align-items:flex-start;padding:6px 10px;backdrop-filter:none}#map #mres small{font-weight:400;color:#555;font-size:12px}#map #mres li.src{padding:4px 10px;font:11px system-ui;color:#555}
 #map .mpl{position:absolute;z-index:2;left:14px;top:calc(56px + env(safe-area-inset-top,0px));font:11px var(--mono);color:#333;text-shadow:0 0 4px #fff,0 0 4px #fff;pointer-events:none;max-width:60%}#map .mpl b{font:600 12px system-ui}#map #mpos{font:inherit;text-shadow:inherit}
-.dof{position:absolute;inset:0;pointer-events:none;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(3px)}
-#map .d1{-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 45vmin,#000 75vmin);mask-image:radial-gradient(circle at 50% 50%,transparent 45vmin,#000 75vmin)}
-#map .d2{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 65vmin,#000 100vmin);mask-image:radial-gradient(circle at 50% 50%,transparent 65vmin,#000 100vmin)}
-#map .d3{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 90vmin,#000 135vmin);mask-image:radial-gradient(circle at 50% 50%,transparent 90vmin,#000 135vmin)}
+button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0;appearance:none;-webkit-appearance:none;width:100%}
+.tl.on{box-shadow:0 0 0 1px var(--sun) inset}
+.hero .domew{width:min(100%,196px)!important}
+#ohbox[style*=hidden]{display:none}
+@media(min-width:640px){.hero .domew{width:min(100%,440px)!important}}
+.eph2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.eph2 h3{margin:0 0 6px;font:600 11px "Barlow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+.eph2 .eph{display:block;min-height:0!important}
+.eph2 .eph>div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;min-height:0;padding:4px 0;border-bottom:1px solid var(--line);font-size:12px;overflow-wrap:normal}
+.eph2 .eph span{font-size:10px;white-space:nowrap}
+.eph2 .eph>div b,.eph2 .eph>div{white-space:nowrap}
+.eph2 .eph>div[style]{white-space:normal;display:block;border:0}
+.thr{display:flex;align-items:center;justify-content:space-between;gap:10px}.thr h2{margin:0}.thr button{min-height:34px;padding:0 14px;font-size:13px}
+.gcard.top{border-color:var(--sun)!important;box-shadow:0 0 0 1px var(--sun),0 0 18px #ffc53133}.gcard.top .gh span{color:var(--sun)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <div class="wrap">
@@ -267,15 +277,10 @@ section[aria-label="Ora e data"]{grid-column:2;grid-row:5}
   </section>
 <section class="panel"><h2>Altezza del sole e temperatura colore nella giornata</h2><svg id="chart"></svg>
  <div class="leg"><span style="color:var(--fg)">━ combinata</span><span style="color:var(--sun)">━ sole diretto</span><span style="color:var(--sky)">━ cielo</span><span>area = altezza del sole</span><span style="color:#b9c6e4">- - altezza della luna</span></div></section>
-<section class="panel" aria-label="Sole"><h2>Sole</h2>
- <div class="eph" id="eph"></div>
-</section>
-<section class="panel" aria-label="Luna"><h2 id="mtitle">Luna</h2>
- <div class="eph" id="meph"></div>
-</section>
-<section class="panel"><h2 id="th">Ora per ora</h2><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section class="panel" aria-label="Sole e luna"><div class="eph2"><div><h3>Sole</h3><div class="eph" id="eph"></div></div><div><h3 id="mtitle">Luna</h3><div class="eph" id="meph"></div></div></div></section>
+<section class="panel"><div class="thr"><h2 id="th">Ora per ora</h2><button type="button" id="tshare">Condividi</button></div><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 14-12-E</p>
+<p class="note" id="ver">K-Sun versione 15-12-A</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <nav id="bar" aria-label="Strumenti"><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Esposiz.</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gelatine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gelatine</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="Mappa 3D delle ombre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> Mappa 3D</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
@@ -288,7 +293,7 @@ section[aria-label="Ora e data"]{grid-column:2;grid-row:5}
  <div class="row"><label for="xsolve">Calcola</label><select id="xsolve" class="grow"></select></div>
  <div class="xout" role="status"><div id="xres"></div><div id="xsub"></div><div id="xsum"></div></div>
  <div class="row" id="xr-fps"><label for="xfps">Fotogrammi al secondo</label><select id="xfps" class="grow"></select></div>
- <div class="col" id="xr-ang" style="gap:6px"><div class="sl"><label for="xang"><span>Angolo otturatore</span> <output id="xangO"></output></label><input type="range" id="xang" min="1" max="360" step="0.1"></div><div class="row chips"><button type="button" data-ang="45">45°</button><button type="button" data-ang="90">90°</button><button type="button" data-ang="144">144°</button><button type="button" data-ang="172.8">172.8°</button><button type="button" data-ang="180">180°</button><button type="button" data-ang="270">270°</button><button type="button" data-ang="360">360°</button></div></div>
+ <div class="col" id="xr-ang" style="gap:6px"><div class="sl"><label for="xang"><span>Angolo otturatore</span> <output id="xangO"></output></label><input type="range" id="xang" min="1" max="360" step="0.1"></div><div class="row chips"><button type="button" data-ang="90">90°</button><button type="button" data-ang="172.8">172.8°</button><button type="button" data-ang="180">180°</button><button type="button" data-ang="360">360°</button></div></div>
  <div class="sl" id="xr-t"><label for="xt"><span>Tempo di posa</span> <output id="xtO"></output></label><input type="range" id="xt" min="0" step="1"></div>
  <div class="sl" id="xr-n"><label for="xn"><span id="xnl">Diaframma</span> <output id="xnO"></output></label><input type="range" id="xn" min="0" step="1"></div>
  <div class="sl" id="xr-iso"><label for="xiso"><span>ISO</span> <output id="xisoO"></output></label><input type="range" id="xiso" min="0" step="1"></div>
@@ -325,7 +330,7 @@ section[aria-label="Ora e data"]{grid-column:2;grid-row:5}
  <div class="row"><button type="button" id="permok" style="border-color:var(--sun);color:var(--sun)">Consenti e aggiorna</button><button type="button" id="permno">Non ora</button></div>
  <p class="note" style="margin:0">Se un permesso è già concesso, il telefono non lo richiede di nuovo. Per cambiarlo: Impostazioni del telefono, poi il browser o l’app K-Sun.</p>
 </div></dialog>
-<dialog id="map" class="dlg" aria-labelledby="maph"><div id="mwrap"><canvas id="mgl"></canvas><div class="dof d1"></div><div class="dof d2"></div><div class="dof d3"></div><canvas id="mcv" role="img" aria-label="Mappa 3D con rilievo, edifici, ombre e archi di sole e luna"></canvas></div>
+<dialog id="map" class="dlg" aria-labelledby="maph"><div id="mwrap"><canvas id="mgl"></canvas><canvas id="mcv" role="img" aria-label="Mappa 3D con rilievo, edifici, ombre e archi di sole e luna"></canvas></div>
  <div class="mtop"><form id="msform" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><input id="mq" type="search" placeholder="Cerca luogo o indirizzo" aria-label="Cerca un luogo o un indirizzo" autocomplete="off" enterkeyhint="search"></form><button type="button" id="mset" aria-label="Impostazioni"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button><button type="button" id="mclose" aria-label="Chiudi"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <ul id="mres" hidden></ul><div class="mpl"><b id="maph">Mappa ombre</b> <span id="mpos"></span></div><div class="mzm"><button type="button" id="mzin" aria-label="Avvicina">+</button><button type="button" id="mzout" aria-label="Allontana">−</button><button type="button" id="mnord" aria-label="Nord in alto"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l5 16-5-4-5 4z"/></svg></button><button type="button" id="mgps" aria-label="Usa la mia posizione"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
  <div class="mbot"><div id="mset-p" hidden><label for="mrad">Raggio</label><select id="mrad"><option value="250">250 m</option><option value="400" selected>400 m</option><option value="600">600 m</option><option value="1000">1000 m</option></select><label for="mzex">Rilievo</label><select id="mzex"><option value="1">×1</option><option value="2">×2</option><option value="3">×3</option></select><label for="msty">Stile</label><select id="msty"><option value="solid" selected>Solido</option><option value="sat">Satellite 3D</option><option value="cont">Curve</option></select><button type="button" id="mreload">Ricarica</button></div>
@@ -783,14 +788,16 @@ function gCands(brand,delta){const out=[],fams=delta<0?['B']:['O','S'];
   for(let i=0;i<L.length;i++){out.push({g:[L[i]],sum:L[i].m,T:L[i].t/100});for(let j=i;j<L.length;j++)out.push({g:[L[i],L[j]],sum:L[i].m+L[j].m,T:L[i].t/100*L[j].t/100})}}
  out.forEach(c=>{c.res=Math.abs(delta-c.sum);c.st=-Math.log2(c.T);c.score=c.res+10*c.st+5*(c.g.length-1)});return out}
 function gName(c){const q=c.g.map(g=>g.n),nm=c.g.map(g=>g.nm);if(c.g.length===2&&q[0]===q[1])return`2 × ${q[0]} <small>(2 × ${nm[0]})</small>`;return q.join(' + ')+` <small>(${nm.join(' + ')})</small>`}
-function gCard(brand,ks,delta,c,tag){const kr=1e6/(gM(ks)+c.sum),d=kr-1e6/(gM(ks)+delta);return`<div class="gcard"><div class="gh"><b>${brand}</b><span>${tag}</span></div><div class="gbig">${gName(c)}</div><div class="gl">Somma ${gS(c.sum)} mired · luce risultante <b>${f0(Math.round(kr/10)*10)} K</b> (${Math.abs(d)<5?'in linea':gS(Math.round(d/10)*10)+' K dal bersaglio'})</div><div class="gl">Perdita ${gF(c.st)} stop (trasmissione ${gF(c.T*100,0)}%). Compensa aprendo di ${gF(c.st)} stop o alzando ISO/luce.</div></div>`}
+function gCard(brand,ks,delta,c,tag,top){const kr=1e6/(gM(ks)+c.sum),d=kr-1e6/(gM(ks)+delta);return`<div class="gcard${top?' top':''}"><div class="gh"><b>${brand}</b><span>${top?'★ Più vicina · ':''}${tag}</span></div><div class="gbig">${gName(c)}</div><div class="gl">Somma ${gS(c.sum)} mired · luce risultante <b>${f0(Math.round(kr/10)*10)} K</b> (${Math.abs(d)<5?'in linea':gS(Math.round(d/10)*10)+' K dal bersaglio'})</div><div class="gl">Perdita ${gF(c.st)} stop (trasmissione ${gF(c.T*100,0)}%). Compensa aprendo di ${gF(c.st)} stop o alzando ISO/luce.</div></div>`}
 function gelCalc(){const ks=+L$('gk').value,src=L$('gt').value;L$('gmanrow').hidden=src!=='man';const out=L$('gres'),now=L$('gnow');
  try{localStorage.setItem('ksun-gel',JSON.stringify({k:ks,t:src,m:+L$('gm').value}))}catch(e){}
  if(!(ks>=1500&&ks<=20000)){now.textContent='Inserisci la CCT della luce di partenza (1500–20000 K).';out.textContent='';return}
  const t=tgtNow(src);if(!t){now.textContent=src==='man'?'Inserisci la CCT desiderata.':`${GT[src]} non disponibile in questo momento (${S.name}, ${hm(S.min)}): cambia ora o obiettivo.`;out.textContent='';return}
  now.textContent=src==='man'?`Obiettivo: ${f0(t.K)} K`:`${GT[src]} adesso: ${fK(t.K)} · ${S.name} · ${String(S.d).padStart(2,'0')}/${String(S.m).padStart(2,'0')} ${hm(S.min)}${CAL.on&&CAL.off[src]?' · con taratura':''}`;
  const delta=gM(t.K)-gM(ks);let h=`<div class="gsum"><div class="gbig">${gS(delta)} mired</div><div>${gM(ks).toFixed(0)} mired (${f0(ks)} K) → ${gM(t.K).toFixed(0)} mired (${fK(t.K)}): ${Math.abs(delta)<6?'nessuna gelatina necessaria':delta<0?'serve un CTB (raffredda, alza i kelvin)':'serve un CTO (scalda, abbassa i kelvin)'}.</div></div>`;
- if(Math.abs(delta)>=6)for(const b of Object.keys(GEL)){const c=gCands(b,delta);if(!c.length)continue;const best=c.slice().sort((x,y)=>x.score-y.score)[0],prec=c.slice().sort((x,y)=>x.res-y.res||x.st-y.st)[0];h+=gCard(b,ks,delta,best,'Consigliata');if(prec!==best&&prec.res+3<best.res)h+=gCard(b,ks,delta,prec,'Più precisa')}
+ if(Math.abs(delta)>=6){const cards=[];for(const b of Object.keys(GEL)){const c=gCands(b,delta);if(!c.length)continue;const best=c.slice().sort((x,y)=>x.score-y.score)[0],prec=c.slice().sort((x,y)=>x.res-y.res||x.st-y.st)[0];cards.push({b,c:best,tag:'Consigliata'});if(prec!==best&&prec.res+3<best.res)cards.push({b,c:prec,tag:'Più precisa'})}
+  let ti=-1,tr=1e9;cards.forEach((k,i)=>{if(k.c.res<tr-1e-9||(Math.abs(k.c.res-tr)<1e-9&&ti>=0&&k.c.st<cards[ti].c.st)){tr=k.c.res;ti=i}});
+  cards.forEach((k,i)=>h+=gCard(k.b,ks,delta,k.c,k.tag,i===ti))}
  out.innerHTML=h;gelLib()}
 let gTab='Lee',gSel=null;
 function gelLib(){const L=L$('glib'),ks=+L$('gk').value,t=tgtNow(L$('gt').value);let h='<div class="gtabs">'+Object.keys(GEL).map(b=>`<button type="button" data-b="${b}" aria-pressed="${b===gTab}">${b}</button>`).join('')+'</div><div class="gscroll"><table class="gtab"><tr><th>N°</th><th>Nome</th><th>Mired</th><th>T %</th><th>Stop</th></tr>';
@@ -1277,7 +1284,7 @@ function moonBox(){const k=moonK(),l=k.l,v=l?Math.round(l.K/10)*10+'K':'—',sub
  return`<div class="read"><div class="sw" style="background:${l?rgb(l):'#222d35'};opacity:${k.now?1:.45}"></div><div class="b"><div class="n">Luna diretta</div><div class="k"${k.now?'':' style="color:var(--mut)"'}>${v}</div><small>${sub}</small></div></div>`}
 function moonNow(){const m=moonAt(S.min),ms=utc(S.y,S.m,S.d,S.min),w=skyAt(ms,false),l=moonLight(m,w.haze,w.c,w.v);
  moonDraw(m);$('mpct').textContent=Math.round(m.illum*100)+'%';$('mphase').setAttribute('aria-label',phaseName(m));
- $('mtitle').textContent=`Luna · ${phaseName(m)} ${Math.round(m.illum*100)}%`;
+ $('mtitle').textContent=`Luna · ${Math.round(m.illum*100)}%`;
  const e=(a,v)=>`<div><span>${a}</span>${v}</div>`,t=v=>v===undefined?'—':hm(Math.floor(v)),day=x=>x?new Date(x+tzOff(x)*6e4).toLocaleDateString('it-IT',{day:'numeric',month:'short',timeZone:'UTC'}):'—',k=moonK();
  $('meph').innerHTML=e('Altezza',m.alt.toFixed(1)+'°')+e('Sorge',t(MEV.rise))+e('Tramonta',t(MEV.set))+e('K diretta',k.l?Math.round(k.l.K/10)*10+' K':'—')+e('K al suolo',k.l?Math.round(k.l.ground/10)*10+' K':'—')+e('Prossima piena',day(MNEXT[1]))+(k.l&&!k.now?'<div style="grid-column:1/-1;color:var(--mut);font-size:11px">Luna sotto l\'orizzonte: K previsti al culmine delle '+hm(k.at)+'</div>':'')}
 function events(m=S.m,d=S.d){const alt=t=>solar(utc(S.y,m,d,t),S.lat,S.lon).alt;let r={},p=alt(0),mx=-99;for(let t=2;t<=1440;t+=2){const a=alt(t);if(a>mx){mx=a;r.noon=t}if(p<-.833&&a>=-.833&&r.rise===undefined)r.rise=t-2+2*(-.833-p)/(a-p);if(p>=-.833&&a<-.833)r.set=t-2+2*(p+.833)/(p-a);p=a}r.max=mx;return r}
@@ -1337,17 +1344,24 @@ function chart(){const W=CW=Math.max(300,$('chart').clientWidth||900),H=300,l=44
  const s=$('chart');s.setAttribute('viewBox',`0 0 ${W} 302`);s.innerHTML=h}
 function table(){let h='';for(let i=0;i<24;i++){const s=at(i*60);h+=`<tr tabindex="0" data-t="${i*60}" class="${s.alt<-.833?'night':''}"><td><i class="d" style="background:${scala(s.comb)}"></i>${hm(i*60)}</td><td style="text-align:left">${NOMI[kind(s.w.c,s.w.v)]}${s.w.real?' '+Math.round(s.w.tot)+'%':S.live?' (manuale)':''}</td><td>${s.alt.toFixed(1)}°</td><td>${s.az.toFixed(0)}°</td><td>${kt(s.sun)}</td><td>${kt(s.sky)}</td><td><b>${kt(s.comb)}</b></td><td>${s.comb?(s.comb.duv>=0?'+':'')+s.comb.duv.toFixed(4):'—'}</td><td>${s.comb?lux(s.comb.lux):'—'}</td><td>${(l=>l?Math.round(l.K/10)*10:'—')(moonLight(moonAt(i*60),s.w.haze,s.w.c,s.w.v))}</td></tr>`}
  $('tb').innerHTML=h;$('th').textContent=`Ora per ora, ${S.d}/${S.m}/${S.y}`}
-let EV;
+function tableText(){const p=n=>String(n).padStart(2,' '),L=[`K-Sun · ${S.name||''} · ${String(S.d).padStart(2,'0')}/${String(S.m).padStart(2,'0')}/${S.y}`,'Ora   Alt   Az  Sole  Cielo  Comb.   Lux  Luna'];
+ for(let i=0;i<24;i++){const s=at(i*60),l=moonLight(moonAt(i*60),s.w.haze,s.w.c,s.w.v);L.push(hm(i*60)+' '+s.alt.toFixed(0).padStart(4)+'° '+s.az.toFixed(0).padStart(4)+'° '+kt(s.sun).padStart(6)+kt(s.sky).padStart(7)+kt(s.comb).padStart(7)+(s.comb?lux(s.comb.lux):'—').padStart(7)+(l?String(Math.round(l.K/10)*10):'—').padStart(6))}
+ L.push('K = kelvin · lux sulla combinata');return L.join('\n')}
+async function tableShare(){const t=tableText(),b=$('tshare');try{if(navigator.share){await navigator.share({title:'K-Sun ora per ora',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t);b.textContent='Copiata';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');b.textContent='Copiata'}catch(_){b.textContent='Non riuscito'}ta.remove()}setTimeout(()=>b.textContent='Condividi',1800)}
+$('tshare').onclick=tableShare;
+let EV;let PRI='sun';try{const v=localStorage.getItem('ksun-pri');if(['sun','sky','comb','moon'].includes(v))PRI=v}catch(e){}
+const PRN={sun:'SOLE',sky:'CIELO',comb:'COMBINATA',moon:'LUNA'};
 function now(){const c=at(S.min);dome(c,EV);moonNow();expCalc();
- {const mk=moonK(),ml=mk.l,tile=(n,o,on,dim)=>`<div class="tl${on?' on':''}${dim?' off':''}"><i style="background:${rgb(o)};opacity:${dim?.45:1}"></i><span>${n}</span><b>${o?kt(o):'—'}</b></div>`;
-  $('reads').innerHTML=tile('SOLE',c.sun)+tile('CIELO',c.sky)+tile('COMB.',c.comb,true)+tile('LUNA',ml,false,!mk.now);
+ {const mk=moonK(),ml=mk.l,tile=(p,n,o,dim)=>`<button type="button" class="tl${PRI===p?' on':''}${dim?' off':''}" data-p="${p}" aria-pressed="${PRI===p}" aria-label="${PRN[p]}: lettura prioritaria"><i style="background:${rgb(o)};opacity:${dim?.45:1}"></i><span>${n}</span><b>${o?kt(o):'—'}</b></button>`;
+  $('reads').innerHTML=tile('sun','SOLE',c.sun)+tile('sky','CIELO',c.sky)+tile('comb','COMB.',c.comb)+tile('moon','LUNA',ml,!mk.now);
   const K=o=>o?Math.min(100,Math.max(0,(Math.min(o.K,1e5)-2000)/80)):null,pos=(o,n,cl,top)=>{const p=K(o);return p===null?'':`<i class="tk" style="left:${p}%"></i><span class="mk" style="left:${p}%;top:${top}px">${n} ${kt(o)}</span>`};
-  const cb=c.comb;$('bigl').textContent='COMBINATA · '+hm(S.min);$('bign').textContent=cb?kt(cb):'—';
+  const cb=({sun:c.sun,sky:c.sky,comb:c.comb,moon:mk.now?ml:null})[PRI];$('bigl').textContent=PRN[PRI]+' · '+hm(S.min);$('bign').textContent=cb?kt(cb):'—';
   const t0=v=>v===undefined?'—':hm(Math.floor(v));
-  $('bigs').innerHTML=(cb?Math.round(1e6/cb.K)+' mired<br>'+lux(cb.lux)+' lx<br>':'buio<br>&nbsp;<br>')+'alt '+c.alt.toFixed(1).replace('.',',')+'°<br>'+(c.alt>-.833&&S.min<EV.noon*1?'alba '+t0(EV.rise):'tram. '+t0(EV.set));
+  $('bigs').innerHTML=(cb?Math.round(1e6/cb.K)+' mired<br>'+(typeof cb.lux==='number'?lux(cb.lux)+' lx':'&nbsp;')+'<br>':'buio<br>&nbsp;<br>')+'alt '+c.alt.toFixed(1).replace('.',',')+'°<br>'+(c.alt>-.833&&S.min<EV.noon*1?'alba '+t0(EV.rise):'tram. '+t0(EV.set));
   $('rl').innerHTML='<div class="rb"></div>'+pos(c.sun,'SOLE','',6)+pos(c.sky,'CIELO','',6)+(ml&&mk.now?pos(ml,'LUNA','',40):'')+(cb?`<i class="th" style="left:${K(cb)}%"></i>`:'')}
  const e=(l,v)=>`<div><span>${l}</span>${v}</div>`,t=v=>v===undefined?'—':hm(Math.floor(v));
- $('eph').innerHTML=e('Altezza sole',c.alt.toFixed(1)+'°')+e('Azimut',c.az.toFixed(1)+'°')+e('Fase',phase(c.alt))+e('Alba',t(EV.rise))+e('Culmine',t(EV.noon)+' · '+EV.max.toFixed(1)+'°')+e('Tramonto',t(EV.set))+e('Ombra (h = 1 m)',c.alt>1?(1/Math.tan(c.alt*D2R)).toFixed(2)+' m':'—')+e('Combinata − 5600 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/5600)):'—')+e('Combinata − 3200 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/3200)):'—');
+ $('eph').innerHTML=e('Altezza sole',c.alt.toFixed(1)+'°')+e('Azimut',c.az.toFixed(1)+'°')+e('Fase',phase(c.alt))+e('Alba',t(EV.rise))+e('Culmine',t(EV.noon)+' · '+EV.max.toFixed(1)+'°')+e('Tramonto',t(EV.set))+e('Ombra 1 m',c.alt>1?(1/Math.tan(c.alt*D2R)).toFixed(2)+' m':'—')+e('Δ 5600 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/5600)):'—')+e('Δ 3200 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/3200)):'—');
  $('timeO').textContent=hm(S.min);$('time').value=S.min;
  const x=44+(CW-80)*S.min/1440,l=document.querySelector('#cursor line');if(l){l.setAttribute('x1',x);l.setAttribute('x2',x)}
  document.querySelectorAll('#tb tr').forEach(r=>r.classList.toggle('sel',+r.dataset.t===Math.floor(S.min/60)*60))}
@@ -1397,6 +1411,7 @@ const setDate=(y,m,d)=>{S.y=y;S.m=m;S.d=d};
 $('time').oninput=e=>{S.min=+e.target.value;now()};
 $('day').oninput=e=>{const d=new Date(Date.UTC(S.y,0,+e.target.value));setDate(S.y,d.getUTCMonth()+1,d.getUTCDate());refresh(false)};
 $('date').onchange=e=>{const p=e.target.value.split('-').map(Number);if(p[0]<1901||p[0]>2099||!p[2])return;setDate(...p);refresh()};
+$('reads').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;PRI=b.dataset.p;try{localStorage.setItem('ksun-pri',PRI)}catch(_){}now()});
 $('now').onclick=()=>{const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4);setDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());S.min=d.getUTCHours()*60+d.getUTCMinutes();refresh()};
 const BASE=()=>`latitude=${S.lat.toFixed(4)}&longitude=${S.lon.toFixed(4)}&timeformat=unixtime`;
 const URL1=()=>`https://api.open-meteo.com/v1/forecast?${BASE()}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high&past_days=7&forecast_days=16`;
