@@ -152,8 +152,8 @@ dialog#exp>.col{grid-template-columns:repeat(2,minmax(0,1fr))}
 dialog#exp .xhead,dialog#exp .xout,dialog#exp .note,dialog#exp [role=group],dialog#exp #xr-ang{grid-column:1/-1}
 }
 .hr{display:flex;align-items:center;gap:10px;min-width:0}
-#fb,#fs{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}
-#fb svg,#fs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fs{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}
+#fs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html{scrollbar-gutter:stable;overflow-anchor:none}
 .hero{contain:layout}.hero .sun,.hero .read{contain:layout paint}
 .read .k{white-space:nowrap}.read small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.5em}
@@ -245,7 +245,7 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <div class="wrap">
-<header><div class="hl"><h1 id="wname">K-Sun</h1><div id="where"></div></div><div class="hr"><button type="button" id="fb" aria-label="Feedback" title="Feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button type="button" id="fs" aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsp" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></header>
+<header><div class="hl"><h1 id="wname">K-Sun</h1><div id="where"></div></div><div class="hr"><button type="button" id="fs" aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsp" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></header>
 <section class="panel col" style="gap:8px" aria-label="Posizione">
  <div class="find">
   <form id="sform" class="bar" role="search">
@@ -283,7 +283,7 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
 <section class="panel" aria-label="Sole e luna"><div class="eph2"><div><h3>Sole</h3><div class="eph" id="eph"></div></div><div><h3 id="mtitle">Luna</h3><div class="eph" id="meph"></div></div></div></section>
 <section class="panel"><div class="thr"><h2 id="th">Ora per ora</h2><button type="button" id="tshare">Condividi</button></div><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 18-12-A</p>
+<p class="note" id="ver">K-Sun versione 18-12-B</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <nav id="bar" aria-label="Strumenti"><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Esposiz.</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gelatine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gelatine</span></button><button type="button" id="fxopen" aria-haspopup="dialog" aria-label="Fixtures"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l2 7H6z"/><path d="M12 10v5M7 21l5-6 5 6"/></svg><span class="bt"> Fixtures</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="Mappa 3D delle ombre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> Mappa 3D</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
@@ -349,16 +349,6 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
  <div class="note" id="vmod" style="margin:0"></div><div class="note" id="vlock" style="margin:0"></div><div class="note" id="vmsg" style="margin:0;color:var(--set)" role="status"></div>
  <div class="row"><button type="button" id="vfz">Blocca</button><button type="button" id="vuse" style="border-color:var(--sun);color:var(--sun)">Usa in taratura</button><button type="button" id="vgel">Usa nelle gelatine</button></div>
  <p class="note" style="margin:0">Il telefono corregge i colori da solo: la misura è una stima, meno affidabile di un cromametro, e non misura i lux. Il video resta sul dispositivo e non viene salvato.</p>
-</div></dialog>
-<dialog id="fbd" class="dlg" aria-labelledby="fbh"><div class="col" style="gap:10px"><div class="xhead"><h2 id="fbh" style="margin:0">Feedback</h2><button type="button" id="fbclose" aria-label="Chiudi">✕</button></div>
- <p class="note" style="margin:0">Dai un consiglio o segnala un errore. Prepariamo una mail già scritta: la invii tu dalla tua app di posta.</p>
- <div class="row"><label for="fbt">Tipo</label><select id="fbt" class="grow"><option>Consiglio</option><option>Errore o bug</option><option>Dato sbagliato (K, lux, sole, luna)</option><option>Altro</option></select></div>
- <textarea id="fbm" rows="6" maxlength="1500" placeholder="Cosa è successo o cosa vorresti? Se è un errore, scrivi cosa stavi facendo."></textarea>
- <div class="row"><label for="fbc">Contatto</label><input type="text" id="fbc" class="grow" maxlength="80" placeholder="facoltativo, se vuoi una risposta"></div>
- <label><input type="checkbox" id="fbi" checked> Allega info tecniche (versione, browser, schermo)</label>
- <label><input type="checkbox" id="fbl"> Includi anche luogo, data e ora</label>
- <div class="row"><button type="button" id="fbsend" style="border-color:var(--sun);color:var(--sun)">Invia per email</button><button type="button" id="fbcopy">Copia testo</button></div>
- <div class="note" id="fbmsg" style="margin:0" role="status"></div>
 </div></dialog>
 <dialog id="ar" aria-label="Sun path con la fotocamera"><video id="arv" playsinline muted></video><canvas id="arc"></canvas>
  <div class="artop"><div class="artl"><span id="artx">---°  +00°</span><span id="armsg"></span></div><button type="button" id="arclose" aria-label="Chiudi">✕</button></div>
@@ -678,20 +668,6 @@ async function vStart(){vStop();V.m=V.k=null;V.frozen=false;L$('vfz').textConten
 function vidInit(){L$('vgel').onclick=()=>{if(!V.k){L$('vmsg').textContent='Nessun valore da usare.';return}lastSet(V.k);L$('vid').close();L$('gopen').click();L$('gk').value=Math.round(V.k/50)*50;gelCalc()};const d=dlgInit('vid','vopen','vclose',()=>{setTimeout(vStart,0)});d.addEventListener('close',vStop);
  L$('vfz').onclick=()=>{V.frozen=!V.frozen;L$('vfz').textContent=V.frozen?'Riprendi':'Blocca'};
  L$('vuse').onclick=()=>{if(!V.k){L$('vmsg').textContent='Nessun valore da usare.';return}const k=Math.round(V.k/50)*50;d.close();L$('copen').click();L$('cval').value=k;L$('cmsg').textContent='Valore dalla fotocamera: controllalo, vale meno di un cromametro.'}}
-
-// Feedback: prepara una email già scritta (nessun server).
-// Per impostare il destinatario scrivi il tuo indirizzo tra gli apici qui sotto:
-const FB_TO='';
-function fbText(){const t=L$('fbt').value,m=L$('fbm').value.trim(),c=L$('fbc').value.trim(),L=[`Tipo: ${t}`,'',m||'(nessun testo)'];if(c)L.push('','Contatto: '+c);
- if(L$('fbi').checked){const v=(L$('ver').textContent||'').replace('K-Sun ','');L.push('','--- Info tecniche ---',v,'Browser: '+navigator.userAgent.slice(0,140),`Schermo: ${innerWidth}x${innerHeight}`,'Lingua: '+navigator.language,`Vista: ${S.view||'path'} · taratura ${LIB.cal.on?'attiva':'spenta'} · esposizione: ${X.mode}`);
-  if(L$('fbl').checked)L.push(`Luogo: ${S.name} (${S.lat.toFixed(3)}, ${S.lon.toFixed(3)}, ${S.elev} m) · ${S.d}/${S.m}/${S.y} min ${S.min}`)}
- return L.join('\n')}
-function fbInit(){const d=dlgInit('fbd','fb','fbclose',()=>{L$('fbmsg').textContent=FB_TO?'':'Destinatario non ancora impostato: usa “Copia testo”.'});
- L$('fbi').onchange=()=>{L$('fbl').disabled=!L$('fbi').checked};
- L$('fbsend').onclick=()=>{if(!L$('fbm').value.trim()){L$('fbmsg').textContent='Scrivi prima il messaggio.';return}
-  const sub=`[K-Sun feedback] ${L$('fbt').value}`,body=fbText().slice(0,1800);location.href=`mailto:${FB_TO}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
-  L$('fbmsg').textContent='Si apre la tua app di posta: premi Invia lì. Se non si apre, usa “Copia testo”.'};
- L$('fbcopy').onclick=async()=>{if(!L$('fbm').value.trim()){L$('fbmsg').textContent='Scrivi prima il messaggio.';return}try{await navigator.clipboard.writeText(fbText());L$('fbmsg').textContent='Testo copiato: incollalo in una mail.'}catch(e){L$('fbmsg').textContent='Copia non permessa qui.'}}}
 
 // Sun path in realtà aumentata: fotocamera + sensori di orientamento
 const AR={zoom:1,zeff:1,st:null,raf:0,tgt:null,abs:false,fov:63,off:0,key:'',sol:[],moon:[],cur:null,mn:null,tick:0,w:0,h:0,f:1,B:null,msg:''};
@@ -1543,7 +1519,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.c
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;refresh()});
 ['oh','ohu'].forEach(i=>$(i).oninput=()=>{try{localStorage.setItem('ksun-oh',JSON.stringify([$('oh').value,$('ohu').value]))}catch(e){}now()});
 try{const o=JSON.parse(localStorage.getItem('ksun-oh'));if(o){$('oh').value=o[0];$('ohu').value=o[1]}}catch(e){}
-expInit();libInit();vidInit();fbInit();arInit();gelInit();fxInit();ocrInit();map3dInit();refreshDay();setTimeout(m3Preload,1200);
+expInit();libInit();vidInit();arInit();gelInit();fxInit();ocrInit();map3dInit();refreshDay();setTimeout(m3Preload,1200);
 
 
 // schermo intero
