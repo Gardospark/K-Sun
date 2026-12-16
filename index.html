@@ -283,7 +283,7 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
 <section class="panel" aria-label="Sole e luna"><div class="eph2"><div><h3>Sole</h3><div class="eph" id="eph"></div></div><div><h3 id="mtitle">Luna</h3><div class="eph" id="meph"></div></div></div></section>
 <section class="panel"><div class="thr"><h2 id="th">Ora per ora</h2><button type="button" id="tshare">Condividi</button></div><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 18-12-B</p>
+<p class="note" id="ver">K-Sun versione 18-12-C</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <nav id="bar" aria-label="Strumenti"><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Esposiz.</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gelatine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gelatine</span></button><button type="button" id="fxopen" aria-haspopup="dialog" aria-label="Fixtures"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l2 7H6z"/><path d="M12 10v5M7 21l5-6 5 6"/></svg><span class="bt"> Fixtures</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="Mappa 3D delle ombre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> Mappa 3D</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
@@ -320,6 +320,8 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
  <div class="row"><button type="button" id="cadd" style="border-color:var(--sun);color:var(--sun)">Aggiungi lettura</button></div>
  <div class="note" id="cmsg" style="margin:0" role="status"></div>
  <div class="row"><label><input type="checkbox" id="clearn"> Addestramento nel tempo</label></div>
+ <div id="ccnt" class="note" role="status" style="margin:0;border:2px solid #3fb950;border-radius:999px;padding:4px 12px;text-align:center;color:var(--fg)"></div>
+ <div class="row"><label><input type="checkbox" id="cshare"> Condividi le mie letture in forma anonima (solo K misurati, scarto, altezza sole, nuvolosità e mese: niente luogo né ora)</label></div>
  <p class="note" style="margin:0">Ogni lettura aggiunta resta nella libreria e alimenta il modello: più letture hai, più la correzione segue altezza del sole e nuvolosità; le letture recenti pesano di più (dimezzano ogni 6 mesi). Escludi una lettura sbagliata dalla lista qui sotto.</p>
  <div class="row"><label><input type="checkbox" id="con"> Applica taratura</label><select id="cscope" class="grow" aria-label="Letture usate"></select></div>
  <ul id="csum"></ul><ul id="clist"></ul>
@@ -524,6 +526,26 @@ const FPS_ALL=[23.976,24,25,29.97,30,48,50,60,96,100,120,180,240];
 function camOf(X){if(X.cam==='custom')return{id:'custom',n:'Personalizzata',...CUSTOM.cam};return CAMS.find(c=>c.id===X.cam&&c.m===(X.mode==='cine'?'cine':'foto'))||null}
 function lensOf(X){if(X.lens==='custom')return{id:'custom',n:'Personalizzata',...CUSTOM.lens};return LENSES.find(c=>c.id===X.lens&&c.m===(X.mode==='cine'?'cine':'foto'))||null}
 
+// Training condiviso (anonimo, facoltativo). Servizio gratuito: Supabase. Compilare SB_URL e SB_KEY (la chiave "anon" è pubblica per progetto).
+const SB_URL='',SB_KEY='';
+const GL={s:[],n:null,t:0};
+function sbOn(){return !!(SB_URL&&SB_KEY)}
+function sbCall(fn,body){return fetch(SB_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json().catch(()=>null)})}
+function sbLoad(){try{const o=JSON.parse(localStorage.getItem('ksun-gl')||'null');if(o&&Array.isArray(o.s)){GL.s=o.s;GL.n=o.n;GL.t=o.t||0}}catch(e){}}
+function sbQ(){try{return JSON.parse(localStorage.getItem('ksun-q')||'[]')}catch(e){return[]}}
+function sbQs(q){try{localStorage.setItem('ksun-q',JSON.stringify(q.slice(-200)))}catch(e){}}
+function sbQueue(n){if(!sbOn()||!LIB.cal.share||n.src==='moon'||!(n.Km>0&&n.rawK>0))return;const r=1e6/n.Km-1e6/n.rawK;if(Math.abs(r)>300)return;
+ const q=sbQ();q.push({p_cid:n.id,p_src:n.src,p_r:+r.toFixed(2),p_alt:n.alt==null?null:n.alt,p_cl:n.cl==null?null:n.cl,p_mo:n.m||null});sbQs(q);sbFlush()}
+async function sbFlush(){if(!sbOn()||!LIB.cal.share)return;let q=sbQ();while(q.length){try{await sbCall('ksun_add',q[0]);q.shift();sbQs(q)}catch(e){break}}}
+async function sbRefresh(force){if(!sbOn())return;if(!force&&Date.now()-GL.t<216e5)return;
+ try{const [s,n]=await Promise.all([sbCall('ksun_samples'),sbCall('ksun_count')]);if(Array.isArray(s)){GL.s=s.filter(x=>x&&x.cid&&Math.abs(x.r)<=300);GL.n=typeof n==='number'?n:+n||GL.s.length;GL.t=Date.now();try{localStorage.setItem('ksun-gl',JSON.stringify(GL))}catch(e){}calApply()}}catch(e){}}
+function sbSamples(src,own){if(!sbOn())return[];const now=Date.now();return GL.s.filter(x=>x.src===src&&!own.has(x.cid)).map(x=>{const age=Math.max(0,(now-new Date(x.ts||now))/864e5);return{r:Math.max(-150,Math.min(150,x.r)),ax:x.alt==null?0:(Math.max(-6,Math.min(60,x.alt))-25)/30,cx:x.cl==null?0:x.cl-.3,w:.35*Math.max(.15,Math.pow(.5,age/180)),g:1,n:{alt:x.alt}}})}
+function cloudRender(){const b=L$('ccnt');if(!b)return;const mine=LIB.nodes.filter(n=>n.t==='r'&&n.cal!==false&&n.Km>0).length;
+ b.textContent=sbOn()&&GL.n!=null?`${GL.n.toLocaleString('it-IT')} letture condivise nel training · ${mine} tue`:`${mine} ${mine===1?'lettura registrata':'letture registrate'} per il training (solo su questo dispositivo)`;
+ const c=L$('cshare');if(c){c.checked=!!LIB.cal.share;c.disabled=!sbOn();c.parentNode.style.opacity=sbOn()?1:.55}}
+function cloudInit(){sbLoad();L$('cshare').onchange=e=>{LIB.cal.share=e.target.checked;lsave();if(e.target.checked){LIB.nodes.filter(n=>n.t==='r'&&n.cal!==false&&n.Km>0&&!n.sh).forEach(sbQueue);LIB.nodes.forEach(n=>{if(n.t==='r')n.sh=1});lsave()}cloudRender()};
+ sbRefresh(false);sbFlush()}
+
 // Libreria (cartelle, luoghi, letture), taratura e condivisione
 const ICN={f:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>',p:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.500-6-10a6 6 0 0 1 12 0c0 4.500-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>',r:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg>'};
 const lastSet=(K,lux)=>{try{localStorage.setItem('ksun-last',JSON.stringify({K:Math.round(K),lux:lux||0,t:Date.now()}))}catch(e){}},lastGet=()=>{try{const j=JSON.parse(localStorage.getItem('ksun-last'));return j&&j.K>=1000?j:null}catch(e){return null}};
@@ -546,8 +568,8 @@ function calK(K,src){if(RAW||!CAL.on)return K;const m=calMired(src);if(!m)return
 // addestramento: regressione pesata (recenti pesano di piu') con ridge, su altezza sole e nuvolosita'; validata leave-one-out
 function solve3(A,b){const n=3,M=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(M[j][i])>Math.abs(M[p][i]))p=j;[M[i],M[p]]=[M[p],M[i]];if(Math.abs(M[i][i])<1e-12)return[0,0,0];for(let j=i+1;j<n;j++){const f=M[j][i]/M[i][i];for(let k=i;k<=n;k++)M[j][k]-=f*M[i][k]}}const x=[0,0,0];for(let i=n-1;i>=0;i--){let s=M[i][n];for(let j=i+1;j<n;j++)s-=M[i][j]*x[j];x[i]=s/M[i][i]}return x}
 function fitRidge(S,slopes){const A=[[1,0,0],[0,1,0],[0,0,1]].map((r,i)=>r.map((v,j)=>i===j?(i===0?1:(slopes?3:1e6)):0)),b=[0,0,0];for(const s of S){const x=[1,s.ax,s.cx];for(let i=0;i<3;i++){for(let j=0;j<3;j++)A[i][j]+=s.w*x[i]*x[j];b[i]+=s.w*x[i]*s.r}}return solve3(A,b)}
-function samplesOf(src,ids){const now=Date.now(),a=LIB.nodes.filter(n=>n.t==='r'&&n.src===src&&n.cal!==false&&(!ids||ids.has(n.id))&&n.Km>0&&n.rawK>0);
- return a.map(n=>{const age=Math.max(0,(now-Date.UTC(n.y||2026,(n.m||1)-1,n.d||1))/864e5);return{r:1e6/n.Km-1e6/n.rawK,ax:n.alt==null?0:(Math.max(-6,Math.min(60,n.alt))-25)/30,cx:n.cl==null?0:n.cl-.3,w:Math.max(.15,Math.pow(.5,age/180)),n}})}
+function samplesOf(src,ids){const now=Date.now(),own=new Set(LIB.nodes.map(n=>n.id)),a=LIB.nodes.filter(n=>n.t==='r'&&n.src===src&&n.cal!==false&&(!ids||ids.has(n.id))&&n.Km>0&&n.rawK>0);
+ return a.map(n=>{const age=Math.max(0,(now-Date.UTC(n.y||2026,(n.m||1)-1,n.d||1))/864e5);return{r:1e6/n.Km-1e6/n.rawK,ax:n.alt==null?0:(Math.max(-6,Math.min(60,n.alt))-25)/30,cx:n.cl==null?0:n.cl-.3,w:Math.max(.15,Math.pow(.5,age/180)),n}}).concat(LIB.cal.learn!==false&&!ids&&typeof sbSamples==='function'?sbSamples(src,own):[])}
 function recalc(){const ids=LIB.cal.scope&&nd(LIB.cal.scope)?new Set(desc(LIB.cal.scope)):null,off={sun:0,sky:0,comb:0,moon:0},lx={sun:1,sky:1,comb:1,moon:1},cnt={sun:0,sky:0,comb:0,moon:0},cl={sun:0,sky:0,comb:0,moon:0},b1={sun:0,sky:0,comb:0,moon:0},b2={sun:0,sky:0,comb:0,moon:0},stat={};
  const learn=LIB.cal.learn!==false;
  for(const s in off){const a=LIB.nodes.filter(n=>n.t==='r'&&n.src===s&&n.cal!==false&&(!ids||ids.has(n.id))),l=a.filter(n=>n.Lm>0&&n.rawL>0),S=samplesOf(s,ids);
@@ -570,7 +592,7 @@ function calRender(){const src=L$('csrc').value,m=modelNow(src);
  L$('con').checked=!!LIB.cal.on;L$('clearn').checked=LIB.cal.learn!==false;L$('cscope').innerHTML='<option value="">Tutte le letture</option>'+folders().map(f=>`<option value="${f.id}"${f.id===LIB.cal.scope?' selected':''}>${esc(f.label)}</option>`).join('');
  const rows=[];for(const s in SRCN){if(!CAL.cnt[s]&&!CAL.lcnt[s])continue;const o=CAL.off[s],ex=Math.round(1e6/(1e6/5600+o)/10)*10;
   rows.push(`<li><b>${SRCN[s]}</b>: ${CAL.cnt[s]?`${CAL.cnt[s]} letture K, scarto ${o>=0?'+':'−'}${Math.abs(o).toFixed(1)} mired (5600 K del modello → ${f0(ex)} K)`:'nessuna lettura K'}${CAL.lcnt[s]?` · lux ×${CAL.lux[s].toFixed(2)} (${CAL.lcnt[s]})`:''}${Math.abs(o)>100?' <span style="color:var(--set)">scarto grande: controlla le letture</span>':''}${CAL.stat[s]?`<br><small>Errore medio ${CAL.stat[s].e0.toFixed(1)} mired del modello grezzo → ${CAL.stat[s].e1.toFixed(1)} mired dopo addestramento (validazione su letture escluse a turno)${CAL.stat[s].slopes?' · segue altezza del sole e nuvolosità':''}</small>`:''}</li>`)}
- L$('csum').innerHTML=rows.length?rows.join(''):'<li class="note">Nessuna lettura ancora: il modello resta invariato.</li>';
+ cloudRender();L$('csum').innerHTML=rows.length?rows.join(''):'<li class="note">Nessuna lettura ancora: il modello resta invariato.</li>';
  const rs=LIB.nodes.filter(n=>n.t==='r'&&(n.Km>0||n.Lm>0));
  L$('clist').innerHTML=rs.length?rs.map(n=>{const res=n.Km>0&&n.rawK>0?` · scarto ${n.Km-Math.round(1e6/(1e6/n.rawK+(CAL.off[n.src]||0)))>=0?'+':'−'}${Math.abs(n.Km-Math.round(1e6/(1e6/n.rawK+(CAL.off[n.src]||0)))).toFixed(0)} K dopo taratura`:'';
   return`<li class="crow"><label><input type="checkbox" data-c="${n.id}"${n.cal!==false?' checked':''}> <span><b>${esc(n.name)}</b><small>${SRCN[n.src]||''}${n.Km?` · misurato ${f0(n.Km)} K (modello ${f0(n.rawK||0)})`:''}${n.Lm?` · ${fL(n.Lm)} lux`:''}${res}</small></span></label></li>`}).join(''):''}
@@ -640,7 +662,7 @@ function libInit(){
   if(!(K>=1000&&K<=40000)&&!(Lx>0)){msg.textContent='Inserisci i kelvin misurati (1000–40000) e/o i lux.';return}
   const note=L$('cnote').value.trim().slice(0,80);
   LIB.nodes.push({id:uid(),t:'r',name:(note||`${S.name} ${SRCN[s]} ${String(Math.floor(S.min/60)).padStart(2,'0')}:${String(S.min%60).padStart(2,'0')}`).slice(0,60),parent:L$('cfold').value,src:s,Km:K>=1000?Math.round(K):undefined,Lm:Lx>0?Lx:undefined,rawK:Math.round(m.K),rawL:+m.lux.toPrecision(4),cal:true,note,alt:s==='moon'?undefined:+CTX.a.toFixed(1),cl:s==='moon'?undefined:+CTX.c.toFixed(2),...snap()});
-  if(K>=1000)lastSet(K,Lx);L$('cval').value='';L$('clux').value='';L$('cnote').value='';msg.textContent='Lettura aggiunta: il modello si è corretto.';calApply()};
+  if(K>=1000)lastSet(K,Lx);L$('cval').value='';L$('clux').value='';L$('cnote').value='';msg.textContent='Lettura aggiunta: il modello si è corretto.';calApply();sbQueue(LIB.nodes[LIB.nodes.length-1]);cloudRender()};
  L$('con').onchange=e=>{LIB.cal.on=e.target.checked;calApply()};L$('clearn').onchange=e=>{LIB.cal.learn=e.target.checked;calApply()};L$('cscope').onchange=e=>{LIB.cal.scope=e.target.value;calApply()};
  L$('clist').onchange=e=>{const id=e.target.dataset&&e.target.dataset.c,n=id&&nd(id);if(n){n.cal=e.target.checked;calApply()}};
  L$('creset').onclick=()=>{if(L$('creset').dataset.s!=='1'){L$('creset').dataset.s='1';L$('creset').textContent='Confermi? Elimina tutte le letture con misura';setTimeout(()=>{L$('creset').dataset.s='';L$('creset').textContent='Azzera taratura'},4000);return}
@@ -1519,7 +1541,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.c
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;refresh()});
 ['oh','ohu'].forEach(i=>$(i).oninput=()=>{try{localStorage.setItem('ksun-oh',JSON.stringify([$('oh').value,$('ohu').value]))}catch(e){}now()});
 try{const o=JSON.parse(localStorage.getItem('ksun-oh'));if(o){$('oh').value=o[0];$('ohu').value=o[1]}}catch(e){}
-expInit();libInit();vidInit();arInit();gelInit();fxInit();ocrInit();map3dInit();refreshDay();setTimeout(m3Preload,1200);
+expInit();libInit();cloudInit();vidInit();arInit();gelInit();fxInit();ocrInit();map3dInit();refreshDay();setTimeout(m3Preload,1200);
 
 
 // schermo intero
