@@ -283,7 +283,7 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
 <section class="panel" aria-label="Sole e luna"><div class="eph2"><div><h3>Sole</h3><div class="eph" id="eph"></div></div><div><h3 id="mtitle">Luna</h3><div class="eph" id="meph"></div></div></div></section>
 <section class="panel"><div class="thr"><h2 id="th">Ora per ora</h2><button type="button" id="tshare">Condividi</button></div><div class="scroll"><table><thead><tr><th>Ora</th><th style="text-align:left">Cielo</th><th>Altezza</th><th>Azimut</th><th>Sole K</th><th>Cielo K</th><th>Combinata K</th><th>Δuv</th><th>Lux</th><th>Luna K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">Con cielo parzialmente nuvoloso i valori sono una media: nella realtà la luce salta tra sole pieno e ombra di nuvola. Dati meteo di <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (previsioni di un modello, non misure sul posto).</p>
-<p class="note" id="ver">K-Sun versione 17-12-B</p>
+<p class="note" id="ver">K-Sun versione 18-12-A</p>
 <p class="note">I valori sono stime di un modello fisico semplificato (diffusione di Rayleigh, aerosol, ozono) con cielo senza ostacoli. Crepuscolo e nuvole usano valori tipici. Sul posto possono differire di diverse centinaia di kelvin, e molto di più per il cielo blu: per bilanciare le luci misura con un colorimetro. Ostacoli, montagne e riflessi del terreno non sono considerati.</p>
 </div>
 <nav id="bar" aria-label="Strumenti"><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Taratura</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Misura con fotocamera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Esposiz.</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gelatine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gelatine</span></button><button type="button" id="fxopen" aria-haspopup="dialog" aria-label="Fixtures"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l2 7H6z"/><path d="M12 10v5M7 21l5-6 5 6"/></svg><span class="bt"> Fixtures</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="Mappa 3D delle ombre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> Mappa 3D</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Libreria"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Libreria</span></button></nav>
@@ -319,6 +319,8 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
  <div class="row"><label for="cfold">Salva in</label><select id="cfold" class="grow"></select></div>
  <div class="row"><button type="button" id="cadd" style="border-color:var(--sun);color:var(--sun)">Aggiungi lettura</button></div>
  <div class="note" id="cmsg" style="margin:0" role="status"></div>
+ <div class="row"><label><input type="checkbox" id="clearn"> Addestramento nel tempo</label></div>
+ <p class="note" style="margin:0">Ogni lettura aggiunta resta nella libreria e alimenta il modello: più letture hai, più la correzione segue altezza del sole e nuvolosità; le letture recenti pesano di più (dimezzano ogni 6 mesi). Escludi una lettura sbagliata dalla lista qui sotto.</p>
  <div class="row"><label><input type="checkbox" id="con"> Applica taratura</label><select id="cscope" class="grow" aria-label="Letture usate"></select></div>
  <ul id="csum"></ul><ul id="clist"></ul>
  <div class="row"><button type="button" id="creset">Azzera taratura</button><button type="button" id="cphotob" class="cph" aria-label="Leggi da foto del display" title="Leggi da foto del display"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" id="cfile" accept="image/*" hidden></div>
@@ -438,7 +440,7 @@ function fromMired(m,lux,duv){const i=Math.max(0,Math.min(LOCUS.length-1,Math.ro
 const add=(a,b,k=1,j=1)=>a.map((v,i)=>v*k+b[i]*j);
 function info(c){if(!c||c[1]<.004)return null;return{...cctOf(c),lux:c[1],xyz:c}}
 // surf: 'h' orizzontale, 'f' verticale rivolta al sole
-let RAW=false;const CAL={on:true,off:{sun:0,sky:0,comb:0,moon:0},lux:{sun:1,sky:1,comb:1,moon:1}};
+let RAW=false;const CTX={a:25,c:.3};const CAL={on:true,learn:true,off:{sun:0,sky:0,comb:0,moon:0},lux:{sun:1,sky:1,comb:1,moon:1},b1:{sun:0,sky:0,comb:0,moon:0},b2:{sun:0,sky:0,comb:0,moon:0},stat:{}};
 function calI(src,o){if(!o||RAW||!CAL.on)return o;return{...o,K:calK(o.K,src),lux:o.lux*CAL.lux[src]}}
 function light(alt,beta,cloud,surf,veil=0){const app=refr(alt),BL=5;
  const cs=clearSky(app,beta);const sunUp=alt>-.833;
@@ -460,6 +462,7 @@ function light(alt,beta,cloud,surf,veil=0){const app=refr(alt),BL=5;
  const kd=surf==='f'?Math.cos(Math.max(app,0)*D2R):Math.max(0,Math.sin(Math.max(app,0)*D2R));
  const ks=surf==='f'?.5:1;
  const comb=add(skyT,dirT,ks,kd);
+ CTX.a=app;CTX.c=c;
  return{sun:calI('sun',sunUp&&c<.9?info(dirT):null),sky:calI('sky',info(skyT)),comb:calI('comb',info(comb)),app}}
 
 // Luna: posizione a bassa precisione (circa mezzo grado), fase e luce al suolo
@@ -548,11 +551,22 @@ function lpath(id){const p=[];let n=nd(id),g=0;while(n&&g++<30){p.unshift(n);n=n
 const folders=(skip)=>{const out=[],bad=skip?new Set(desc(skip)):new Set();(function w(p,d){kids(p).filter(n=>n.t==='f'&&!bad.has(n.id)).forEach(n=>{out.push({id:n.id,label:' '.repeat(d)+n.name});w(n.id,d+1)})})('',0);return out};
 const folderOpts=(sel,skip)=>'<option value="">Libreria (radice)</option>'+folders(skip).map(f=>`<option value="${f.id}"${f.id===sel?' selected':''}>${esc(f.label)}</option>`).join('');
 // ---- taratura
-function calK(K,src){if(RAW||!CAL.on||!CAL.off[src])return K;return Math.round(1e6/Math.max(30,Math.min(1000,1e6/K+CAL.off[src])))}
-function recalc(){const ids=LIB.cal.scope&&nd(LIB.cal.scope)?new Set(desc(LIB.cal.scope)):null,off={sun:0,sky:0,comb:0,moon:0},lx={sun:1,sky:1,comb:1,moon:1},cnt={sun:0,sky:0,comb:0,moon:0},cl={sun:0,sky:0,comb:0,moon:0};
- for(const s in off){const a=LIB.nodes.filter(n=>n.t==='r'&&n.src===s&&n.cal!==false&&(!ids||ids.has(n.id))),k=a.filter(n=>n.Km>0&&n.rawK>0),l=a.filter(n=>n.Lm>0&&n.rawL>0);
-  cnt[s]=k.length;cl[s]=l.length;if(k.length)off[s]=k.reduce((t,n)=>t+1e6/n.Km-1e6/n.rawK,0)/k.length;if(l.length)lx[s]=Math.exp(l.reduce((t,n)=>t+Math.log(n.Lm/n.rawL),0)/l.length)}
- CAL.off=off;CAL.lux=lx;CAL.cnt=cnt;CAL.lcnt=cl;CAL.on=!!LIB.cal.on}
+function calMired(src){let m=CAL.off[src]||0;if(CAL.learn&&src!=='moon'&&(CAL.b1[src]||CAL.b2[src]))m+=CAL.b1[src]*(Math.max(-6,Math.min(60,CTX.a))-25)/30+CAL.b2[src]*(CTX.c-.3);return m}
+function calK(K,src){if(RAW||!CAL.on)return K;const m=calMired(src);if(!m)return K;return Math.round(1e6/Math.max(30,Math.min(1000,1e6/K+m)))}
+// addestramento: regressione pesata (recenti pesano di piu') con ridge, su altezza sole e nuvolosita'; validata leave-one-out
+function solve3(A,b){const n=3,M=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(M[j][i])>Math.abs(M[p][i]))p=j;[M[i],M[p]]=[M[p],M[i]];if(Math.abs(M[i][i])<1e-12)return[0,0,0];for(let j=i+1;j<n;j++){const f=M[j][i]/M[i][i];for(let k=i;k<=n;k++)M[j][k]-=f*M[i][k]}}const x=[0,0,0];for(let i=n-1;i>=0;i--){let s=M[i][n];for(let j=i+1;j<n;j++)s-=M[i][j]*x[j];x[i]=s/M[i][i]}return x}
+function fitRidge(S,slopes){const A=[[1,0,0],[0,1,0],[0,0,1]].map((r,i)=>r.map((v,j)=>i===j?(i===0?1:(slopes?3:1e6)):0)),b=[0,0,0];for(const s of S){const x=[1,s.ax,s.cx];for(let i=0;i<3;i++){for(let j=0;j<3;j++)A[i][j]+=s.w*x[i]*x[j];b[i]+=s.w*x[i]*s.r}}return solve3(A,b)}
+function samplesOf(src,ids){const now=Date.now(),a=LIB.nodes.filter(n=>n.t==='r'&&n.src===src&&n.cal!==false&&(!ids||ids.has(n.id))&&n.Km>0&&n.rawK>0);
+ return a.map(n=>{const age=Math.max(0,(now-Date.UTC(n.y||2026,(n.m||1)-1,n.d||1))/864e5);return{r:1e6/n.Km-1e6/n.rawK,ax:n.alt==null?0:(Math.max(-6,Math.min(60,n.alt))-25)/30,cx:n.cl==null?0:n.cl-.3,w:Math.max(.15,Math.pow(.5,age/180)),n}})}
+function recalc(){const ids=LIB.cal.scope&&nd(LIB.cal.scope)?new Set(desc(LIB.cal.scope)):null,off={sun:0,sky:0,comb:0,moon:0},lx={sun:1,sky:1,comb:1,moon:1},cnt={sun:0,sky:0,comb:0,moon:0},cl={sun:0,sky:0,comb:0,moon:0},b1={sun:0,sky:0,comb:0,moon:0},b2={sun:0,sky:0,comb:0,moon:0},stat={};
+ const learn=LIB.cal.learn!==false;
+ for(const s in off){const a=LIB.nodes.filter(n=>n.t==='r'&&n.src===s&&n.cal!==false&&(!ids||ids.has(n.id))),l=a.filter(n=>n.Lm>0&&n.rawL>0),S=samplesOf(s,ids);
+  cnt[s]=S.length;cl[s]=l.length;
+  if(S.length){const sl=learn&&s!=='moon'&&S.filter(x=>x.n.alt!=null).length>=6;
+   if(learn){const f=fitRidge(S,sl);off[s]=f[0];if(sl){b1[s]=f[1];b2[s]=f[2]}}else off[s]=S.reduce((t,x)=>t+x.r,0)/S.length;
+   if(S.length>=4){let e0=0,e1=0;for(let i=0;i<S.length;i++){const rest=S.filter((_,j)=>j!==i),t=S[i];let p;if(learn){const f=fitRidge(rest,sl);p=f[0]+f[1]*t.ax+f[2]*t.cx}else p=rest.reduce((q,x)=>q+x.r,0)/rest.length;e0+=Math.abs(t.r);e1+=Math.abs(t.r-p)}stat[s]={n:S.length,e0:e0/S.length,e1:e1/S.length,slopes:sl}}}
+  if(l.length){const w=l.map(n=>Math.max(.15,Math.pow(.5,Math.max(0,(Date.now()-Date.UTC(n.y||2026,(n.m||1)-1,n.d||1))/864e5)/180)));let sw=1,sv=0;l.forEach((n,i)=>{sw+=w[i];sv+=w[i]*Math.log(n.Lm/n.rawL)});lx[s]=Math.exp(sv/sw)}}
+ CAL.off=off;CAL.lux=lx;CAL.cnt=cnt;CAL.lcnt=cl;CAL.b1=b1;CAL.b2=b2;CAL.stat=stat;CAL.learn=learn;CAL.on=!!LIB.cal.on}
 recalc();
 function modelNow(src){RAW=true;try{const c=at(S.min);if(src==='moon'){const w=skyAt(utc(S.y,S.m,S.d,S.min),false),l=moonLight(moonAt(S.min),w.haze,w.c,w.v);return l?{K:l.ground,lux:l.lux}:null}const o=c[src];return o?{K:o.K,lux:o.lux}:null}finally{RAW=false}}
 const f0=n=>n.toLocaleString('it-IT',{maximumFractionDigits:0}),fK=K=>f0(Math.round(K/10)*10)+' K';
@@ -563,9 +577,9 @@ function calRender(){const src=L$('csrc').value,m=modelNow(src);
  L$('cmod').textContent=m?`Il modello (senza taratura) dice: ${fK(m.K)} · ${fL(m.lux)} lux`:'Il modello non ha luce per questa sorgente in questo momento: cambia ora o sorgente.';
  L$('cwhere').textContent=`${S.name} · ${S.elev} m · ${String(S.d).padStart(2,'0')}/${String(S.m).padStart(2,'0')}/${S.y} ${String(Math.floor(S.min/60)).padStart(2,'0')}:${String(S.min%60).padStart(2,'0')}`;
  L$('cfold').innerHTML=folderOpts(L$('cfold').value||'');
- L$('con').checked=!!LIB.cal.on;L$('cscope').innerHTML='<option value="">Tutte le letture</option>'+folders().map(f=>`<option value="${f.id}"${f.id===LIB.cal.scope?' selected':''}>${esc(f.label)}</option>`).join('');
+ L$('con').checked=!!LIB.cal.on;L$('clearn').checked=LIB.cal.learn!==false;L$('cscope').innerHTML='<option value="">Tutte le letture</option>'+folders().map(f=>`<option value="${f.id}"${f.id===LIB.cal.scope?' selected':''}>${esc(f.label)}</option>`).join('');
  const rows=[];for(const s in SRCN){if(!CAL.cnt[s]&&!CAL.lcnt[s])continue;const o=CAL.off[s],ex=Math.round(1e6/(1e6/5600+o)/10)*10;
-  rows.push(`<li><b>${SRCN[s]}</b>: ${CAL.cnt[s]?`${CAL.cnt[s]} letture K, scarto ${o>=0?'+':'−'}${Math.abs(o).toFixed(1)} mired (5600 K del modello → ${f0(ex)} K)`:'nessuna lettura K'}${CAL.lcnt[s]?` · lux ×${CAL.lux[s].toFixed(2)} (${CAL.lcnt[s]})`:''}${Math.abs(o)>100?' <span style="color:var(--set)">scarto grande: controlla le letture</span>':''}</li>`)}
+  rows.push(`<li><b>${SRCN[s]}</b>: ${CAL.cnt[s]?`${CAL.cnt[s]} letture K, scarto ${o>=0?'+':'−'}${Math.abs(o).toFixed(1)} mired (5600 K del modello → ${f0(ex)} K)`:'nessuna lettura K'}${CAL.lcnt[s]?` · lux ×${CAL.lux[s].toFixed(2)} (${CAL.lcnt[s]})`:''}${Math.abs(o)>100?' <span style="color:var(--set)">scarto grande: controlla le letture</span>':''}${CAL.stat[s]?`<br><small>Errore medio ${CAL.stat[s].e0.toFixed(1)} mired del modello grezzo → ${CAL.stat[s].e1.toFixed(1)} mired dopo addestramento (validazione su letture escluse a turno)${CAL.stat[s].slopes?' · segue altezza del sole e nuvolosità':''}</small>`:''}</li>`)}
  L$('csum').innerHTML=rows.length?rows.join(''):'<li class="note">Nessuna lettura ancora: il modello resta invariato.</li>';
  const rs=LIB.nodes.filter(n=>n.t==='r'&&(n.Km>0||n.Lm>0));
  L$('clist').innerHTML=rs.length?rs.map(n=>{const res=n.Km>0&&n.rawK>0?` · scarto ${n.Km-Math.round(1e6/(1e6/n.rawK+(CAL.off[n.src]||0)))>=0?'+':'−'}${Math.abs(n.Km-Math.round(1e6/(1e6/n.rawK+(CAL.off[n.src]||0)))).toFixed(0)} K dopo taratura`:'';
@@ -635,9 +649,9 @@ function libInit(){
   if(!m){msg.textContent='Il modello non ha luce per questa sorgente adesso.';return}
   if(!(K>=1000&&K<=40000)&&!(Lx>0)){msg.textContent='Inserisci i kelvin misurati (1000–40000) e/o i lux.';return}
   const note=L$('cnote').value.trim().slice(0,80);
-  LIB.nodes.push({id:uid(),t:'r',name:(note||`${S.name} ${SRCN[s]} ${String(Math.floor(S.min/60)).padStart(2,'0')}:${String(S.min%60).padStart(2,'0')}`).slice(0,60),parent:L$('cfold').value,src:s,Km:K>=1000?Math.round(K):undefined,Lm:Lx>0?Lx:undefined,rawK:Math.round(m.K),rawL:+m.lux.toPrecision(4),cal:true,note,...snap()});
+  LIB.nodes.push({id:uid(),t:'r',name:(note||`${S.name} ${SRCN[s]} ${String(Math.floor(S.min/60)).padStart(2,'0')}:${String(S.min%60).padStart(2,'0')}`).slice(0,60),parent:L$('cfold').value,src:s,Km:K>=1000?Math.round(K):undefined,Lm:Lx>0?Lx:undefined,rawK:Math.round(m.K),rawL:+m.lux.toPrecision(4),cal:true,note,alt:s==='moon'?undefined:+CTX.a.toFixed(1),cl:s==='moon'?undefined:+CTX.c.toFixed(2),...snap()});
   if(K>=1000)lastSet(K,Lx);L$('cval').value='';L$('clux').value='';L$('cnote').value='';msg.textContent='Lettura aggiunta: il modello si è corretto.';calApply()};
- L$('con').onchange=e=>{LIB.cal.on=e.target.checked;calApply()};L$('cscope').onchange=e=>{LIB.cal.scope=e.target.value;calApply()};
+ L$('con').onchange=e=>{LIB.cal.on=e.target.checked;calApply()};L$('clearn').onchange=e=>{LIB.cal.learn=e.target.checked;calApply()};L$('cscope').onchange=e=>{LIB.cal.scope=e.target.value;calApply()};
  L$('clist').onchange=e=>{const id=e.target.dataset&&e.target.dataset.c,n=id&&nd(id);if(n){n.cal=e.target.checked;calApply()}};
  L$('creset').onclick=()=>{if(L$('creset').dataset.s!=='1'){L$('creset').dataset.s='1';L$('creset').textContent='Confermi? Elimina tutte le letture con misura';setTimeout(()=>{L$('creset').dataset.s='';L$('creset').textContent='Azzera taratura'},4000);return}
   LIB.nodes=LIB.nodes.filter(n=>!(n.t==='r'&&(n.Km>0||n.Lm>0)));L$('creset').dataset.s='';L$('creset').textContent='Azzera taratura';calApply()};
