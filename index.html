@@ -257,7 +257,7 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
  <ul id="res" hidden></ul>
  <div class="note" id="msg" role="status" style="margin:0" hidden></div>
 </section>
-<section class="panel" id="big" aria-label="Combined color temperature"><div class="bt1"><div><div class="bl" id="bigl">SUN</div><div class="bnum"><span id="bign">—</span><small>K</small></div></div><div class="bs" id="bigs"></div></div><div class="rl" id="rl" role="img" aria-label="Color temperature ruler"></div></section>
+<section class="panel" id="big" aria-label="Color temperature"><div class="bt1"><div><div class="bl" id="bigl">SUN</div><div class="bnum"><span id="bign">—</span><small>K</small></div></div><div class="bs" id="bigs"></div></div><div class="rl" id="rl" role="img" aria-label="Color temperature ruler"></div></section>
 <div class="hero">
  <section class="panel sun"><div class="vw" role="group" aria-label="View"><button type="button" data-v="path" aria-pressed="true">Sun path</button><button type="button" data-v="shadow" aria-pressed="false">Shadow</button></div><div class="domew"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Sun path on the compass"></svg></div><div id="shtxt"></div><div class="oh" id="ohbox" style="visibility:hidden"><label for="oh">Height</label><input type="number" id="oh" min="0.01" step="any" inputmode="decimal" value="1.8"><select id="ohu" aria-label="Unit"><option value="1">m</option><option value="0.01">cm</option></select></div><button type="button" id="aopen" class="arb" aria-haspopup="dialog" aria-label="Sun path with camera" title="Sun path with camera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><path d="M7 16q5-8 10 0"/><circle cx="12" cy="9.5" r="1.6"/></svg><span>Live view</span></button><div class="phase"><svg id="mphase" viewBox="-52 -52 104 104" role="img" aria-label="Moon phase"></svg><span id="mpct"></span></div></section>
  <div class="reads" id="reads"></div>
@@ -279,11 +279,11 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
   </div>
   </section>
 <section class="panel"><h2>Sun height and color temperature through the day</h2><svg id="chart"></svg>
- <div class="leg"><span style="color:var(--fg)">━ combined</span><span style="color:var(--sun)">━ direct sun</span><span style="color:var(--sky)">━ sky</span><span>area = sun height</span><span style="color:#b9c6e4">- - moon height</span></div></section>
+ <div class="leg"><span style="color:var(--sun)">━ direct sun</span><span style="color:var(--sky)">━ sky</span><span>area = sun height</span><span style="color:#b9c6e4">- - moon height</span></div></section>
 <section class="panel" aria-label="Sun and moon"><div class="eph2"><div><h3>Sun</h3><div class="eph" id="eph"></div></div><div><h3 id="mtitle">Moon</h3><div class="eph" id="meph"></div></div></div></section>
-<section class="panel"><div class="thr"><h2 id="th">Hour by hour</h2><button type="button" id="tshare">Share</button></div><div class="scroll"><table><thead><tr><th>Time</th><th style="text-align:left">Sky</th><th>Height</th><th>Azimuth</th><th>Sun K</th><th>Sky K</th><th>Combined K</th><th>Δuv</th><th>Lux</th><th>Moon K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section class="panel"><div class="thr"><h2 id="th">Hour by hour</h2><button type="button" id="tshare">Share</button></div><div class="scroll"><table><thead><tr><th>Time</th><th style="text-align:left">Sky</th><th>Height</th><th>Azimuth</th><th>Sun K</th><th>Sky K</th><th>Sun lux</th><th>Moon K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">With a partly cloudy sky the values are an average: in reality the light jumps between full sun and cloud shadow. Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (model forecasts, not on-site measurements).</p>
-<p class="note" id="ver">K-Sun version 19-12-C</p>
+<p class="note" id="ver">K-Sun version 19-12-D</p>
 <p class="note">Values are estimates from a simplified physical model (Rayleigh scattering, aerosols, ozone) with an unobstructed sky. Twilight and clouds use typical values. On location they can differ by several hundred kelvin, and by much more for the blue sky: to balance lights, measure with a color meter. Obstacles, mountains and ground reflections are not considered.</p>
 </div>
 <nav id="bar" aria-label="Tools"><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Calib.</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Measure with camera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Exposure</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gels"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gels</span></button><button type="button" id="fxopen" aria-haspopup="dialog" aria-label="Fixtures"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l2 7H6z"/><path d="M12 10v5M7 21l5-6 5 6"/></svg><span class="bt"> Fixtures</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="3D shadow map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> 3D map</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Library"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Library</span></button></nav>
@@ -549,7 +549,7 @@ function cloudInit(){sbLoad();L$('cshare').onchange=e=>{LIB.cal.share=e.target.c
 // Libreria (cartelle, luoghi, letture), taratura e condivisione
 const ICN={f:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>',p:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.500-6-10a6 6 0 0 1 12 0c0 4.500-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>',r:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg>'};
 const lastSet=(K,lux)=>{try{localStorage.setItem('ksun-last',JSON.stringify({K:Math.round(K),lux:lux||0,t:Date.now()}))}catch(e){}},lastGet=()=>{try{const j=JSON.parse(localStorage.getItem('ksun-last'));return j&&j.K>=1000?j:null}catch(e){return null}};
-const LK='ksun-lib',SRCN={sun:'Direct sun',sky:'Sky',comb:'Combined',moon:'Ground moonlight'};
+const LK='ksun-lib',SRCN={sun:'Direct sun',sky:'Sky',comb:'Sun + sky (old)',moon:'Ground moonlight'};
 let LIB={nodes:[],cal:{on:true,scope:''}};
 try{const j=JSON.parse(localStorage.getItem(LK));if(j&&Array.isArray(j.nodes))LIB=Object.assign(LIB,j)}catch(e){}
 const lsave=()=>{try{localStorage.setItem(LK,JSON.stringify(LIB))}catch(e){}};
@@ -679,7 +679,7 @@ function vTick(){const v=L$('vv');if(!v.videoWidth||V.frozen)return;const w=v.vi
  if(l>245)msg='Image saturated: move the camera away from the light or use a darker surface.';else if(l<25)msg='Too dark for a useful reading.';else if(!k||k<1500||k>20000)msg='Out of range: aim at a neutral white or gray surface.';
  else{const m=1e6/k;V.m=V.m==null?m:V.m*.75+m*.25;V.k=1e6/V.m}
  L$('vk').textContent=V.k&&!msg?f0(Math.round(V.k/10)*10)+' K':'— K';L$('vmsg').textContent=msg;L$('vsw').style.background=`rgb(${r|0},${g|0},${b|0})`;
- const m=modelNow('comb');L$('vmod').textContent=m?`The model for combined says ${fK(m.K)}.`:''}
+ const m=modelNow('sun');L$('vmod').textContent=m?`The model says ${fK(m.K)}.`:''}
 async function vStart(){vStop();V.m=V.k=null;V.frozen=false;L$('vfz').textContent='Freeze';L$('vk').textContent='— K';L$('vmsg').textContent='';
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){L$('vmsg').textContent='The camera only works from the K-Sun site over https (not from the claude.ai artifact or a local file).';return}
  try{const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:640}}});
@@ -718,9 +718,9 @@ function arTxt(t){const e=L$('artx');if(e.textContent!==t)e.textContent=t;const 
 const arR=k=>k?f0(Math.round(k.K/50)*50)+'K':'—',arA=v=>(v<0?'−':'')+Math.abs(v).toFixed(1)+'°';
 let arTK='';
 function arPanel(key){const c=AR.cur,e=typeof EV!=='undefined'?EV:{},t=v=>v===undefined?'—':hm(Math.floor(v));
- const sum=`Sun ${arA(c.alt)} · ${arR(c.comb)}`;if(L$('arsum').textContent!==sum)L$('arsum').textContent=sum;
+ const sum=`Sun ${arA(c.alt)} · ${arR(c.sun||c.sky)}`;if(L$('arsum').textContent!==sum)L$('arsum').textContent=sum;
  const hh=Math.floor(S.min/60),tk=key+'|'+hh+'|'+Math.round(S.min/5)+'|'+AR.dOpen;if(tk===arTK)return;arTK=tk;
- L$('arinfo').innerHTML=`<div class="g2"><span>Sunrise</span><b>${t(e.rise)}</b><span>Sunset</span><b>${t(e.set)}</b><span>Peak</span><b>${t(e.noon)} · ${arA(e.max||0)}</b><span>Azimuth</span><b>${Math.round(c.az)}°</b><span>Altitude</span><b>${arA(c.alt)}</b><span>Sun</span><b>${arR(c.sun)}</b><span>Sky</span><b>${arR(c.sky)}</b><span>Combined</span><b>${arR(c.comb)}</b><span>Lux</span><b>${c.comb?(c.comb.lux>=10?f0(c.comb.lux):c.comb.lux.toFixed(2)):'—'}</b></div>`;
+ L$('arinfo').innerHTML=`<div class="g2"><span>Sunrise</span><b>${t(e.rise)}</b><span>Sunset</span><b>${t(e.set)}</b><span>Peak</span><b>${t(e.noon)} · ${arA(e.max||0)}</b><span>Azimuth</span><b>${Math.round(c.az)}°</b><span>Altitude</span><b>${arA(c.alt)}</b><span>Sun</span><b>${arR(c.sun)}</b><span>Sky</span><b>${arR(c.sky)}</b><span>Combined</span><b>${arR(c.sun||c.sky)}</b><span>Lux</span><b>${c.sun?(c.sun.lux>=10?f0(c.sun.lux):c.sun.lux.toFixed(2)):'—'}</b></div>`;
 
  const dt=new Date(Date.UTC(S.y,S.m-1,S.d)).toLocaleDateString('en-US',{day:'numeric',month:'short',timeZone:'UTC'});L$('arhh').textContent=hm(S.min);L$('ardd').textContent=dt;L$('art').value=S.min;L$('arday').max=new Date(Date.UTC(S.y,1,29)).getUTCMonth()===1?366:365;L$('arday').value=doy();L$('arrd').textContent=hm(S.min)+' · '+dt}
 function arLine(ctx,pts,st,w,dash){ctx.beginPath();let on=false;for(const p of pts){const q=p&&arProj(p[0],p[1]);if(!q||Math.abs(q[0])>6e3||Math.abs(q[1])>6e3){on=false;continue}on?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);on=true}ctx.strokeStyle=st;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([])}
@@ -741,16 +741,16 @@ function arDraw(){AR.raf=requestAnimationFrame(arDraw);const cv=L$('arc'),ctx=cv
  arLine(ctx,AR.sol[0],'rgba(255,255,255,.4)',2,[6,6]);arLine(ctx,AR.sol[1],'rgba(255,255,255,.4)',2,[6,6]);
  // percorso del giorno, colorato dalla temperatura colore
  for(let i=1;i<DAY.length;i++){const a=DAY[i-1],b=DAY[i];if(a.alt<0&&b.alt<0)continue;const p=arProj(a.az,Math.max(a.alt,0)),q=arProj(b.az,Math.max(b.alt,0));if(!p||!q||Math.abs(q[0])>6e3||Math.abs(q[1])>6e3||Math.abs(p[0])>6e3||Math.abs(p[1])>6e3)continue;
-  ctx.lineCap='round';ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.strokeStyle=scala(b.comb||a.comb);ctx.lineWidth=6;ctx.stroke()}
+  ctx.lineCap='round';ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.strokeStyle=scala(SK(b)||SK(a));ctx.lineWidth=6;ctx.stroke()}
  // ore con kelvin
  DAY.forEach(s=>{if(s.t%60||s.t>=1440||s.alt<0)return;const q=arProj(s.az,s.alt);if(!q)return;ctx.fillStyle='#0d1216';ctx.beginPath();ctx.arc(q[0],q[1],4,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
-  arPill(ctx,q[0],q[1]-20,`${s.t/60}h ${s.comb?Math.round(s.comb.K/50)*50+'K':''}`,'#fff')});
+  arPill(ctx,q[0],q[1]-20,`${s.t/60}h ${SK(s)?Math.round(SK(s).K/50)*50+'K':''}`,'#fff')});
  // luna
  arLine(ctx,AR.moon.filter(p=>p[1]>=0),'rgba(185,198,228,.8)',3,[2,7]);
  if(AR.mn&&AR.mn.alt>-.8){const q=arProj(AR.mn.az,Math.max(AR.mn.alt,0));if(q){ctx.fillStyle='#dfe5f2';ctx.strokeStyle='#0d1216';ctx.lineWidth=3;ctx.beginPath();ctx.arc(q[0],q[1],11,0,7);ctx.stroke();ctx.fill();arPill(ctx,q[0],q[1]+24,'Moon '+AR.mn.alt.toFixed(0)+'°','#dfe5f2')}}
  // sole adesso
- const c=AR.cur;if(c.alt>-.833){const q=arProj(c.az,Math.max(c.alt,0));if(q){ctx.fillStyle='rgba(255,197,49,.25)';ctx.beginPath();ctx.arc(q[0],q[1],22,0,7);ctx.fill();ctx.fillStyle=rgb(c.sun||c.comb);ctx.strokeStyle='#ffc531';ctx.lineWidth=3;ctx.beginPath();ctx.arc(q[0],q[1],12,0,7);ctx.fill();ctx.stroke();
-  arPill(ctx,q[0],q[1]+30,`${hm(S.min)} ${c.alt.toFixed(0)}° ${c.comb?Math.round(c.comb.K/50)*50+'K':''}`,'#ffc531')}}
+ const c=AR.cur;if(c.alt>-.833){const q=arProj(c.az,Math.max(c.alt,0));if(q){ctx.fillStyle='rgba(255,197,49,.25)';ctx.beginPath();ctx.arc(q[0],q[1],22,0,7);ctx.fill();ctx.fillStyle=rgb(c.sun||c.sky);ctx.strokeStyle='#ffc531';ctx.lineWidth=3;ctx.beginPath();ctx.arc(q[0],q[1],12,0,7);ctx.fill();ctx.stroke();
+  arPill(ctx,q[0],q[1]+30,`${hm(S.min)} ${c.alt.toFixed(0)}° ${SK(c)?Math.round(SK(c).K/50)*50+'K':''}`,'#ffc531')}}
  // mirino
  ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W/2-10,H/2);ctx.lineTo(W/2+10,H/2);ctx.moveTo(W/2,H/2-10);ctx.lineTo(W/2,H/2+10);ctx.stroke();
 }
@@ -798,7 +798,7 @@ const GEL={Lee:[
  ['3441','Full Straw','S',160,50],['3442','1/2 Straw','S',81,73],['3443','1/4 Straw','S',42,81],['3444','1/8 Straw','S',20,92],
  ['3405','Sun 85 + ND 0.3','O',131,33,1],['3406','Sun 85 + ND 0.6','O',131,17,1]]};
 const GG={};for(const b in GEL)GEL[b]=GEL[b].map(a=>({b,n:a[0],nm:a[1],f:a[2],m:a[3],t:a[4],nd:a[5]||0}));
-const GT={sun:'Direct sun',sky:'Sky',comb:'Combined',moon:'Ground moonlight',man:'Other CCT'};
+const GT={sun:'Direct sun',sky:'Sky',comb:'Sun + sky (old)',moon:'Ground moonlight',man:'Other CCT'};
 const gM=k=>1e6/k,gF=(v,d=1)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),gS=m=>(m>0?'+':m<0?'−':'')+Math.abs(Math.round(m));
 const gStop=t=>Math.log2(100/t);
 function tgtNow(src){if(src==='man'){const k=+L$('gm').value;return k>=1500&&k<=40000?{K:k}:null}
@@ -856,7 +856,7 @@ function fxRender(){const all=fxAll(),q=FXS.q.trim().toLowerCase(),types=[...new
  const rs=all.filter(f=>(!FXS.t||f.type===FXS.t)&&(!q||(f.brand+' '+f.name+' '+f.type).toLowerCase().includes(q)));
  L$('fxlist').innerHTML=rs.length?rs.map(f=>`<button type="button" class="fxrow${FXS.sel===f.id?' on':''}" data-id="${f.id}"><b>${fxEsc(f.brand)} ${fxEsc(f.name)}</b><span>${fxEsc(f.type)}${f.w?' · '+f.w+' W':''} · ${f.k} K${f.user?' · yours':''}${f.src?' · manufacturer data':''}</span></button>`).join(''):'<p class="note">No fixtures found. Change the search or add one with "New fixture".</p>';
  const f=all.find(x=>x.id===FXS.sel),D=L$('fxdet');if(!f){D.hidden=true;return}D.hidden=false;
- const c=fxCalc(f),accs=fxAccs();let amb='';try{const s=at(S.min);if(s&&s.comb&&s.comb.lux>0)amb=`<div class="note">Ambient light now (combined): ${fxFmt(s.comb.lux)} lx · the fixture at ${FXS.d} m is ${c.E>=s.comb.lux?'+':'−'}${Math.abs(Math.log2(c.E/s.comb.lux)).toFixed(1)} stops relative to ambient.</div>`}catch(e){}
+ const c=fxCalc(f),accs=fxAccs();let amb='';try{const s=at(S.min);if(s&&s.comb&&s.comb.lux>0)amb=`<div class="note">Ambient light now: ${fxFmt(s.comb.lux)} lx · the fixture at ${FXS.d} m is ${c.E>=s.comb.lux?'+':'−'}${Math.abs(Math.log2(c.E/s.comb.lux)).toFixed(1)} stops relative to ambient.</div>`}catch(e){}
  const N=Math.sqrt(c.E*(1/FXS.tt)*FXS.iso/250),ev=Math.log2(c.E/2.5);
  D.innerHTML=`<h3 style="margin:0">${fxEsc(f.brand)} ${fxEsc(f.name)}</h3><div class="note">${fxEsc(f.type)}${f.w?' · '+f.w+' W':''} · ${f.k} K${f.lm?' · '+fxFmt(f.lm)+' lm':''}${f.spot?' · beam '+f.spot+'°–'+f.flood+'°':''} · ${f.user?'your data (calculated from flux and angle)':'lux measured by manufacturer at '+(f.s||f.f)[2]+' m'+(f.s&&f.f?'':', fixed optic')}${f.note?' · '+fxEsc(f.note):''}${f.src?' · <a href="'+fxEsc(f.src)+'" target="_blank" rel="noopener">source</a>':''}</div>
  ${c.fixed?'':`<div class="row"><label for="fxz">Spot ⟷ Flood</label><input type="range" id="fxz" class="grow" min="0" max="100" value="${FXS.z}"><b id="fxzv">${c.th==null?FXS.z+'%':c.th.toFixed(0)+'°'}</b></div>`}
@@ -866,7 +866,7 @@ function fxRender(){const all=fxAll(),q=FXS.q.trim().toLowerCase(),types=[...new
  <div id="fxlive"></div>
  <div class="row">${f.user?`<button type="button" id="fxdel">Delete</button>`:''}<button type="button" id="fxdup">${f.user?'Edit':'Duplicate and edit'}</button></div>`;
  fxLive()}
-function fxLive(){const f=fxAll().find(x=>x.id===FXS.sel),Z=L$('fxlive');if(!f||!Z)return;const c=fxCalc(f);let amb='';try{const s=at(S.min);if(s&&s.comb&&s.comb.lux>0)amb=`<div class="note">Ambient light now (combined): ${fxFmt(s.comb.lux)} lx · the fixture at ${FXS.d} m is ${c.E>=s.comb.lux?'+':'−'}${Math.abs(Math.log2(c.E/s.comb.lux)).toFixed(1)} stops relative to ambient.</div>`}catch(e){}
+function fxLive(){const f=fxAll().find(x=>x.id===FXS.sel),Z=L$('fxlive');if(!f||!Z)return;const c=fxCalc(f);let amb='';try{const s=at(S.min);if(s&&s.comb&&s.comb.lux>0)amb=`<div class="note">Ambient light now: ${fxFmt(s.comb.lux)} lx · the fixture at ${FXS.d} m is ${c.E>=s.comb.lux?'+':'−'}${Math.abs(Math.log2(c.E/s.comb.lux)).toFixed(1)} stops relative to ambient.</div>`}catch(e){}
  const N=Math.sqrt(c.E*(1/FXS.tt)*FXS.iso/250),ev=Math.log2(c.E/2.5),z=L$('fxzv'),dv=L$('fxdv');if(z)z.textContent=c.th==null?FXS.z+'%':c.th.toFixed(0)+'°';if(dv)dv.textContent=FXS.d+' m';
  Z.innerHTML=`<div class="gsum" id="fxout"><div><b style="font-size:1.6em">${fxFmt(c.E)} lx</b> <span class="note">at center, ${FXS.d} m away · ${fxFmt(c.E/10.764)} fc · EV ${ev.toFixed(1)} (ISO 100)</span></div>
  <div>${c.th2==null?'Beam n/a':'Beam '+c.th2.toFixed(0)+'° · circle Ø '+c.dia.toFixed(1)+' m'} · accessory loss ${c.st.toFixed(1)} stop · ${Math.round(c.k/10)*10} K</div>
@@ -1025,7 +1025,7 @@ function m3ShadowCanvas(az,alt){const D=M3.D,R=D.R,S=2048;let c=M3.shc;if(!c){c=
  g.fillStyle='#000';for(const b of D.B){g.beginPath();b.p.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.closePath();g.fill()}
  return c}
 function m3Arcs(){const key=[S.y,S.m,S.d,S.lat.toFixed(3),S.lon.toFixed(3)].join();if(M3.arck===key&&M3.arc)return M3.arc;
- const sun=DAY.filter(s=>s.alt>=0&&s.comb).map(s=>({t:s.t,az:s.az,alt:s.alt,K:s.comb.K})),moon=[];
+ const sun=DAY.filter(s=>s.alt>=0&&SK(s)).map(s=>({t:s.t,az:s.az,alt:s.alt,K:SK(s).K})),moon=[];
  for(let t=0;t<=1440;t+=20){const q=moonAt(t);if(q.alt<0)continue;const w=skyAt(utc(S.y,S.m,S.d,t),false),l=moonLight(q,w.haze,w.c,w.v);moon.push({t,az:q.az,alt:q.alt,K:l&&l.K?l.K:0})}
  M3.arck=key;return M3.arc={sun,moon}}
 function m3Draw2D(){const D=M3.D,cv=L$('mcv');if(!D||!cv)return;const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
@@ -1062,7 +1062,7 @@ function m3Draw2D(){const D=M3.D,cv=L$('mcv');if(!D||!cv)return;const dpr=Math.m
  const zc=D.zc*zx,c0=P(0,0,zc);
  const mk=(r,col,lab,sun)=>{const q=Q(r);g.setLineDash([4,5]);g.lineWidth=1.5;g.strokeStyle='rgba(255,255,255,.8)';g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(c0[0],c0[1]);g.stroke();g.setLineDash([]);if(sun){g.fillStyle='rgba(255,197,49,.28)';g.beginPath();g.arc(q[0],q[1],20,0,7);g.fill()}g.fillStyle=col;g.strokeStyle='#0d1216';g.lineWidth=3;g.beginPath();g.arc(q[0],q[1],sun?11:9,0,7);g.stroke();g.fill();pill(q[0],q[1]+(sun?26:22),lab,col)};
  const mn=moonAt(S.min);if(mn.alt>0)mk(mn,'#dfe5f2','Moon '+mn.alt.toFixed(0)+'°',false);
- if(alt>-.8)mk({az,alt:Math.max(alt,0)},'#ffc531',`${hm(S.min)} ${alt.toFixed(0)}°${s0.comb?' '+Math.round(s0.comb.K/50)*50+'K':''}`,true);
+ if(alt>-.8)mk({az,alt:Math.max(alt,0)},'#ffc531',`${hm(S.min)} ${alt.toFixed(0)}°${SK(s0)?' '+Math.round(SK(s0).K/50)*50+'K':''}`,true);
  g.fillStyle='#fff';g.strokeStyle='#0d1216';g.lineWidth=3;g.beginPath();g.arc(c0[0],c0[1],6,0,7);g.stroke();g.fill();
  const nest=B.filter(b=>b.est).length;L$('mst').textContent=(D.demo?'DEMO DATA. ':'')+(M3.src?M3.src+' ':'')+`Sun ${alt.toFixed(1)}° · azimuth ${Math.round(az)}° · ${nb} buildings${nest?` (${nest} with estimated height of 9 m)`:''} · contours every ${String(D.ci)} m`+(alt<=0.2?' · Sun below the horizon: everything in shadow.':'');L$('mtl').textContent=hm(S.min)}
 function shadowRoof(D,b,az,alt){const N=D.N,cs=D.cs,R=D.R;if(alt<=.2)return true;const dx=Math.sin(az*Math.PI/180),dy=Math.cos(az*Math.PI/180),ta=Math.tan(alt*Math.PI/180);for(let t=cs;t<R*2.2;t+=cs*.9){const rh=b.top+t*ta,i=Math.floor((b.cx+dx*t+R)/cs),j=Math.floor((b.cy+dy*t+R)/cs);if(i<0||j<0||i>=N||j>=N)break;if(D.surf[j*N+i]>rh+.05)return true}return false}
@@ -1218,7 +1218,7 @@ function m3Draw(){const D=M3.D,wrap=L$('mwrap');if(!D||!wrap)return;const W=wrap
  const c0=pj(0,0,D.zc*M3.zex);
  const mk=(r,col,lab,sun)=>{const q=Q(r);if(!q)return;if(c0){g.setLineDash([4,5]);g.lineWidth=1.5;g.strokeStyle='rgba(30,40,55,.75)';g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(c0[0],c0[1]);g.stroke();g.setLineDash([])}if(sun){g.fillStyle='rgba(255,197,49,.28)';g.beginPath();g.arc(q[0],q[1],20,0,7);g.fill()}g.fillStyle=col;g.strokeStyle='#0d1216';g.lineWidth=3;g.beginPath();g.arc(q[0],q[1],sun?11:9,0,7);g.stroke();g.fill();pill(q[0],q[1]+(sun?26:22),lab,col)};
  const mn=moonAt(S.min);if(mn.alt>0)mk(mn,'#dfe5f2','Moon '+mn.alt.toFixed(0)+'°',false);
- if(alt>-.8)mk({az,alt:Math.max(alt,0)},'#ffc531',`${hm(S.min)} ${alt.toFixed(0)}°${s0.comb?' '+Math.round(s0.comb.K/50)*50+'K':''}`,true);
+ if(alt>-.8)mk({az,alt:Math.max(alt,0)},'#ffc531',`${hm(S.min)} ${alt.toFixed(0)}°${SK(s0)?' '+Math.round(SK(s0).K/50)*50+'K':''}`,true);
  if(c0){g.fillStyle='#ff5a3c';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(c0[0],c0[1],6,0,7);g.stroke();g.fill()}
  m3Status(az,alt,s0)}
 function m3Eye(){const D=M3.D,p=M3.tilt*Math.PI/180,y=M3.yaw*Math.PI/180,d=M3.dist,T=[M3.px,M3.py,D.zc*M3.zex*.6];return{T,e:[T[0]+d*Math.cos(p)*Math.sin(y),T[1]-d*Math.cos(p)*Math.cos(y),T[2]+d*Math.sin(p)]}}
@@ -1267,7 +1267,7 @@ const third=v=>{const k=Math.round(v*3),w=Math.trunc(k/3),r=Math.abs(k%3);return
 const ndTxt=s=>s?`ND ${(s*.3).toFixed(1)} (${s} stop)`:'no ND';
 function sceneLux(){if(X.src==='m')return{E:X.lux,what:'entered value'};
  const c=at(S.min);
- if(X.src==='h')return{E:c.comb?c.comb.lux:0,K:c.comb,what:'combined on a horizontal plane'};
+ if(X.src==='h')return{E:c.comb?c.comb.lux:0,K:c.comb,what:'ambient light on a horizontal plane'};
  if(X.src==='f'){const o=light(c.alt,c.w.haze,c.w.c,'f',c.w.v).comb;return{E:o?o.lux:0,K:o,what:'subject facing the sun'}}
  if(X.src==='s')return{E:c.sky?c.sky.lux:0,K:c.sky,what:'open shade, skylight only'};
  const q=moonAt(S.min),l=moonLight(q,c.w.haze,c.w.c,c.w.v);return{E:l?l.lux:0,K:l?{K:l.ground}:null,what:'ground moonlight'}}
@@ -1388,7 +1388,7 @@ function shadowView(cur,ev){let txt='';const hgt=Math.max(.001,(+$('oh').value||
  if(cur.alt>0.3){const Lm=hgt/Math.tan(cur.alt*D2R),p=tip(cur.alt,cur.az,Lm),clipped=Lm>cap*hgt;
   h+=L([200,200],p,'stroke="#000" stroke-width="9" stroke-linecap="round" opacity=".6"')+L([200,200],p,'stroke="#9fb0bd" stroke-width="3" stroke-linecap="round"')+`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#ffc531"/>`;
   
-  const sx=200+168*Math.sin(cur.az*D2R),sy=200-168*Math.cos(cur.az*D2R);h+=`<circle cx="${sx}" cy="${sy}" r="9" fill="${rgb(cur.sun||cur.comb)}" stroke="#ffc531" stroke-width="2"/>`;
+  const sx=200+168*Math.sin(cur.az*D2R),sy=200-168*Math.cos(cur.az*D2R);h+=`<circle cx="${sx}" cy="${sy}" r="9" fill="${rgb(cur.sun||cur.sky)}" stroke="#ffc531" stroke-width="2"/>`;
   txt=(clipped?'over ':'')+fmt(Lm)+' · '+Math.round((cur.az+180)%360)+'°'}
  else txt=cur.alt>-.833?'very long shadow':'sun below horizon';
  // ombra minima del giorno
@@ -1403,10 +1403,10 @@ function dome(cur,ev){if(S.view==='shadow')return shadowView(cur,ev);
  h+=line(pathOf(6,21),'stroke="#8c9ba7" stroke-dasharray="4 4"')+line(pathOf(12,21),'stroke="#8c9ba7" stroke-dasharray="4 4"');
  [['rise','#ffc531'],['set','#ff6b3d']].forEach(([k,c])=>{if(ev[k]!==undefined){const s=at(ev[k]),p=P(0,s.az);h+=L([200,200],p,`stroke="${c}" stroke-width="3"`)}});
  const day=pathOf(S.m,S.d,5);
- for(let i=1;i<day.length;i++){const a=day[i-1],b=day[i];if(a.alt<0||b.alt<0)continue;h+=L(P(a.alt,a.az),P(b.alt,b.az),`stroke="${scala(at(b.t).comb)}" stroke-width="7" stroke-linecap="round"`)}
+ for(let i=1;i<day.length;i++){const a=day[i-1],b=day[i];if(a.alt<0||b.alt<0)continue;h+=L(P(a.alt,a.az),P(b.alt,b.az),`stroke="${scala(SK(at(b.t)))}" stroke-width="7" stroke-linecap="round"`)}
  day.forEach(s=>{if(s.t%180||s.t>=1440||s.alt<0)return;const p=P(s.alt,s.az);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#0d1216"/>`+T(p[0],p[1]-12,s.t/60,'style="fill:#e8eef2"')});
  if(cur.alt>-.833){const p=P(Math.max(cur.alt,0),cur.az),sh=P(0,(cur.az+180)%360,Math.min(160,40/Math.tan(Math.max(cur.alt,1)*D2R)));
-  h+=L([200,200],sh,'stroke="#000" stroke-width="6" opacity=".65"')+L([200,200],p,'stroke="#ffc531" stroke-width="2"')+`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="#ffc531" opacity=".25"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${rgb(cur.sun||cur.comb)}" stroke="#ffc531" stroke-width="2"/>`}
+  h+=L([200,200],sh,'stroke="#000" stroke-width="6" opacity=".65"')+L([200,200],p,'stroke="#ffc531" stroke-width="2"')+`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="#ffc531" opacity=".25"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${rgb(cur.sun||cur.sky)}" stroke="#ffc531" stroke-width="2"/>`}
  else h+=L([200,200],P(0,cur.az),'stroke="#62b4ff" stroke-dasharray="3 5"')+T(200,330,'below horizon');
  let md='',on=false;for(let t=0;t<=1440;t+=10){const q=moonAt(t);if(q.alt<0){on=false;continue}const p=P(q.alt,q.az);md+=(on?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);on=true}
  h+=`<path d="${md}" fill="none" stroke="#b9c6e4" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`;
@@ -1415,42 +1415,42 @@ function dome(cur,ev){if(S.view==='shadow')return shadowView(cur,ev);
 let DAY=[],CW=900;
 function chart(){const W=CW=Math.max(300,$('chart').clientWidth||900),H=300,l=44,r=36,x=t=>l+(W-l-r)*t/1440;
  const KMIN=1500,KMAX=20000,yk=k=>20+250*(1-Math.log(Math.min(KMAX,Math.max(KMIN,k))/KMIN)/Math.log(KMAX/KMIN)),ya=a=>270-250*(a+20)/110;
- let h='';for(let i=0;i<DAY.length-1;i++){const s=DAY[i];h+=`<rect x="${x(s.t)}" y="274" width="${x(DAY[i+1].t)-x(s.t)+.6}" height="10" fill="${scala(s.comb)}"/>`}
+ let h='';for(let i=0;i<DAY.length-1;i++){const s=DAY[i];h+=`<rect x="${x(s.t)}" y="274" width="${x(DAY[i+1].t)-x(s.t)+.6}" height="10" fill="${scala(SK(s))}"/>`}
  let a=`M${x(0)} ${ya(0)}`;DAY.forEach(s=>a+=`L${x(s.t)} ${ya(Math.max(s.alt,0))}`);h+=`<path d="${a}L${x(1440)} ${ya(0)}Z" fill="#ffc531" opacity=".13"/>`;
  h+=`<path d="${DAY.map((s,i)=>(i?'L':'M')+x(s.t)+' '+ya(Math.max(s.alt,-20))).join('')}" fill="none" stroke="#ffc531" stroke-dasharray="2 3" opacity=".7"/>`;
  [2000,3200,4300,5600,10000,20000].forEach(k=>h+=L([l,yk(k)],[W-r,yk(k)],'stroke="#2a353e"')+`<text x="${l-6}" y="${yk(k)+4}" text-anchor="end">${k>=10000?k/1000+'k':k}</text>`);
  [0,30,60,90].forEach(v=>h+=`<text x="${W-r+5}" y="${ya(v)+4}">${v}°</text>`);h+=L([l,ya(0)],[W-r,ya(0)],'stroke="#ff6b3d" opacity=".6"');
  for(let t=0;t<=24;t+=W<600?4:2)h+=T(x(t*60),298,t);
- [['sky','#62b4ff'],['sun','#ffc531'],['comb','#e8eef2']].forEach(([k,c])=>{let d='',on=false;DAY.forEach(s=>{const o=s[k];if(!o){on=false;return}d+=(on?'L':'M')+x(s.t).toFixed(1)+' '+yk(o.K).toFixed(1);on=true});h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${k==='comb'?3:2}"/>`});
+ [['sky','#62b4ff'],['sun','#ffc531']].forEach(([k,c])=>{let d='',on=false;DAY.forEach(s=>{const o=s[k];if(!o){on=false;return}d+=(on?'L':'M')+x(s.t).toFixed(1)+' '+yk(o.K).toFixed(1);on=true});h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`});
  h+=`<path d="${DAY.map((s,i)=>(i?'L':'M')+x(s.t)+' '+ya(Math.max(moonAt(s.t).alt,-20))).join('')}" fill="none" stroke="#b9c6e4" stroke-width="1.5" stroke-dasharray="6 4"/>`;
  h+=`<g id="cursor">${L([x(S.min),16],[x(S.min),284],'stroke="#e8eef2"')}</g>`;
  const s=$('chart');s.setAttribute('viewBox',`0 0 ${W} 302`);s.innerHTML=h}
-function table(){let h='';for(let i=0;i<24;i++){const s=at(i*60);h+=`<tr tabindex="0" data-t="${i*60}" class="${s.alt<-.833?'night':''}"><td><i class="d" style="background:${scala(s.comb)}"></i>${hm(i*60)}</td><td style="text-align:left">${NOMI[kind(s.w.c,s.w.v)]}${s.w.real?' '+Math.round(s.w.tot)+'%':S.live?' (manual)':''}</td><td>${s.alt.toFixed(1)}°</td><td>${s.az.toFixed(0)}°</td><td>${kt(s.sun)}</td><td>${kt(s.sky)}</td><td><b>${kt(s.comb)}</b></td><td>${s.comb?(s.comb.duv>=0?'+':'')+s.comb.duv.toFixed(4):'—'}</td><td>${s.comb?lux(s.comb.lux):'—'}</td><td>${(l=>l?Math.round(l.K/10)*10:'—')(moonLight(moonAt(i*60),s.w.haze,s.w.c,s.w.v))}</td></tr>`}
+function table(){let h='';for(let i=0;i<24;i++){const s=at(i*60);h+=`<tr tabindex="0" data-t="${i*60}" class="${s.alt<-.833?'night':''}"><td><i class="d" style="background:${scala(SK(s))}"></i>${hm(i*60)}</td><td style="text-align:left">${NOMI[kind(s.w.c,s.w.v)]}${s.w.real?' '+Math.round(s.w.tot)+'%':S.live?' (manual)':''}</td><td>${s.alt.toFixed(1)}°</td><td>${s.az.toFixed(0)}°</td><td>${kt(s.sun)}</td><td>${kt(s.sky)}</td><td>${s.sun?lux(s.sun.lux):'—'}</td><td>${(l=>l?Math.round(l.K/10)*10:'—')(moonLight(moonAt(i*60),s.w.haze,s.w.c,s.w.v))}</td></tr>`}
  $('tb').innerHTML=h;$('th').textContent=`Hour by hour, ${S.d}/${S.m}/${S.y}`}
-function tableText(){const p=n=>String(n).padStart(2,' '),L=[`K-Sun · ${S.name||''} · ${String(S.d).padStart(2,'0')}/${String(S.m).padStart(2,'0')}/${S.y}`,'Hour  Alt   Az   Sun    Sky  Comb.   Lux  Moon'];
- for(let i=0;i<24;i++){const s=at(i*60),l=moonLight(moonAt(i*60),s.w.haze,s.w.c,s.w.v);L.push(hm(i*60)+' '+s.alt.toFixed(0).padStart(4)+'° '+s.az.toFixed(0).padStart(4)+'° '+kt(s.sun).padStart(6)+kt(s.sky).padStart(7)+kt(s.comb).padStart(7)+(s.comb?lux(s.comb.lux):'—').padStart(7)+(l?String(Math.round(l.K/10)*10):'—').padStart(6))}
- L.push('K = kelvin · lux on combined');return L.join('\n')}
+function tableText(){const p=n=>String(n).padStart(2,' '),L=[`K-Sun · ${S.name||''} · ${String(S.d).padStart(2,'0')}/${String(S.m).padStart(2,'0')}/${S.y}`,'Hour  Alt   Az   Sun    Sky  SunLux  Moon'];
+ for(let i=0;i<24;i++){const s=at(i*60),l=moonLight(moonAt(i*60),s.w.haze,s.w.c,s.w.v);L.push(hm(i*60)+' '+s.alt.toFixed(0).padStart(4)+'° '+s.az.toFixed(0).padStart(4)+'° '+kt(s.sun).padStart(6)+kt(s.sky).padStart(7)+(s.sun?lux(s.sun.lux):'—').padStart(8)+(l?String(Math.round(l.K/10)*10):'—').padStart(6))}
+ L.push('K = kelvin · Sun lux = direct sun illuminance');return L.join('\n')}
 async function tableShare(){const t=tableText(),b=$('tshare');try{if(navigator.share){await navigator.share({title:'K-Sun hour by hour',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');b.textContent='Copied'}catch(_){b.textContent='Failed'}ta.remove()}setTimeout(()=>b.textContent='Share',1800)}
 $('tshare').onclick=tableShare;
 let EV;let PRI='sun';try{const v=localStorage.getItem('ksun-pri');if(['sun','sky','moon'].includes(v))PRI=v}catch(e){}
-const PRN={sun:'SUN',sky:'SKY',comb:'COMBINED',moon:'MOON'};
+const SK=o=>o.sun||o.sky||null;const PRN={sun:'SUN',sky:'SKY',moon:'MOON'};
 function now(){const c=at(S.min);dome(c,EV);moonNow();expCalc();
  {const mk=moonK(),ml=mk.l,tile=(p,n,o,dim)=>`<button type="button" class="tl${PRI===p?' on':''}${dim?' off':''}" data-p="${p}" aria-pressed="${PRI===p}" aria-label="${PRN[p]}: priority reading"><i style="background:${rgb(o)};opacity:${dim?.45:1}"></i><span>${n}</span><b>${o?kt(o):'—'}</b></button>`;
   $('reads').innerHTML=tile('sun','SUN',c.sun)+tile('sky','SKY',c.sky)+tile('moon','MOON',ml,!mk.now);
   const K=o=>o?Math.min(100,Math.max(0,(Math.min(o.K,1e5)-2000)/80)):null,pos=(o,n,cl,top)=>{const p=K(o);return p===null?'':`<i class="tk" style="left:${p}%"></i><span class="mk" style="left:${p}%;top:${top}px">${n} ${kt(o)}</span>`};
-  const cb=({sun:c.sun,sky:c.sky,comb:c.comb,moon:mk.now?ml:null})[PRI];$('bigl').textContent=PRN[PRI]+' · '+hm(S.min);$('bign').textContent=cb?kt(cb):'—';
+  const cb=({sun:c.sun,sky:c.sky,moon:mk.now?ml:null})[PRI];$('bigl').textContent=PRN[PRI]+' · '+hm(S.min);$('bign').textContent=cb?kt(cb):'—';
   const t0=v=>v===undefined?'—':hm(Math.floor(v));
   $('bigs').innerHTML=(cb?Math.round(1e6/cb.K)+' mired<br>'+(typeof cb.lux==='number'?lux(cb.lux)+' lx':'&nbsp;')+'<br>':'dark<br>&nbsp;<br>')+'alt '+c.alt.toFixed(1)+'°<br>'+(c.alt>-.833&&S.min<EV.noon*1?'rise '+t0(EV.rise):'set '+t0(EV.set));
   $('rl').innerHTML='<div class="rb"></div>'+pos(c.sun,'SUN','',6)+pos(c.sky,'SKY','',6)+(ml&&mk.now?pos(ml,'MOON','',40):'')+(cb?`<i class="th" style="left:${K(cb)}%"></i>`:'')}
  const e=(l,v)=>`<div><span>${l}</span>${v}</div>`,t=v=>v===undefined?'—':hm(Math.floor(v));
- $('eph').innerHTML=e('Sun altitude',c.alt.toFixed(1)+'°')+e('Azimuth',c.az.toFixed(1)+'°')+e('Phase',phase(c.alt))+e('Sunrise',t(EV.rise))+e('Solar noon',t(EV.noon)+' · '+EV.max.toFixed(1)+'°')+e('Sunset',t(EV.set))+e('1 m shadow',c.alt>1?(1/Math.tan(c.alt*D2R)).toFixed(2)+' m':'—')+e('Δ 5600 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/5600)):'—')+e('Δ 3200 K',c.comb?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.comb.K-1e6/3200)):'—');
+ $('eph').innerHTML=e('Sun altitude',c.alt.toFixed(1)+'°')+e('Azimuth',c.az.toFixed(1)+'°')+e('Phase',phase(c.alt))+e('Sunrise',t(EV.rise))+e('Solar noon',t(EV.noon)+' · '+EV.max.toFixed(1)+'°')+e('Sunset',t(EV.set))+e('1 m shadow',c.alt>1?(1/Math.tan(c.alt*D2R)).toFixed(2)+' m':'—')+e('Δ 5600 K',c.sun?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.sun.K-1e6/5600)):'—')+e('Δ 3200 K',c.sun?(d=>(d>=0?'+':'')+d+' mired')(Math.round(1e6/c.sun.K-1e6/3200)):'—');
  $('timeO').textContent=hm(S.min);$('time').value=S.min;
  const x=44+(CW-80)*S.min/1440,l=document.querySelector('#cursor line');if(l){l.setAttribute('x1',x);l.setAttribute('x2',x)}
  document.querySelectorAll('#tb tr').forEach(r=>r.classList.toggle('sel',+r.dataset.t===Math.floor(S.min/60)*60))}
 const doy=()=>Math.round((Date.UTC(S.y,S.m-1,S.d)-Date.UTC(S.y,0,0))/864e5);
 function sliders(){$('day').max=new Date(Date.UTC(S.y,1,29)).getUTCMonth()===1?366:365;$('day').value=doy();$('dayO').textContent=new Date(Date.UTC(S.y,S.m-1,S.d)).toLocaleDateString('en-US',{day:'numeric',month:'short',timeZone:'UTC'});
- const st=[];for(let i=0;i<=96;i++)st.push(scala(at(i/96*1439).comb)+' '+(i/96*100).toFixed(1)+'%');$('time').style.setProperty('--track',`linear-gradient(90deg,${st.join(',')})`)}
+ const st=[];for(let i=0;i<=96;i++)st.push(scala(SK(at(i/96*1439)))+' '+(i/96*100).toFixed(1)+'%');$('time').style.setProperty('--track',`linear-gradient(90deg,${st.join(',')})`)}
 function labels(){sliders();if(!S.view)S.view='path';document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));$('ohbox').style.visibility=S.view==='shadow'?'visible':'hidden';$('dome').setAttribute('aria-label',S.view==='shadow'?'Shadow of an object':'Sun path on the compass');const off=tzOff(utc(S.y,S.m,S.d,720)),o=Math.abs(off);
  $('wname').textContent=S.name||'K-Sun';$('where').textContent=`${Math.round(+S.elev||0)} m · ${S.lat.toFixed(3)}, ${S.lon.toFixed(3)} · UTC${off<0?'−':'+'}${Math.floor(o/60)}${o%60?':'+String(o%60).padStart(2,'0'):''}`;void`${S.name} · ${S.lat.toFixed(3)}, ${S.lon.toFixed(3)} · ${Math.round(+S.elev||0)} m · UTC${off<0?'−':'+'}${Math.floor(o/60)}${o%60?':'+String(o%60).padStart(2,'0'):''}`;
  $('date').value=`${S.y}-${String(S.m).padStart(2,'0')}-${String(S.d).padStart(2,'0')}`;
