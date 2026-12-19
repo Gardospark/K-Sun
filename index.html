@@ -201,7 +201,7 @@ section[aria-label=Location]{background:none;border:0;padding:0}#shtxt{margin-to
 .hero .vw{flex-direction:column;gap:6px;top:0;left:0}.hero .vw button{min-height:28px;height:28px;padding:0 12px;border-radius:14px;font:500 12px "Barlow",sans-serif}.hero .vw button[aria-pressed=true]{background:var(--sun);color:#0b0f13;border-color:var(--sun)}
 .hero .arb{position:absolute;right:0;top:0;margin:0;height:44px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--panel);font-size:13px}
 .hero .phase{top:auto;right:0;bottom:56px}
-.hero .reads{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:60px!important;gap:6px}
+.hero .reads{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:60px!important;gap:6px}
 .tl{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:60px;box-sizing:border-box;padding:9px 8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
 .tl.on{border-color:var(--sun);background:#1a2229}.tl.on span{color:var(--sun)}
 .tl i{position:absolute;left:0;right:0;top:0;height:3px}.tl span{font:600 9px "Barlow",sans-serif;letter-spacing:.12em;color:var(--mut)}.tl b{font:600 clamp(15px,5vw,19px) var(--mono);letter-spacing:-.04em}.tl.off b{color:var(--mut)}
@@ -217,7 +217,7 @@ section[aria-label=Location]{background:none;border:0;padding:0}#shtxt{margin-to
 #big{grid-column:2;grid-row:3}
 .hero .sun{grid-column:1!important;grid-row:3/span 3;align-self:start;min-height:0}
 .hero .domew{width:min(100%,440px)}
-.hero .reads{grid-column:2;grid-row:4;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.hero .reads{grid-column:2;grid-row:4;grid-template-columns:repeat(3,minmax(0,1fr))!important}
 section[aria-label="Time and date"]{grid-column:2;grid-row:5}
 }
 #map #msform{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:20px;background:#fffd;backdrop-filter:blur(8px);border:1px solid #0002;pointer-events:auto}
@@ -257,7 +257,7 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
  <ul id="res" hidden></ul>
  <div class="note" id="msg" role="status" style="margin:0" hidden></div>
 </section>
-<section class="panel" id="big" aria-label="Combined color temperature"><div class="bt1"><div><div class="bl" id="bigl">COMBINED</div><div class="bnum"><span id="bign">—</span><small>K</small></div></div><div class="bs" id="bigs"></div></div><div class="rl" id="rl" role="img" aria-label="Color temperature ruler"></div></section>
+<section class="panel" id="big" aria-label="Combined color temperature"><div class="bt1"><div><div class="bl" id="bigl">SUN</div><div class="bnum"><span id="bign">—</span><small>K</small></div></div><div class="bs" id="bigs"></div></div><div class="rl" id="rl" role="img" aria-label="Color temperature ruler"></div></section>
 <div class="hero">
  <section class="panel sun"><div class="vw" role="group" aria-label="View"><button type="button" data-v="path" aria-pressed="true">Sun path</button><button type="button" data-v="shadow" aria-pressed="false">Shadow</button></div><div class="domew"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Sun path on the compass"></svg></div><div id="shtxt"></div><div class="oh" id="ohbox" style="visibility:hidden"><label for="oh">Height</label><input type="number" id="oh" min="0.01" step="any" inputmode="decimal" value="1.8"><select id="ohu" aria-label="Unit"><option value="1">m</option><option value="0.01">cm</option></select></div><button type="button" id="aopen" class="arb" aria-haspopup="dialog" aria-label="Sun path with camera" title="Sun path with camera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><path d="M7 16q5-8 10 0"/><circle cx="12" cy="9.5" r="1.6"/></svg><span>Live view</span></button><div class="phase"><svg id="mphase" viewBox="-52 -52 104 104" role="img" aria-label="Moon phase"></svg><span id="mpct"></span></div></section>
  <div class="reads" id="reads"></div>
@@ -283,7 +283,7 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
 <section class="panel" aria-label="Sun and moon"><div class="eph2"><div><h3>Sun</h3><div class="eph" id="eph"></div></div><div><h3 id="mtitle">Moon</h3><div class="eph" id="meph"></div></div></div></section>
 <section class="panel"><div class="thr"><h2 id="th">Hour by hour</h2><button type="button" id="tshare">Share</button></div><div class="scroll"><table><thead><tr><th>Time</th><th style="text-align:left">Sky</th><th>Height</th><th>Azimuth</th><th>Sun K</th><th>Sky K</th><th>Combined K</th><th>Δuv</th><th>Lux</th><th>Moon K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">With a partly cloudy sky the values are an average: in reality the light jumps between full sun and cloud shadow. Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (model forecasts, not on-site measurements).</p>
-<p class="note" id="ver">K-Sun version 19-12-A</p>
+<p class="note" id="ver">K-Sun version 19-12-B</p>
 <p class="note">Values are estimates from a simplified physical model (Rayleigh scattering, aerosols, ozone) with an unobstructed sky. Twilight and clouds use typical values. On location they can differ by several hundred kelvin, and by much more for the blue sky: to balance lights, measure with a color meter. Obstacles, mountains and ground reflections are not considered.</p>
 </div>
 <nav id="bar" aria-label="Tools"><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Calib.</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Measure with camera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Exposure</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gels"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gels</span></button><button type="button" id="fxopen" aria-haspopup="dialog" aria-label="Fixtures"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l2 7H6z"/><path d="M12 10v5M7 21l5-6 5 6"/></svg><span class="bt"> Fixtures</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="3D shadow map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> 3D map</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Library"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Library</span></button></nav>
@@ -656,7 +656,7 @@ function libInit(){
  dlgInit('lib','lopen','lclose',()=>{menu='';lform(null);lrender()});
  L$('lnf').onclick=fNewFolder;L$('lnp').onclick=fNewPlace;L$('lnr').onclick=fNewRead;L$('lim').onclick=()=>fImport('');
  const cd=dlgInit('cal','copen','cclose',()=>{L$('cval').value='';L$('clux').value='';L$('cnote').value='';calRender()});
- L$('csrc').innerHTML=Object.keys(SRCN).map(k=>`<option value="${k}">${SRCN[k]}</option>`).join('');L$('csrc').value='comb';L$('csrc').onchange=calRender;
+ L$('csrc').innerHTML=Object.keys(SRCN).filter(k=>k!=='comb').map(k=>`<option value="${k}">${SRCN[k]}</option>`).join('');L$('csrc').value='sun';L$('csrc').onchange=calRender;
  L$('cadd').onclick=()=>{const s=L$('csrc').value,K=+L$('cval').value,Lx=+L$('clux').value,m=modelNow(s),msg=L$('cmsg');
   if(!m){msg.textContent='The model has no light for this source right now.';return}
   if(!(K>=1000&&K<=40000)&&!(Lx>0)){msg.textContent='Enter the measured kelvin (1000–40000) and/or lux.';return}
@@ -828,7 +828,7 @@ function gelLib(){const L=L$('glib'),ks=+L$('gk').value,t=tgtNow(L$('gt').value)
  L.innerHTML=h+tst}
 function gelLast(){const b=L$('glast'),j=lastGet();b.hidden=!j;if(j)b.textContent='Last reading: '+f0(j.K)+' K'}
 function gelInit(){L$('glast').onclick=()=>{const j=lastGet();if(j){L$('gk').value=Math.round(j.K/50)*50;gelCalc()}};const d=dlgInit('gel','gopen','gclose',()=>{try{const j=JSON.parse(localStorage.getItem('ksun-gel'));if(j){if(j.k)L$('gk').value=j.k;if(j.t&&GT[j.t])L$('gt').value=j.t;if(j.m)L$('gm').value=j.m}}catch(e){}gelLast();gelCalc()});
- L$('gt').innerHTML=Object.keys(GT).map(k=>`<option value="${k}">${GT[k]}</option>`).join('');L$('gt').value='comb';if(!L$('gk').value)L$('gk').value=3200;
+ L$('gt').innerHTML=Object.keys(GT).filter(k=>k!=='comb').map(k=>`<option value="${k}">${GT[k]}</option>`).join('');L$('gt').value='sun';if(!L$('gk').value)L$('gk').value=3200;
  L$('gk').oninput=gelCalc;L$('gm').oninput=gelCalc;L$('gt').onchange=gelCalc;
  L$('gchips').querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{L$('gk').value=b.dataset.k;gelCalc()});
  L$('glib').onclick=e=>{const b=e.target.closest('button[data-b]');if(b){gTab=b.dataset.b;gSel=null;gelLib();return}const r=e.target.closest('tr[data-n]');if(r){gSel=gTab+r.dataset.n;gelLib()}}}
@@ -1433,11 +1433,11 @@ function tableText(){const p=n=>String(n).padStart(2,' '),L=[`K-Sun · ${S.name|
 async function tableShare(){const t=tableText(),b=$('tshare');try{if(navigator.share){await navigator.share({title:'K-Sun hour by hour',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');b.textContent='Copied'}catch(_){b.textContent='Failed'}ta.remove()}setTimeout(()=>b.textContent='Share',1800)}
 $('tshare').onclick=tableShare;
-let EV;let PRI='sun';try{const v=localStorage.getItem('ksun-pri');if(['sun','sky','comb','moon'].includes(v))PRI=v}catch(e){}
+let EV;let PRI='sun';try{const v=localStorage.getItem('ksun-pri');if(['sun','sky','moon'].includes(v))PRI=v}catch(e){}
 const PRN={sun:'SUN',sky:'SKY',comb:'COMBINED',moon:'MOON'};
 function now(){const c=at(S.min);dome(c,EV);moonNow();expCalc();
  {const mk=moonK(),ml=mk.l,tile=(p,n,o,dim)=>`<button type="button" class="tl${PRI===p?' on':''}${dim?' off':''}" data-p="${p}" aria-pressed="${PRI===p}" aria-label="${PRN[p]}: priority reading"><i style="background:${rgb(o)};opacity:${dim?.45:1}"></i><span>${n}</span><b>${o?kt(o):'—'}</b></button>`;
-  $('reads').innerHTML=tile('sun','SUN',c.sun)+tile('sky','SKY',c.sky)+tile('comb','COMB.',c.comb)+tile('moon','MOON',ml,!mk.now);
+  $('reads').innerHTML=tile('sun','SUN',c.sun)+tile('sky','SKY',c.sky)+tile('moon','MOON',ml,!mk.now);
   const K=o=>o?Math.min(100,Math.max(0,(Math.min(o.K,1e5)-2000)/80)):null,pos=(o,n,cl,top)=>{const p=K(o);return p===null?'':`<i class="tk" style="left:${p}%"></i><span class="mk" style="left:${p}%;top:${top}px">${n} ${kt(o)}</span>`};
   const cb=({sun:c.sun,sky:c.sky,comb:c.comb,moon:mk.now?ml:null})[PRI];$('bigl').textContent=PRN[PRI]+' · '+hm(S.min);$('bign').textContent=cb?kt(cb):'—';
   const t0=v=>v===undefined?'—':hm(Math.floor(v));
