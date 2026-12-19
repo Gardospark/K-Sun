@@ -172,6 +172,8 @@ html{scrollbar-gutter:stable;overflow-anchor:none}
 @media(min-width:640px) and (min-aspect-ratio:5/4){.hero{--rh:84px}}
 .hero .read small{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 .hero .read small+small{display:none!important}
+#dome{transition:none;will-change:transform}
+#dome text{transform-box:fill-box;transform-origin:center}
 .vw{position:absolute;top:5px;left:5px;z-index:2;display:flex;gap:3px}
 .vw button{min-height:0;padding:3px 7px;font-size:11px;border-radius:999px;background:#0d1216cc}
 #shtxt{height:52px;overflow:hidden;text-align:center;font:10px/1.5 var(--mono);color:var(--mut);margin-top:6px;white-space:nowrap}#shtxt b{color:var(--fg)}
@@ -261,7 +263,7 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
 </section>
 <section class="panel" id="big" aria-label="Color temperature"><div class="bt1"><div><div class="bl" id="bigl">SUN</div><div class="bnum"><span id="bign">—</span><small>K</small></div></div><div class="bs" id="bigs"></div></div><div class="rl" id="rl" role="img" aria-label="Color temperature ruler"></div></section>
 <div class="hero">
- <section class="panel sun"><div class="vw" role="group" aria-label="View"><button type="button" data-v="path" aria-pressed="true">Sun path</button><button type="button" data-v="shadow" aria-pressed="false">Shadow</button></div><div class="domew"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Sun path on the compass"></svg></div><div id="shtxt"></div><div class="oh" id="ohbox" style="visibility:hidden"><label for="oh">Height</label><input type="number" id="oh" min="0.01" step="any" inputmode="decimal" value="1.8"><select id="ohu" aria-label="Unit"><option value="1">m</option><option value="0.01">cm</option></select></div><button type="button" id="aopen" class="arb" aria-haspopup="dialog" aria-label="Sun path with camera" title="Sun path with camera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><path d="M7 16q5-8 10 0"/><circle cx="12" cy="9.5" r="1.6"/></svg><span>Live view</span></button><div class="phase"><svg id="mphase" viewBox="-52 -52 104 104" role="img" aria-label="Moon phase"></svg><span id="mpct"></span></div></section>
+ <section class="panel sun"><div class="vw" role="group" aria-label="View"><button type="button" data-v="path" aria-pressed="true">Sun path</button><button type="button" data-v="shadow" aria-pressed="false">Shadow</button><button type="button" id="cmp" aria-pressed="false">Compass</button></div><div class="domew"><svg id="dome" viewBox="0 0 400 400" role="img" aria-label="Sun path on the compass"></svg></div><div id="shtxt"></div><div class="oh" id="ohbox" style="visibility:hidden"><label for="oh">Height</label><input type="number" id="oh" min="0.01" step="any" inputmode="decimal" value="1.8"><select id="ohu" aria-label="Unit"><option value="1">m</option><option value="0.01">cm</option></select></div><button type="button" id="aopen" class="arb" aria-haspopup="dialog" aria-label="Sun path with camera" title="Sun path with camera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><path d="M7 16q5-8 10 0"/><circle cx="12" cy="9.5" r="1.6"/></svg><span>Live view</span></button><div class="phase"><svg id="mphase" viewBox="-52 -52 104 104" role="img" aria-label="Moon phase"></svg><span id="mpct"></span></div></section>
  <div class="reads" id="reads"></div>
 </div>
   <section class="panel col" style="gap:10px" aria-label="Time and date">
@@ -285,7 +287,7 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
 <section class="panel" aria-label="Sun and moon"><div class="eph2"><div><h3>Sun</h3><div class="eph" id="eph"></div></div><div><h3 id="mtitle">Moon</h3><div class="eph" id="meph"></div></div></div></section>
 <section class="panel"><div class="thr"><h2 id="th">Hour by hour</h2><button type="button" id="tshare">Share</button></div><div class="scroll"><table><thead><tr><th>Time</th><th style="text-align:left">Sky</th><th>Height</th><th>Azimuth</th><th>Sun K</th><th>Sky K</th><th>Sun lux</th><th>Moon K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">With a partly cloudy sky the values are an average: in reality the light jumps between full sun and cloud shadow. Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (model forecasts, not on-site measurements).</p>
-<p class="note" id="ver">K-Sun version 19-12-F</p>
+<p class="note" id="ver">K-Sun version 19-12-G</p>
 <p class="note">Values are estimates from a simplified physical model (Rayleigh scattering, aerosols, ozone) with an unobstructed sky. Twilight and clouds use typical values. On location they can differ by several hundred kelvin, and by much more for the blue sky: to balance lights, measure with a color meter. Obstacles, mountains and ground reflections are not considered.</p>
 </div>
 <nav id="bar" aria-label="Tools"><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Calib.</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Measure with camera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Exposure</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gels"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gels</span></button><button type="button" id="fxopen" aria-haspopup="dialog" aria-label="Fixtures"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l2 7H6z"/><path d="M12 10v5M7 21l5-6 5 6"/></svg><span class="bt"> Fixtures</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="3D shadow map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> 3D map</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Library"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Library</span></button></nav>
@@ -1324,6 +1326,7 @@ function expInit(){const d=x$('exp');x$('xopen').onclick=()=>{expCalc();d.showMo
  x$('xec').oninput=e=>{X.ec=e.target.value/3;up()};x$('xlux').oninput=e=>{const v=+e.target.value;if(v>=0){X.lux=v;up()}};
  document.querySelectorAll('[data-ang]').forEach(b=>b.onclick=()=>{X.ang=+b.dataset.ang;if(X.solve==='a')X.solve='n';up()})}
 
+let CMP=false,HD=0,HDt=null,HDraf=0;
 const $=id=>document.getElementById(id);
 const CITIES=[["Rome",41.90,12.50,"Europe/Rome",21],["Milan",45.46,9.19,"Europe/Rome",120],["Turin",45.07,7.69,"Europe/Rome",239],["Venice",45.44,12.32,"Europe/Rome",1],["Bologna",44.49,11.34,"Europe/Rome",54],["Florence",43.77,11.26,"Europe/Rome",50],["Naples",40.85,14.27,"Europe/Rome",17],["Bari",41.12,16.87,"Europe/Rome",5],["Palermo",38.12,13.36,"Europe/Rome",14],["Cagliari",39.22,9.12,"Europe/Rome",4],["London",51.51,-.13,"Europe/London",11],["Paris",48.86,2.35,"Europe/Paris",35],["Berlin",52.52,13.40,"Europe/Berlin",34],["Madrid",40.42,-3.70,"Europe/Madrid",667],["Reykjavík",64.15,-21.94,"Atlantic/Reykjavik",14],["Tromsø",69.65,18.96,"Europe/Oslo",10],["New York",40.71,-74.01,"America/New_York",10],["Los Angeles",34.05,-118.24,"America/Los_Angeles",71],["Dubai",25.20,55.27,"Asia/Dubai",5],["Colombo",6.93,79.85,"Asia/Colombo",1],["Tokyo",35.68,139.69,"Asia/Tokyo",40],["Sydney",-33.87,151.21,"Australia/Sydney",58],["Cape Town",-33.92,18.42,"Africa/Johannesburg",25],["Buenos Aires",-34.60,-58.38,"America/Argentina/Buenos_Aires",25]];
 const today=new Date(),Y0=today.getFullYear();
@@ -1394,7 +1397,7 @@ function shadowView(cur,ev){let txt='';const hgt=Math.max(.001,(+$('oh').value||
   txt=(clipped?'over ':'')+fmt(Lm)+' · '+Math.round((cur.az+180)%360)+'°'}
  else txt=cur.alt>-.833?'very long shadow':'sun below horizon';
  // ombra minima del giorno
- $('shtxt').innerHTML=`<b class="big">${txt}</b>`+(ev.max>.5?`<br>min. ${fmt(hgt/Math.tan(ev.max*D2R))} at ${hm(Math.floor(ev.noon))}`:'');$('dome').innerHTML=h;return}
+ $('shtxt').innerHTML=`<b class="big">${txt}</b>`+(ev.max>.5?`<br>min. ${fmt(hgt/Math.tan(ev.max*D2R))} at ${hm(Math.floor(ev.noon))}`:'');$('dome').innerHTML=h;if(CMP)cmpApply();return}
 function dome(cur,ev){if(S.view==='shadow')return shadowView(cur,ev);
  {const t=v=>v===undefined?'—':hm(Math.floor(v)),sg=a=>(a<0?'−':'')+Math.abs(a).toFixed(1)+'°',mo=moonAt(S.min);
   $('shtxt').innerHTML=`Rise <b>${t(ev.rise)}</b> Set <b>${t(ev.set)}</b><br>Sun <b>${sg(cur.alt)}</b> Moon <b>${sg(mo.alt)}</b>`}let h='<circle cx="200" cy="200" r="170" fill="#111a21" stroke="#3a4852"/>';
@@ -1413,7 +1416,7 @@ function dome(cur,ev){if(S.view==='shadow')return shadowView(cur,ev);
  let md='',on=false;for(let t=0;t<=1440;t+=10){const q=moonAt(t);if(q.alt<0){on=false;continue}const p=P(q.alt,q.az);md+=(on?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);on=true}
  h+=`<path d="${md}" fill="none" stroke="#b9c6e4" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`;
  const mn=moonAt(S.min);if(mn.alt>-.833){const p=P(Math.max(mn.alt,0),mn.az);h+=L([200,200],p,'stroke="#b9c6e4" stroke-width="1.5" opacity=".7"')+`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#dfe5f2" stroke="#0d1216" stroke-width="3"/>`}
- h+='<circle cx="200" cy="200" r="5" fill="#e8eef2"/>';$('dome').innerHTML=h}
+ h+='<circle cx="200" cy="200" r="5" fill="#e8eef2"/>';$('dome').innerHTML=h;if(CMP)cmpApply()}
 let DAY=[],CW=900;
 function chart(){const W=CW=Math.max(300,$('chart').clientWidth||900),H=300,l=44,r=36,x=t=>l+(W-l-r)*t/1440;
  const KMIN=1500,KMAX=20000,yk=k=>20+250*(1-Math.log(Math.min(KMAX,Math.max(KMIN,k))/KMIN)/Math.log(KMAX/KMIN)),ya=a=>270-250*(a+20)/110;
@@ -1557,6 +1560,16 @@ expInit();libInit();cloudInit();vidInit();arInit();gelInit();fxInit();ocrInit();
  if(standalone)$('fs').hidden=true;
  $('fs').onclick=async()=>{try{if(en())await ex.call(document);else{if(!req)throw 0;await req.call(el,{navigationUI:'hide'});try{await screen.orientation.lock('landscape')}catch(e){}}}catch(e){say('This browser doesn\'t allow full screen here. On iPhone: Share → "Add to Home Screen" and open K-Sun from there, with no bars.')}}}
 $('now').click();
+// Bussola: il quadrante ruota col telefono (nord reale in alto); le scritte restano dritte
+function cmpApply(){HDraf=0;const d=$('dome');d.style.transform=CMP?`rotate(${-HD}deg)`:'';d.querySelectorAll('text').forEach(t=>t.style.transform=CMP?`rotate(${HD}deg)`:'')}
+function cmpHead(e){let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==='number')h=360-e.alpha;if(h==null||!isFinite(h))return;h=(h+((screen.orientation&&screen.orientation.angle)||0)+360)%360;if(HDt==null)HD=h;else{let dd=((h-HD+540)%360)-180;HD=(HD+dd*.25+360)%360}HDt=h;if(CMP&&!HDraf)HDraf=requestAnimationFrame(cmpApply)}
+function cmpSet(on){CMP=on;$('cmp').setAttribute('aria-pressed',on);if(!on){HDt=null}cmpApply()}
+$('cmp').onclick=async()=>{if(CMP){cmpSet(false);return}
+ if(window.claude||!window.DeviceOrientationEvent){say(window.claude?'The compass works only from your GitHub site, not on this claude.ai page.':'This device has no compass sensor.');return}
+ try{if(typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){say('Motion sensor permission was denied.');return}}}catch(e){say('Could not get the motion sensor permission.');return}
+ window.removeEventListener('deviceorientationabsolute',cmpHead,true);window.removeEventListener('deviceorientation',cmpHead,true);
+ window.addEventListener('deviceorientationabsolute',cmpHead,true);window.addEventListener('deviceorientation',cmpHead,true);say('');cmpSet(true)};
+
 // aggiorna le letture ogni minuto finché l'ora segue l'orologio (si ferma se l'utente cambia ora o data)
 setInterval(()=>{if(!FOLLOW||document.hidden)return;if(!AUTO||S.y!==AUTO[0]||S.m!==AUTO[1]||S.d!==AUTO[2]||S.min!==AUTO[3]){FOLLOW=false;return}const ms=Date.now(),d=new Date(ms+tzOff(ms)*6e4),y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate();if(y!==S.y||m!==S.m||dd!==S.d)setDate(y,m,dd);S.min=d.getUTCHours()*60+d.getUTCMinutes();autoMark();refresh(false)},60000);
 </script>
