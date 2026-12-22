@@ -286,7 +286,7 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
 <section class="panel" aria-label="Sun and moon"><div class="eph2"><div><h3>Sun</h3><div class="eph" id="eph"></div></div><div><h3 id="mtitle">Moon</h3><div class="eph" id="meph"></div></div></div></section>
 <section class="panel"><div class="thr"><h2 id="th">Hour by hour</h2><button type="button" id="tshare">Share</button></div><div class="scroll"><table><thead><tr><th>Time</th><th style="text-align:left">Sky</th><th>Height</th><th>Azimuth</th><th>Sun K</th><th>Sky K</th><th>Sun lux</th><th>Moon K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">With a partly cloudy sky the values are an average: in reality the light jumps between full sun and cloud shadow. Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (model forecasts, not on-site measurements).</p>
-<p class="note" id="ver">K-Sun version 21-12-A</p>
+<p class="note" id="ver">K-Sun version 22-12-A</p>
 <p class="note">Values are estimates from a simplified physical model (Rayleigh scattering, aerosols, ozone) with an unobstructed sky. Twilight and clouds use typical values. On location they can differ by several hundred kelvin, and by much more for the blue sky: to balance lights, measure with a color meter. Obstacles, mountains and ground reflections are not considered.</p>
 </div>
 <nav id="bar" aria-label="Tools"><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Calib.</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Measure with camera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Exposure</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gels"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gels</span></button><button type="button" id="fxopen" aria-haspopup="dialog" aria-label="Fixtures"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l2 7H6z"/><path d="M12 10v5M7 21l5-6 5 6"/></svg><span class="bt"> Fixtures</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="3D shadow map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> 3D map</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Library"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Library</span></button></nav>
@@ -1348,7 +1348,11 @@ const kind=(c,v)=>c>=.8?'molto':c>=.3?'nuvoloso':(v>=.3||c>=.1)?'velato':'limpid
 let WX=null;try{WX=JSON.parse(localStorage.getItem('luce-wx'))}catch(e){}
 const wxKey=()=>S.lat.toFixed(2)+','+S.lon.toFixed(2);
 function interp(arr,ms){if(!arr||!arr.length||ms<arr[0][0]||ms>arr[arr.length-1][0])return null;let a=0,b=arr.length-1;while(b-a>1){const k=(a+b)>>1;if(arr[k][0]<=ms)a=k;else b=k}const p=arr[a],q=arr[b];if(q[0]-p[0]>5*36e5)return null;const f=q[0]===p[0]?0:(ms-p[0])/(q[0]-p[0]);return p.map((v,i)=>v+(q[i]-v)*f)}
-function skyAt(ms,manual){if(S.live&&!manual&&WX&&WX.key===wxKey()){const r=interp(WX.w,ms);if(r){const low=r[1]/100,mid=r[2]/100,high=r[3]/100,c=1-(1-low)*(1-.75*mid),aq=interp(WX.a,ms);return{c:Math.min(.97,c),v:high,haze:aq?Math.max(.01,Math.min(.4,aq[1]*.46)):S.haze,real:true,tot:r[4]}}}return{c:S.cloud/100,v:S.veil/100,haze:S.haze,real:false}}
+let HX={};try{HX=JSON.parse(localStorage.getItem('luce-wxh')||'{}')||{}}catch(e){HX={}}
+const pad2=n=>String(n).padStart(2,'0'),ymd=(y,m,d)=>y+'-'+pad2(m)+'-'+pad2(d);
+function hxKeyMs(ms){const d=new Date(ms+tzOff(ms)*6e4);return wxKey()+'|'+ymd(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
+function wxSrc(ms){if(WX&&WX.key===wxKey()&&interp(WX.w,ms))return WX;const e=HX[hxKeyMs(ms)];return e&&interp(e.w,ms)?e:null}
+function skyAt(ms,manual){if(S.live&&!manual){const s=wxSrc(ms);if(s){const r=interp(s.w,ms),low=r[1]/100,mid=r[2]/100,high=r[3]/100,c=1-(1-low)*(1-.75*mid),aq=interp(s.a,ms);return{c:Math.min(.97,c),v:high,haze:aq?Math.max(.01,Math.min(.4,aq[1]*.46)):S.haze,real:true,tot:r[4]}}}return{c:S.cloud/100,v:S.veil/100,haze:S.haze,real:false}}
 const at=(min,m=S.m,d=S.d,manual=false)=>{const ms=utc(S.y,m,d,min),s=solar(ms,S.lat,S.lon),w=skyAt(ms,manual);return{...s,...light(s.alt,w.haze,w.c,S.surf,w.v),alt:s.alt,az:s.az,w}};
 const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
 const kt=o=>!o?'—':o.limit?'>100000':String(Math.round(o.K/10)*10);
@@ -1463,7 +1467,7 @@ function labels(){sliders();if(!S.view)S.view='path';document.querySelectorAll('
  {const cur=S.live?'live':Object.keys(PRE).find(k=>PRE[k][0]===S.cloud&&PRE[k][1]===S.veil);document.querySelectorAll('#sky button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur))}
  wxUI();
 }
-function refreshDay(){ELEV=Math.max(0,+S.elev||0);if(S.live&&!window.claude&&(!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch();EV=events();MEV=moonEvents();{const t0=utc(S.y,S.m,S.d,720);MNEXT=[nextPhase(t0,0),nextPhase(t0,180)]}DAY=[];for(let t=0;t<=1440;t+=10)DAY.push({t,...at(t)});labels();chart();table();
+function refreshDay(){ELEV=Math.max(0,+S.elev||0);if(S.live&&!window.claude&&(!WX||WX.key!==wxKey()||Date.now()-WX.got>18e5))wxFetch();hxEnsure();EV=events();MEV=moonEvents();{const t0=utc(S.y,S.m,S.d,720);MNEXT=[nextPhase(t0,0),nextPhase(t0,180)]}DAY=[];for(let t=0;t<=1440;t+=10)DAY.push({t,...at(t)});labels();chart();table();
  now()}
 let pend;
 function refresh(all=true){if(!pend){pend=requestAnimationFrame(()=>{pend=0;refreshDay()})}if(all)save()}
@@ -1515,9 +1519,20 @@ async function wxFetch(force){const key=wxKey();if(busy||(!force&&tried&&Date.no
  try{const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return parse(await r.json())};const[w,a]=await Promise.allSettled([get(URL1()),get(URL2())]);if(w.status!=='fulfilled')throw 0;if(key===wxKey()){store(w.value);if(a.status==='fulfilled')store(a.value);else delete WX.a}}
  catch(e){wxErr='Weather unreachable: check your connection. Retrying automatically in a minute.'}
  busy=false;if(key!==wxKey())tried=0;refresh()}
+// Meteo storico: se il giorno scelto è fuori dai dati correnti (7 giorni indietro) scarica l'archivio per quel luogo e quel giorno
+let hbusy='',hfail={};
+const shiftDay=(n)=>{const t=new Date(Date.UTC(S.y,S.m-1,S.d+n));return ymd(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate())};
+async function hxEnsure(){if(!S.live||window.claude)return;const mid=utc(S.y,S.m,S.d,720);if(wxSrc(mid)||mid>Date.now()+16*864e5)return;const key=hxKeyMs(mid);if(hbusy===key||(hfail[key]&&Date.now()-hfail[key]<6e4))return;
+ hbusy=key;wxUI();const d0=shiftDay(-1),d1=shiftDay(1),q=`${BASE()}&start_date=${d0}&end_date=${d1}`;
+ try{const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return parse(await r.json())};
+  const[w,aq]=await Promise.allSettled([get(`https://archive-api.open-meteo.com/v1/archive?${q}&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high`),get(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&hourly=aerosol_optical_depth`)]);
+  if(w.status!=='fulfilled')throw 0;HX[key]={w:w.value.w,a:aq.status==='fulfilled'?aq.value.a:null,got:Date.now()};
+  const ks=Object.keys(HX).sort((x,y)=>HX[y].got-HX[x].got);ks.slice(12).forEach(k=>delete HX[k]);try{localStorage.setItem('luce-wxh',JSON.stringify(HX))}catch(e){}delete hfail[key]}
+ catch(e){hfail[key]=Date.now()}
+ hbusy='';refresh()}
 function wxUI(){$('wxref').hidden=!!window.claude;$('wxbox').hidden=!S.live;if(!S.live)return;const inside=!!window.claude,ok=WX&&WX.key===wxKey()&&WX.w;
  $('wxpaste').hidden=!inside;$('wxl1').href=URL1();$('wxl2').href=URL2();
- let m;if(busy)m='Downloading weather…';else if(wxErr)m=wxErr;else if(ok){const n=skyAt(utc(S.y,S.m,S.d,720));m=`Data loaded on ${new Date(WX.got).toLocaleString('en-US',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${WX.a?', with haze':', standard haze'}. `+(n.real?'The chosen day uses real weather.':'The chosen day is outside the available range (7 days back, 15 ahead): using clear sky.')}else m='No weather data for this location: using clear sky for now.';$('wxmsg').textContent=m}
+ let m;const mid=utc(S.y,S.m,S.d,720),sd=wxSrc(mid),hist=sd&&sd!==WX;if(busy||hbusy)m='Downloading weather…';else if(wxErr)m=wxErr;else if(hist)m='The chosen day uses archived weather downloaded for this place and day'+(sd.a?', with haze.':'.');else if(ok){m=`Data loaded on ${new Date(WX.got).toLocaleString('en-US',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}${WX.a?', with haze':', standard haze'}. `+(sd?'The chosen day uses real weather.':(mid>Date.now()?'No forecast available for that day: using clear sky.':'No archived weather found for that day: using clear sky.'))}else m='No weather data for this location: using clear sky for now.';$('wxmsg').textContent=m}
 $('wxref').onclick=()=>{goLive();refresh();wxFetch(true)};
 $('wxload').onclick=()=>{try{const p=parse(JSON.parse($('wxtxt').value.trim()));if(Math.abs(p.lat-S.lat)>.6||Math.abs(p.lon-S.lon)>.8){$('wxmsg').textContent='This data is for another location. Reopen the link for the current one.';return}if(p.a&&!(WX&&WX.key===wxKey()&&WX.w)){$('wxmsg').textContent='Load the weather data first, then the haze data.';return}store(p);wxErr='';$('wxtxt').value='';refresh()}catch(e){$('wxmsg').textContent='Text not recognized. Copy the entire content of the page opened from the link, from the first { to the last }.'}};
 let FOLLOW=false,AUTO=null;const autoMark=()=>{AUTO=[S.y,S.m,S.d,S.min]};
