@@ -286,7 +286,7 @@ button.tl{font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0
 <section class="panel" aria-label="Sun and moon"><div class="eph2"><div><h3>Sun</h3><div class="eph" id="eph"></div></div><div><h3 id="mtitle">Moon</h3><div class="eph" id="meph"></div></div></div></section>
 <section class="panel"><div class="thr"><h2 id="th">Hour by hour</h2><button type="button" id="tshare">Share</button></div><div class="scroll"><table><thead><tr><th>Time</th><th style="text-align:left">Sky</th><th>Height</th><th>Azimuth</th><th>Sun K</th><th>Sky K</th><th>Sun lux</th><th>Moon K</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <p class="note">With a partly cloudy sky the values are an average: in reality the light jumps between full sun and cloud shadow. Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (model forecasts, not on-site measurements).</p>
-<p class="note" id="ver">K-Sun version 22-12-C</p>
+<p class="note" id="ver">K-Sun version 22-12-D</p>
 <p class="note">Values are estimates from a simplified physical model (Rayleigh scattering, aerosols, ozone) with an unobstructed sky. Twilight and clouds use typical values. On location they can differ by several hundred kelvin, and by much more for the blue sky: to balance lights, measure with a color meter. Obstacles, mountains and ground reflections are not considered.</p>
 </div>
 <nav id="bar" aria-label="Tools"><button type="button" id="copen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="bt"> Calib.</span></button><button type="button" id="vopen" aria-haspopup="dialog" aria-label="Measure with camera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="bt"> Camera</span></button><button type="button" id="xopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l4.500 7.800M21 12h-9M16.500 19.800L12 12M12 21l-4.500-7.800M3 12h9M7.500 4.200L12 12"/></svg><span class="bt">Exposure</span></button><button type="button" id="gopen" aria-haspopup="dialog" aria-label="Gels"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><rect x="9" y="4" width="12" height="12" rx="2"/></svg><span class="bt"> Gels</span></button><button type="button" id="fxopen" aria-haspopup="dialog" aria-label="Fixtures"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l2 7H6z"/><path d="M12 10v5M7 21l5-6 5 6"/></svg><span class="bt"> Fixtures</span></button><button type="button" id="mopen" aria-haspopup="dialog" aria-label="3D shadow map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg><span class="bt"> 3D map</span></button><button type="button" id="lopen" aria-haspopup="dialog" aria-label="Library"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="bt"> Library</span></button></nav>
@@ -505,6 +505,30 @@ const CAMS=[
  {id:'bm6',m:'cine',n:'Blackmagic Pocket Cinema 6K Pro',iso:[400,3200],nat:[400,3200],fps:120,dr:13},
  {id:'bm4',m:'cine',n:'Blackmagic Pocket Cinema 4K',iso:[400,3200],nat:[400,3200],fps:120,dr:13},
  {id:'s1h',m:'cine',n:'Panasonic LUMIX S1H',iso:[640,4000],nat:[640,4000],fps:180,dr:14},
+ {id:'al',m:'cine',n:'ARRI ALEXA LF',iso:[160,3200],nat:[800],fps:150,dr:14.5},
+ {id:'a65',m:'cine',n:'ARRI ALEXA 65',iso:[160,3200],nat:[800],fps:60,dr:14.5},
+ {id:'asxt',m:'cine',n:'ARRI ALEXA SXT W',iso:[160,3200],nat:[800],fps:120,dr:14.5},
+ {id:'amira',m:'cine',n:'ARRI AMIRA',iso:[160,3200],nat:[800],fps:200,dr:14},
+ {id:'ven1',m:'cine',n:'Sony VENICE',iso:[500,2500],nat:[500,2500],fps:120,dr:15},
+ {id:'bur',m:'cine',n:'Sony BURANO',iso:[800,3200],nat:[800,3200],fps:120,dr:16},
+ {id:'fx30',m:'cine',n:'Sony FX30',iso:[800,2500],nat:[800,2500],fps:120,dr:14},
+ {id:'fr7',m:'cine',n:'Sony FR7',iso:[800,12800],nat:[800,12800],fps:120,dr:15},
+ {id:'fs7',m:'cine',n:'Sony PXW-FS7 II',iso:[800,6400],nat:[2000],fps:180,dr:14},
+ {id:'c500',m:'cine',n:'Canon EOS C500 Mark II',iso:[400,12800],nat:[800],fps:120,dr:15},
+ {id:'c400',m:'cine',n:'Canon EOS C400',iso:[400,12800],nat:[800,3200],fps:120,dr:16},
+ {id:'c80',m:'cine',n:'Canon EOS C80',iso:[800,12800],nat:[800,3200],fps:120,dr:16},
+ {id:'monstro',m:'cine',n:'RED MONSTRO 8K VV',iso:[250,6400],nat:[800],fps:60,dr:17},
+ {id:'gemini',m:'cine',n:'RED GEMINI 5K S35',iso:[250,6400],nat:[800,3200],fps:96,dr:16.5},
+ {id:'helium',m:'cine',n:'RED HELIUM 8K S35',iso:[250,6400],nat:[800],fps:60,dr:16.5},
+ {id:'komx',m:'cine',n:'RED KOMODO-X 6K',iso:[250,6400],nat:[800],fps:80,dr:16},
+ {id:'u12',m:'cine',n:'Blackmagic URSA Mini Pro 12K',iso:[200,3200],nat:[800],fps:60,dr:14},
+ {id:'uc12',m:'cine',n:'Blackmagic URSA Cine 12K LF',iso:[400,3200],nat:[800],fps:120,dr:16},
+ {id:'bm6ff',m:'cine',n:'Blackmagic Cinema Camera 6K Full Frame',iso:[400,25600],nat:[400,3200],fps:36,dr:13},
+ {id:'pyx',m:'cine',n:'Blackmagic PYXIS 6K',iso:[400,3200],nat:[400,2500],fps:60,dr:13},
+ {id:'vlt',m:'cine',n:'Panasonic VariCam LT',iso:[800,5000],nat:[800,5000],fps:240,dr:14},
+ {id:'v35',m:'cine',n:'Panasonic VariCam 35',iso:[800,5000],nat:[800,5000],fps:120,dr:14},
+ {id:'eva1',m:'cine',n:'Panasonic AU-EVA1',iso:[800,2500],nat:[800,2500],fps:240,dr:14},
+ {id:'bs1h',m:'cine',n:'Panasonic LUMIX BS1H',iso:[640,4000],nat:[640,4000],fps:120,dr:14},
  {id:'mffull',m:'foto',n:'Mirrorless full frame (generic)',iso:[100,51200],nat:[100],fps:0,dr:14},
  {id:'mfaps',m:'foto',n:'Mirrorless APS-C (generic)',iso:[100,25600],nat:[100],fps:0,dr:13},
  {id:'dslr',m:'foto',n:'DSLR (generic)',iso:[100,25600],nat:[100],fps:0,dr:12}];
@@ -519,12 +543,43 @@ const LENSES=[
  {id:'sigff',m:'cine',n:'Sigma Cine FF High Speed',t:[1.5,16]},
  {id:'cne',m:'cine',n:'Canon CN-E',t:[1.5,22]},
  {id:'opt',m:'cine',n:'Angénieux Optimo zoom',t:[2.8,22]},
+ {id:'sigp',m:'cine',n:'ARRI Signature Prime',t:[1.8,22]},
+ {id:'cp2',m:'cine',n:'Zeiss Compact Prime CP.2',t:[2.1,22]},
+ {id:'rad',m:'cine',n:'Zeiss Supreme Prime Radiance',t:[1.5,22]},
+ {id:'zma',m:'cine',n:'Zeiss Master Anamorphic',t:[1.9,22]},
+ {id:'lwz',m:'cine',n:'Zeiss LWZ.3 zoom',t:[2.9,22]},
+ {id:'sumx',m:'cine',n:'Leica Summilux-C',t:[1.4,22]},
+ {id:'sumc',m:'cine',n:'Leica Summicron-C',t:[2,22]},
+ {id:'thal',m:'cine',n:'Leica Thalia',t:[3.6,22]},
+ {id:'s8',m:'cine',n:'Cooke S8/i',t:[1.4,22]},
+ {id:'c5',m:'cine',n:'Cooke 5/i',t:[1.4,22]},
+ {id:'ms4',m:'cine',n:'Cooke Mini S4/i',t:[2,22]},
+ {id:'canam',m:'cine',n:'Cooke Anamorphic/i',t:[2.3,22]},
+ {id:'primo',m:'cine',n:'Panavision Primo',t:[1.9,22]},
+ {id:'cser',m:'cine',n:'Panavision C-Series anamorphic',t:[2.3,22]},
+ {id:'opt24',m:'cine',n:'Angénieux Optimo 24-290',t:[2.8,22]},
+ {id:'opu',m:'cine',n:'Angénieux Optimo Ultra 12x',t:[2.8,22]},
+ {id:'opt28',m:'cine',n:'Angénieux Optimo 28-76 / 15-40',t:[2.6,22]},
+ {id:'ez',m:'cine',n:'Angénieux EZ zoom',t:[2,22]},
+ {id:'prem',m:'cine',n:'Fujinon Premista 28-100 / 19-45',t:[2.9,22]},
+ {id:'cab',m:'cine',n:'Fujinon Cabrio 19-90',t:[2.8,22]},
+ {id:'mk',m:'cine',n:'Fujinon MK 18-55 / 50-135',t:[2.9,22]},
+ {id:'sum',m:'cine',n:'Canon Sumire Prime',t:[1.3,22]},
+ {id:'cn7',m:'cine',n:'Canon CN7x17 zoom',t:[2.95,22]},
+ {id:'sigz',m:'cine',n:'Sigma Cine zoom 18-35 / 50-100',t:[2,22]},
+ {id:'vista',m:'cine',n:'Tokina Vista',t:[1.5,22]},
+ {id:'orion',m:'cine',n:'Atlas Orion anamorphic',t:[2,22]},
+ {id:'hawk',m:'cine',n:'Hawk V-Lite anamorphic',t:[2.2,22]},
+ {id:'nano',m:'cine',n:'Laowa Nanomorph',t:[2.9,22]},
+ {id:'xeen',m:'cine',n:'Samyang Xeen / Xeen CF',t:[1.5,22]},
+ {id:'sonyp',m:'cine',n:'Sony CineAlta Prime',t:[2,22]},
  {id:'f12',m:'foto',n:'Fast prime f/1.2',t:[1.2,16]},
  {id:'f14',m:'foto',n:'Prime f/1.4',t:[1.4,16]},
  {id:'f18',m:'foto',n:'Prime f/1.8',t:[1.8,22]},
  {id:'z28',m:'foto',n:'Zoom f/2.8',t:[2.8,22]},
  {id:'z4',m:'foto',n:'Zoom f/4',t:[4,22]},
  {id:'zv',m:'foto',n:'Variable zoom f/3.5–5.6',t:[3.5,22]}];
+CAMS.sort((a,b)=>a.n.localeCompare(b.n));LENSES.sort((a,b)=>a.n.localeCompare(b.n));
 // valori personalizzati, modificabili
 const CUSTOM={cam:{iso:[100,12800],nat:[800],fps:60,dr:14},lens:{t:[1.8,22]}};
 const FPS_ALL=[23.976,24,25,29.97,30,48,50,60,96,100,120,180,240];
